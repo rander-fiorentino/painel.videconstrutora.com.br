@@ -102,6 +102,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;line-height:1.05;text
 .chip{font:500 14px var(--sans);min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .chip i{width:10px;height:10px;border-radius:50%}
 .chip[aria-pressed=true]{background:var(--cream);color:#16110c;border-color:var(--cream)}
+.sel{width:auto;margin-left:0;appearance:auto}
 .search{margin-left:auto;font:16px var(--sans);background:var(--bg2);color:var(--ink);border:1px solid var(--line2);border-radius:999px;min-height:44px;padding:0 18px;width:min(320px,100%)}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:clamp(13px,.92vw,16px)}
@@ -118,6 +119,20 @@ summary{cursor:pointer;font:500 clamp(20px,1.4vw,28px) var(--serif);color:var(--
 dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 28px;margin:16px 0 0}
 dt{font-weight:500;color:var(--cream)}dd{margin:2px 0 0;color:var(--mut);font-size:15px}
 .ft{margin-top:clamp(20px,2vw,36px);padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--bronze);font-size:13px}
+.kpi[data-k]{cursor:pointer;transition:border-color .15s,transform .15s}.kpi[data-k]:hover{border-color:var(--gold);transform:translateY(-2px)}
+.ag[data-n]{cursor:pointer}.ag[data-n]:hover{border-color:var(--gold)}
+th[data-s]{cursor:pointer;user-select:none}th[data-s]:hover{color:var(--cream)}th[data-s]::after{content:" ↕";opacity:.35}th[aria-sort=ascending]::after{content:" ↑";opacity:1}th[aria-sort=descending]::after{content:" ↓";opacity:1}
+#tbody tr{cursor:pointer}
+.dwbg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:flex;justify-content:flex-end}
+.dwbg[hidden]{display:none}
+.dw{width:min(560px,100%);height:100%;overflow:auto;background:var(--card2);border-left:1px solid var(--bronze);padding:clamp(20px,2vw,36px);box-shadow:-30px 0 60px rgba(0,0,0,.5)}
+.dw h2{font-size:clamp(26px,2vw,38px);color:var(--cream);margin:6px 0 4px}
+.dw .tag{display:inline-flex;gap:8px;align-items:center;padding:4px 12px;border-radius:99px;background:var(--bg2);border:1px solid var(--line2);font-size:14px}
+.dw .tag i{width:10px;height:10px;border-radius:50%}
+.dw dl{grid-template-columns:1fr 1fr;gap:14px 20px;margin-top:20px}
+.dw dt{font-size:13px;color:var(--gold);font-weight:500}.dw dd{color:var(--ink);font-size:16px;margin:2px 0 0}
+.dw .obj{margin:18px 0 0;font-size:17px;line-height:1.5}
+.dw .x{float:right}
 .tip{position:absolute;pointer-events:none;background:#0b0907;border:1px solid var(--line2);border-radius:10px;padding:8px 12px;font-size:14px;white-space:nowrap;opacity:0;transition:opacity .15s;z-index:5}
 @media (max-width:1200px){.hero{grid-template-columns:1fr}.row3{grid-template-columns:1fr 1fr}}
 @media (max-width:900px){.row2,.row3{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.proc{grid-template-columns:1fr}.proc div::after{display:none}}
@@ -198,7 +213,7 @@ dt{font-weight:500;color:var(--cream)}dd{margin:2px 0 0;color:var(--mut);font-si
     <div class="tools" id="chips"></div>
     <div class="scroll">
       <table class="stack">
-        <thead><tr><th>Nº</th><th>Data</th><th>Cidade</th><th>Objeto</th><th>Plataforma</th><th class="num">Valor estimado</th><th class="num">Desconto</th><th class="num">Nosso lance</th><th>Situação</th></tr></thead>
+        <thead><tr><th data-s="n">Nº</th><th data-s="data" aria-sort="ascending">Data</th><th data-s="cidade">Cidade</th><th data-s="objeto">Objeto</th><th data-s="plataforma">Plataforma</th><th class="num" data-s="valor_estimado">Valor estimado</th><th class="num" data-s="desconto_pct">Desconto</th><th class="num" data-s="lance">Nosso lance</th><th data-s="etapa">Situação</th></tr></thead>
         <tbody id="tbody"></tbody>
       </table>
     </div>
@@ -219,6 +234,7 @@ dt{font-weight:500;color:var(--cream)}dd{margin:2px 0 0;color:var(--mut);font-si
     </dl>
   </details>
 
+  <div class="dwbg" id="dwbg" hidden><aside class="dw" id="dw" role="dialog" aria-modal="true" aria-labelledby="dwT"><button class="btn x" type="button" id="dwX">✕ Fechar</button><span class="tag" id="dwTag"></span><h2 id="dwT"></h2><div class="sub" id="dwSub"></div><p class="obj" id="dwObj"></p><dl id="dwDl"></dl><div id="dwSteps"></div></aside></div>
   <footer class="ft"><span>VIDE CONSTRUTORA • CONCRETIZAMOS SONHOS COM PROPÓSITO</span><span>(11) 92072-4475 · @videconstrutora · construtoravide@gmail.com</span></footer>
 </div>
 
@@ -250,7 +266,7 @@ const diasAte = s => Math.round((Date.parse(s)-Date.parse(hojeISO()))/864e5);
 const quando = s => { const d=diasAte(s); return d===0?'Hoje':d===1?'Amanhã':d<0?'há '+(-d)+' dias':'em '+d+' dias'; };
 const by = k => ET.map(e=>({...e,rows:DATA.filter(r=>r.etapa===e.k)}));
 const G = by();
-let filtro = '', busca = '';
+let filtro = '', busca = '', ordem = {k:'data', d:1};
 
 document.getElementById('upd').textContent = 'Carteira da VIDE Construtora — dados atualizados em ' + new Date(META.atualizado_em).toLocaleString('pt-BR', {day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'});
 /* relógio */
@@ -299,14 +315,14 @@ legend.addEventListener('click',e=>{const li=e.target.closest('li'); if(li) setF
 
 /* KPIs */
 const kp=[
-  {t:'Total na carteira',n:DATA.length,v:curto(sum(DATA,'valor_estimado')),p:'Valor estimado somado de todas as licitações.',c:'var(--cream)'},
-  {t:'Vencidas',n:gV.length,v:curto(sum(gV,'lance')),p:'Homologadas. Valor = nossos lances vencedores.',c:'var(--venc)'},
-  {t:'Em andamento',n:gA.length,v:curto(sum(gA,'lance')),p:'Estamos na frente; falta documento, adjudicação ou recurso.',c:'var(--and)'},
-  {t:'A disputar',n:gD.length,v:curto(sum(gD,'valor_estimado')),p:'Sessões marcadas (valor onde já informado).',c:'var(--disp)'},
-  {t:'Não vencidas',n:G[3].rows.length,v:curto(sum(G[3].rows,'valor_estimado')),p:'2º lugar ou abaixo, inabilitação ou desistência.',c:'var(--nao)'},
-  {t:'Suspensas',n:G[4].rows.length,v:curto(sum(G[4].rows,'valor_estimado')),p:'Paradas pelo órgão; podem voltar.',c:'var(--susp)'}
+  {k:'',t:'Total na carteira',n:DATA.length,v:curto(sum(DATA,'valor_estimado')),p:'Valor estimado somado de todas as licitações.',c:'var(--cream)'},
+  {k:'Vencida',t:'Vencidas',n:gV.length,v:curto(sum(gV,'lance')),p:'Homologadas. Valor = nossos lances vencedores.',c:'var(--venc)'},
+  {k:'Em andamento',t:'Em andamento',n:gA.length,v:curto(sum(gA,'lance')),p:'Estamos na frente; falta documento, adjudicação ou recurso.',c:'var(--and)'},
+  {k:'A disputar',t:'A disputar',n:gD.length,v:curto(sum(gD,'valor_estimado')),p:'Sessões marcadas (valor onde já informado).',c:'var(--disp)'},
+  {k:'Não vencida',t:'Não vencidas',n:G[3].rows.length,v:curto(sum(G[3].rows,'valor_estimado')),p:'2º lugar ou abaixo, inabilitação ou desistência.',c:'var(--nao)'},
+  {k:'Suspensa',t:'Suspensas',n:G[4].rows.length,v:curto(sum(G[4].rows,'valor_estimado')),p:'Paradas pelo órgão; podem voltar.',c:'var(--susp)'}
 ];
-document.getElementById('kpis').innerHTML=kp.map(k=>`<div class="kpi" style="--c:${k.c}"><h3>${esc(k.t)}</h3><div class="n">${k.n}</div><div class="v">${esc(k.v)}</div><p>${esc(k.p)}</p></div>`).join('');
+document.getElementById('kpis').innerHTML=kp.map(k=>`<div class="kpi" data-k="${esc(k.k)}" tabindex="0" role="button" aria-label="Filtrar lista: ${esc(k.t)}" style="--c:${k.c}"><h3>${esc(k.t)}</h3><div class="n">${k.n}</div><div class="v">${esc(k.v)}</div><p>${esc(k.p)}</p></div>`).join('');
 
 /* taxa */
 const decid=gV.length+gA.length+G[3].rows.length;
@@ -324,7 +340,7 @@ function item(r, tipo){
   if(tipo==='b'){ const p=passo(r.situacao), rec=/recurso/i.test(r.situacao);
     extra=`<div class="steps">${[1,2,3,4].map(i=>`<i class="${i<=p?(rec&&i===p?'rec':'on'):''}"></i>`).join('')}</div><div class="stepl"><span>Sessão</span><span>${rec?'Recurso':'Habilitação'}</span><span>Adjudicação</span><span>Homologação</span></div>`;
     if(r.obs) extra+=`<span style="color:var(--susp);font-size:12px">${esc(r.obs)}</span>`; }
-  return `<li class="ag ${hoje&&tipo==='a'?'today':''}"><div class="dt"><b>${esc(dia(r.data))}</b><span>${esc(tipo==='a'?quando(r.data)+(r.hora?' · '+r.hora:''):r.situacao)}</span></div>
+  return `<li class="ag ${hoje&&tipo==='a'?'today':''}" data-n="${esc(r.n)}" tabindex="0"><div class="dt"><b>${esc(dia(r.data))}</b><span>${esc(tipo==='a'?quando(r.data)+(r.hora?' · '+r.hora:''):r.situacao)}</span></div>
     <div class="who"><b>${esc(r.cidade)} / ${esc(r.uf)}</b><span title="${esc(r.objeto)}">${esc(r.objeto||'Objeto ainda não cadastrado')}</span>${extra}</div>
     <div class="amt">${esc(curto(val))}<small>${esc(r.plataforma)}</small></div></li>`;
 }
@@ -341,14 +357,20 @@ bars('bDesc', ET.filter(e=>e.k!=='A disputar'&&e.k!=='Suspensa').map(e=>{const r
 
 /* tabela */
 const chips=document.getElementById('chips');
-chips.innerHTML=`<button class="chip" type="button" data-k="" aria-pressed="true">Todas</button>`+ET.map(e=>`<button class="chip" type="button" data-k="${esc(e.k)}" aria-pressed="false"><i style="background:${e.c}"></i>${esc(e.t)}</button>`).join('')+`<input class="search" id="busca" type="search" placeholder="Buscar cidade, objeto, plataforma…" aria-label="Buscar">`;
+chips.innerHTML=`<button class="chip" type="button" data-k="" aria-pressed="true">Todas</button>`+ET.map(e=>`<button class="chip" type="button" data-k="${esc(e.k)}" aria-pressed="false"><i style="background:${e.c}"></i>${esc(e.t)}</button>`).join('')+`<select class="search sel" id="ordSel" aria-label="Ordenar por"><option value="data">Ordenar: data</option><option value="valor_estimado:-1">Maior valor estimado</option><option value="lance:-1">Maior lance</option><option value="desconto_pct:-1">Maior desconto</option><option value="cidade">Cidade (A–Z)</option><option value="etapa">Situação</option></select>`+`<input class="search" id="busca" type="search" placeholder="Buscar cidade, objeto, plataforma…" aria-label="Buscar">`;
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip'); if(b) setFiltro(b.dataset.k);});
+document.getElementById('ordSel').addEventListener('change',e=>{const [k,d]=e.target.value.split(':'); ordem={k,d:d?-1:1};
+  document.querySelectorAll('th[data-s]').forEach(h=>h.toggleAttribute('aria-sort',false)); const th=document.querySelector(`th[data-s="${k}"]`); if(th) th.setAttribute('aria-sort',ordem.d===1?'ascending':'descending'); drawTable();});
 document.getElementById('busca').addEventListener('input',e=>{busca=e.target.value.toLowerCase();drawTable();});
 function drawTable(){
   const rs=DATA.filter(r=>(!filtro||r.etapa===filtro)&&(!busca||[r.cidade,r.objeto,r.plataforma,r.uf,r.situacao,r.edital].join(' ').toLowerCase().includes(busca)))
-    .sort((a,b)=>(a.data+(a.hora||'')).localeCompare(b.data+(b.hora||'')));
+    .sort((a,b)=>{const k=ordem.k; let x=a[k], y=b[k];
+      if(k==='data'){x=a.data+(a.hora||''); y=b.data+(b.hora||'');}
+      if(k==='n'){x=parseFloat(a.n)+(a.n.includes('A')?.5:0); y=parseFloat(b.n)+(b.n.includes('A')?.5:0);}
+      if(x==null||x==='') return 1; if(y==null||y==='') return -1;
+      return (typeof x==='number'? x-y : String(x).localeCompare(String(y),'pt-BR'))*ordem.d;});
   document.getElementById('count').textContent=`Mostrando ${rs.length} de ${DATA.length} licitações${filtro?' · etapa: '+EC[filtro].t:''}.`;
-  document.getElementById('tbody').innerHTML=rs.map(r=>`<tr><td>${esc(r.n)}</td><td style="white-space:nowrap">${esc(dia(r.data))}${r.hora?' '+esc(r.hora):''}</td><td>${esc(r.cidade)}/${esc(r.uf)}${r.edital?`<span class="obs">Edital ${esc(r.edital)}</span>`:''}</td><td>${esc(r.objeto||'—')}${r.modalidade?`<span class="obs">${esc(r.modalidade)}</span>`:''}</td><td>${esc(r.plataforma)}</td><td class="num">${esc(brl(r.valor_estimado))}</td><td class="num">${r.lance==null?'—':esc(pct(r.desconto_pct))}</td><td class="num">${esc(brl(r.lance))}</td><td><span class="st"><i style="background:${EC[r.etapa].c}"></i>${esc(r.situacao||r.etapa)}</span>${r.obs?`<span class="obs">${esc(r.obs)}</span>`:''}</td></tr>`).join('') || '<tr><td colspan="9" class="sub">Nada encontrado.</td></tr>';
+  document.getElementById('tbody').innerHTML=rs.map(r=>`<tr data-n="${esc(r.n)}" tabindex="0"><td>${esc(r.n)}</td><td style="white-space:nowrap">${esc(dia(r.data))}${r.hora?' '+esc(r.hora):''}</td><td>${esc(r.cidade)}/${esc(r.uf)}${r.edital?`<span class="obs">Edital ${esc(r.edital)}</span>`:''}</td><td>${esc(r.objeto||'—')}${r.modalidade?`<span class="obs">${esc(r.modalidade)}</span>`:''}</td><td>${esc(r.plataforma)}</td><td class="num">${esc(brl(r.valor_estimado))}</td><td class="num">${r.lance==null?'—':esc(pct(r.desconto_pct))}</td><td class="num">${esc(brl(r.lance))}</td><td><span class="st"><i style="background:${EC[r.etapa].c}"></i>${esc(r.situacao||r.etapa)}</span>${r.obs?`<span class="obs">${esc(r.obs)}</span>`:''}</td></tr>`).join('') || '<tr><td colspan="9" class="sub">Nada encontrado.</td></tr>';
 }
 function setFiltro(k, rolar){
   filtro = filtro===k && rolar ? '' : k;
@@ -357,6 +379,38 @@ function setFiltro(k, rolar){
   if(rolar) document.getElementById('lista').scrollIntoView({behavior:'smooth'});
 }
 drawLegend(); drawTable();
+
+/* interações: indicadores, ordenação, detalhes */
+const kpisEl=document.getElementById('kpis');
+const kpiGo=e=>{const c=e.target.closest('.kpi[data-k]'); if(!c) return; if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ') return; e.preventDefault(); setFiltro(c.dataset.k, true);};
+kpisEl.addEventListener('click',kpiGo); kpisEl.addEventListener('keydown',kpiGo);
+document.querySelector('thead').addEventListener('click',e=>{const th=e.target.closest('th[data-s]'); if(!th) return;
+  ordem = ordem.k===th.dataset.s ? {k:ordem.k,d:-ordem.d} : {k:th.dataset.s,d:1};
+  document.querySelectorAll('th[data-s]').forEach(h=>h.removeAttribute('aria-sort'));
+  th.setAttribute('aria-sort', ordem.d===1?'ascending':'descending'); drawTable();});
+const dwbg=document.getElementById('dwbg');
+let ultimoFoco=null;
+function abrir(n){const r=DATA.find(x=>x.n===n); if(!r) return; ultimoFoco=document.activeElement;
+  const e=EC[r.etapa];
+  document.getElementById('dwTag').innerHTML=`<i style="background:${e.c}"></i>${esc(e.t)}`;
+  document.getElementById('dwT').textContent=r.cidade+' / '+r.uf;
+  document.getElementById('dwSub').textContent=`Nº ${r.n} · ${dia(r.data)}${r.hora?' às '+r.hora:''}${r.etapa==='A disputar'?' · '+quando(r.data):''}`;
+  document.getElementById('dwObj').textContent=r.objeto||'Objeto ainda não cadastrado na planilha.';
+  const it=[['Situação',r.situacao||'Aguardando sessão'],['Plataforma',r.plataforma],['Edital',r.edital||'—'],['Modalidade',r.modalidade||'—'],['Valor estimado',brl(r.valor_estimado)],['Nosso lance',brl(r.lance)],['Desconto',r.lance==null?'—':pct(r.desconto_pct)],['Garantia de proposta',r.garantia||'—']];
+  if(r.lance!=null&&r.valor_estimado!=null) it.push(['Diferença para o estimado',brl(r.valor_estimado-r.lance)]);
+  if(r.obs) it.push(['Observação',r.obs]);
+  document.getElementById('dwDl').innerHTML=it.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
+  let st='';
+  if(r.etapa==='Em andamento'||r.etapa==='Vencida'){const p=r.etapa==='Vencida'?4:passo(r.situacao), rec=/recurso/i.test(r.situacao||'');
+    st=`<h3 style="margin-top:24px;color:var(--cream);font-size:22px">Fase do processo</h3><div class="steps">${[1,2,3,4].map(i=>`<i class="${i<=p?(rec&&i===p?'rec':'on'):''}"></i>`).join('')}</div><div class="stepl"><span>Sessão</span><span>${rec?'Recurso':'Habilitação'}</span><span>Adjudicação</span><span>Homologação</span></div>`;}
+  document.getElementById('dwSteps').innerHTML=st;
+  dwbg.hidden=false; document.getElementById('dwX').focus();}
+function fechar(){dwbg.hidden=true; if(ultimoFoco&&ultimoFoco.focus) ultimoFoco.focus();}
+const abreDe=e=>{const el=e.target.closest('[data-n]'); if(!el) return; if(e.type==='keydown'&&e.key!=='Enter') return; abrir(el.dataset.n);};
+['tbody','agenda','andamento'].forEach(id=>{const el=document.getElementById(id); el.addEventListener('click',abreDe); el.addEventListener('keydown',abreDe);});
+document.getElementById('dwX').addEventListener('click',fechar);
+dwbg.addEventListener('click',e=>{if(e.target===dwbg) fechar();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dwbg.hidden) fechar();});
 
 /* tela cheia e rolagem automática */
 document.getElementById('bFull').addEventListener('click',async()=>{try{ if(document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); }catch(e){ document.getElementById('bFull').textContent='Use F11 para tela cheia'; }});
