@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de Licitações VIDE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sala de obras de alto padrão — calma, segura, sem ruído; números grandes legíveis a 4 metros.
+   IDEA: a prancha de controle de obra fixada na parede do escritório, com carimbo da construtora.
+   PICTURE: anel da carteira por etapa com o total ao centro, ao lado dos indicadores; linha do processo licitatório.
+   COLOUR and TYPE: grafite profundo, bronze VIDE #91784E e creme #E8D8D0; Cormorant para números e títulos, Jost (geométrica como o logotipo) no corpo.
+   LAYOUT: cabeçalho-carimbo, faixa-herói anel+indicadores, agenda e andamento lado a lado, gráficos, lista completa, glossário. */
+:root{color-scheme:dark;
+  --bg:#0f0d0b;--bg2:#16130f;--card:#1b1713;--card2:#221d18;--line:#332c24;--line2:#4a3f31;
+  --ink:#f4ede6;--mut:#a9998a;--cream:#E8D8D0;--bronze:#91784E;--gold:#D2B27A;
+  --venc:#86c38a;--and:#D2B27A;--disp:#E8D8D0;--nao:#6f665d;--susp:#d0705c;
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',Aptos,system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);overflow-x:clip;font-variant-numeric:tabular-nums;
+  background-image:radial-gradient(1200px 600px at 88% -8%,rgba(145,120,78,.22),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(145,120,78,.10),transparent 60%)}
+.wrap{max-width:1880px;margin:0 auto;padding:clamp(16px,2.2vw,44px) max(3vw,16px)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;line-height:1.05;text-wrap:balance}
+.hd{display:flex;align-items:center;gap:clamp(14px,2vw,32px);flex-wrap:wrap;padding-bottom:clamp(14px,1.4vw,24px);border-bottom:1px solid var(--bronze);position:relative}
+.hd::after{content:"";position:absolute;left:0;right:0;bottom:-5px;border-bottom:1px solid var(--line)}
+.logo{height:clamp(64px,6.4vw,120px);width:auto;display:block;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5))}
+.tt{flex:1 1 300px}
+.tt h1{font-size:clamp(32px,3.2vw,60px);color:var(--cream);font-weight:500}
+.tt p{margin:6px 0 0;color:var(--gold);font-size:clamp(14px,1vw,18px)}
+.clock{text-align:right}
+.clock b{display:block;font:500 clamp(34px,3.4vw,64px)/1 var(--serif);color:var(--cream)}
+.clock span{color:var(--mut);font-size:clamp(13px,.95vw,17px)}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;width:100%;justify-content:flex-end;margin-top:-4px}
+.btn{font:500 14px var(--sans);color:var(--cream);background:var(--card);border:1px solid var(--line2);border-radius:999px;padding:0 18px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:var(--gold)}.btn:focus-visible,.chip:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn[aria-pressed=true]{background:var(--bronze);border-color:var(--bronze);color:#140f0a}
+.lead{font-size:clamp(18px,1.55vw,30px);line-height:1.4;margin:clamp(16px,1.6vw,28px) 0;max-width:72ch;font-weight:300}
+.lead strong{color:var(--gold);font-weight:500}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(14px,1.4vw,26px);align-items:stretch}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:clamp(16px,1.4vw,28px);box-shadow:0 20px 50px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(232,216,208,.05)}
+.card h2{font-size:clamp(22px,1.7vw,34px);color:var(--cream);font-weight:500}
+.card .sub{color:var(--mut);font-size:clamp(13px,.9vw,16px);margin:4px 0 14px}
+.ring{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
+.fig{position:relative;aspect-ratio:1;max-height:440px;width:100%}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.legend li{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:baseline;font-size:clamp(14px,1vw,18px);cursor:pointer;border-radius:8px;padding:4px 6px}
+.legend li:hover,.legend li.on{background:rgba(232,216,208,.06)}
+.legend i{width:14px;height:14px;border-radius:4px;transform:translateY(2px)}
+.legend b{font:600 clamp(22px,1.6vw,30px)/1 var(--serif);color:var(--cream)}
+.legend small{grid-column:2/4;color:var(--mut);font-size:clamp(12px,.8vw,14px);margin-top:-4px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1vw,18px)}
+.kpi{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,1.2vw,22px);overflow:hidden}
+.kpi::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c)}
+.kpi h3{font:500 clamp(13px,.9vw,16px)/1.2 var(--sans);color:var(--mut)}
+.kpi .n{font:600 clamp(48px,4.6vw,92px)/1 var(--serif);color:var(--c);margin:6px 0 4px}
+.kpi .v{font-size:clamp(16px,1.2vw,22px);color:var(--ink);white-space:nowrap}
+.kpi p{margin:8px 0 0;color:var(--mut);font-size:clamp(12px,.82vw,14px);line-height:1.4}
+.rate{margin-top:clamp(10px,1vw,18px);display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center}
+.rate .pct{font:600 clamp(40px,3.4vw,66px)/1 var(--serif);color:var(--gold)}
+.meter{height:14px;border-radius:99px;background:var(--card2);overflow:hidden;display:flex;border:1px solid var(--line)}
+.meter span{height:100%}
+.rate p{grid-column:1/3;margin:0;color:var(--mut);font-size:clamp(12px,.85vw,15px)}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.4vw,26px);margin-top:clamp(14px,1.4vw,26px)}
+.agenda{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ag{display:grid;grid-template-columns:92px 1fr auto;gap:16px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
+.ag.today{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.dt{text-align:center;border-right:1px solid var(--line);padding-right:12px}
+.dt b{display:block;font:600 clamp(28px,2.2vw,42px)/1 var(--serif);color:var(--cream)}
+.dt span{font-size:12px;color:var(--gold);white-space:nowrap}
+.who b{display:block;font-weight:500;font-size:clamp(15px,1.1vw,20px)}
+.who span{display:block;color:var(--mut);font-size:clamp(13px,.88vw,15px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amt{text-align:right;white-space:nowrap;font-size:clamp(14px,1vw,18px)}
+.amt small{display:block;color:var(--mut);font-size:12px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:8px}
+.steps i{height:6px;border-radius:9px;background:var(--line)}
+.steps i.on{background:var(--and)}.steps i.rec{background:var(--susp)}
+.stepl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;font-size:11px;color:var(--mut);margin-top:3px}
+.proc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:clamp(14px,1.4vw,26px);counter-reset:p}
+.proc div{position:relative;padding:18px 18px 18px 0}
+.proc div::before{content:"";display:block;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--bronze);margin-bottom:12px;position:relative;z-index:1}
+.proc div::after{content:"";position:absolute;top:26px;left:16px;right:0;height:2px;background:linear-gradient(90deg,var(--bronze),var(--line2))}
+.proc div:last-child::after{display:none}
+.proc b{display:block;font:600 clamp(18px,1.3vw,24px)/1.1 var(--serif);color:var(--cream)}
+.proc span{display:block;color:var(--mut);font-size:clamp(12px,.85vw,15px);margin-top:4px;padding-right:8px}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(80px,32%) 1fr auto;gap:12px;align-items:center;font-size:clamp(14px,1vw,18px)}
+.bar .tr{height:clamp(14px,1.1vw,20px);background:var(--bg2);border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.bar .tr span{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--bronze),var(--gold))}
+.bar em{font-style:normal;font-weight:600;color:var(--cream);white-space:nowrap}
+.bar em small{font-weight:400;color:var(--mut);margin-left:6px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.4vw,26px);margin-top:clamp(14px,1.4vw,26px)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.chip{font:500 14px var(--sans);min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip i{width:10px;height:10px;border-radius:50%}
+.chip[aria-pressed=true]{background:var(--cream);color:#16110c;border-color:var(--cream)}
+.search{margin-left:auto;font:16px var(--sans);background:var(--bg2);color:var(--ink);border:1px solid var(--line2);border-radius:999px;min-height:44px;padding:0 18px;width:min(320px,100%)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:clamp(13px,.92vw,16px)}
+th{text-align:left;font-weight:500;color:var(--gold);font-size:13px;padding:10px;border-bottom:1px solid var(--bronze);white-space:nowrap;position:sticky;top:0;background:var(--card)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.num,th.num{text-align:right;white-space:nowrap}
+tbody tr:hover td{background:rgba(232,216,208,.035)}
+.st{display:inline-flex;gap:8px;align-items:center;white-space:nowrap}
+.st i{width:9px;height:9px;border-radius:50%}
+.obs{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+.count{color:var(--mut);font-size:14px}
+details{margin-top:clamp(14px,1.4vw,26px)}
+summary{cursor:pointer;font:500 clamp(20px,1.4vw,28px) var(--serif);color:var(--gold);list-style-position:inside}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 28px;margin:16px 0 0}
+dt{font-weight:500;color:var(--cream)}dd{margin:2px 0 0;color:var(--mut);font-size:15px}
+.ft{margin-top:clamp(20px,2vw,36px);padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--bronze);font-size:13px}
+.tip{position:absolute;pointer-events:none;background:#0b0907;border:1px solid var(--line2);border-radius:10px;padding:8px 12px;font-size:14px;white-space:nowrap;opacity:0;transition:opacity .15s;z-index:5}
+@media (max-width:1200px){.hero{grid-template-columns:1fr}.row3{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.row2,.row3{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.proc{grid-template-columns:1fr}.proc div::after{display:none}}
+@media (max-width:600px){.ring{grid-template-columns:1fr}.fig{max-width:300px;margin:0 auto}.ag{grid-template-columns:70px 1fr}.amt{grid-column:2;text-align:left}.clock{text-align:left}.ctl{justify-content:flex-start}.search{margin-left:0}
+  table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--gold);font-size:12px}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:no-preference){.arc{transition:opacity .2s}.kpi,.card{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(10px)}}}
+</style>
+</head>
+<body>
+<div class="wrap" id="topo">
+  <header class="hd">
+    <img class="logo" src="logo.png" alt="VIDE Construtora">
+    <div class="tt">
+      <h1>Painel de Licitações</h1>
+      <p id="upd">Carteira da VIDE Construtora</p>
+    </div>
+    <div class="clock"><b id="hora">—</b><span id="dia">—</span></div>
+    <div class="ctl">
+      <button class="btn" id="bFull" type="button">⛶ Tela cheia</button>
+      <button class="btn" id="bAuto" type="button" aria-pressed="false">▶ Rolagem automática (TV)</button>
+    </div>
+  </header>
+
+  <p class="lead" id="lead"></p>
+
+  <section class="hero">
+    <div class="card">
+      <h2>Onde está cada licitação</h2>
+      <p class="sub">O anel mostra a carteira inteira. Toque numa etapa para filtrar a lista.</p>
+      <div class="ring">
+        <div class="fig" id="ringBox"><svg id="ring" role="img" aria-label="Licitações por etapa"></svg><div class="tip" id="tip"></div></div>
+        <ul class="legend" id="legend"></ul>
+      </div>
+    </div>
+    <div>
+      <div class="kpis" id="kpis"></div>
+      <div class="card rate">
+        <div class="pct" id="ratePct">—</div>
+        <div class="meter" id="rateBar" aria-hidden="true"></div>
+        <p id="rateTxt"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="row2">
+    <div class="card">
+      <h2>Próximas disputas</h2>
+      <p class="sub">Sessões marcadas, da mais próxima para a mais distante. Valor = estimado pela prefeitura.</p>
+      <ul class="agenda" id="agenda"></ul>
+    </div>
+    <div class="card">
+      <h2>Em andamento — onde estamos na frente</h2>
+      <p class="sub">A barra mostra em que fase do processo cada uma está. Valor = nosso lance.</p>
+      <ul class="agenda" id="andamento"></ul>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:clamp(14px,1.4vw,26px)">
+    <h2>Como uma licitação anda</h2>
+    <div class="proc">
+      <div><b>1 · Edital</b><span>A prefeitura publica a obra, o valor estimado e as regras.</span></div>
+      <div><b>2 · Sessão</b><span>As empresas dão lances; vence o menor preço válido.</span></div>
+      <div><b>3 · Habilitação</b><span>O órgão confere os documentos de quem ficou em 1º.</span></div>
+      <div><b>4 · Adjudicação</b><span>O objeto é entregue oficialmente à vencedora.</span></div>
+      <div><b>5 · Homologação</b><span>Aprovação final. Depois vem o contrato e a obra.</span></div>
+    </div>
+  </section>
+
+  <section class="row3">
+    <div class="card"><h2>Por estado</h2><p class="sub">Quantidade e valor estimado somado.</p><div class="bars" id="bUF"></div></div>
+    <div class="card"><h2>Por plataforma</h2><p class="sub">Portal onde a disputa acontece.</p><div class="bars" id="bPlat"></div></div>
+    <div class="card"><h2>Nosso desconto</h2><p class="sub">Desconto médio do lance sobre o estimado, por etapa.</p><div class="bars" id="bDesc"></div></div>
+  </section>
+
+  <section class="card" id="lista" style="margin-top:clamp(14px,1.4vw,26px)">
+    <h2>Lista completa</h2>
+    <p class="sub count" id="count"></p>
+    <div class="tools" id="chips"></div>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Nº</th><th>Data</th><th>Cidade</th><th>Objeto</th><th>Plataforma</th><th class="num">Valor estimado</th><th class="num">Desconto</th><th class="num">Nosso lance</th><th>Situação</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details>
+    <summary>Glossário — o que significa cada termo</summary>
+    <dl>
+      <div><dt>Valor estimado</dt><dd>Quanto a prefeitura calculou que a obra custa. É o teto da disputa.</dd></div>
+      <div><dt>Lance</dt><dd>O preço final que a VIDE ofereceu na sessão.</dd></div>
+      <div><dt>Desconto</dt><dd>Quanto o nosso lance ficou abaixo do valor estimado.</dd></div>
+      <div><dt>Habilitação</dt><dd>Conferência dos documentos da empresa mais bem colocada.</dd></div>
+      <div><dt>Adjudicação</dt><dd>O órgão declara oficialmente quem venceu.</dd></div>
+      <div><dt>Homologação</dt><dd>Aprovação final do processo; depois vem o contrato.</dd></div>
+      <div><dt>Recurso</dt><dd>Outra empresa contesta o resultado; a VIDE responde com contrarrazões.</dd></div>
+      <div><dt>Suspensa</dt><dd>O órgão parou a licitação (ajuste de edital, impugnação ou decisão interna).</dd></div>
+      <div><dt>Inabilitado</dt><dd>Preço bom, mas algum documento não foi aceito.</dd></div>
+    </dl>
+  </details>
+
+  <footer class="ft"><span>VIDE CONSTRUTORA • CONCRETIZAMOS SONHOS COM PROPÓSITO</span><span>(11) 92072-4475 · @videconstrutora · construtoravide@gmail.com</span></footer>
+</div>
+
+<script>
+{
+const load = () => fetch('dados.json?t=' + Date.now(), {cache: 'no-store'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+let versao = null;
+const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+load().then(j => { versao = j.atualizado_em; iniciar(j.licitacoes, j); })
+  .catch(() => { document.getElementById('lead').textContent = 'Não foi possível carregar os dados agora. Recarregue a página em instantes.'; });
+setInterval(() => { load().then(j => { if (versao && j.atualizado_em !== versao) location.reload(); }).catch(() => {}); }, 3 * 60 * 1000);
+function iniciar(DATA, META) {
+const ET = [
+  {k:'Vencida',c:'var(--venc)',hex:'#86c38a',t:'Vencidas',d:'Homologadas para a VIDE'},
+  {k:'Em andamento',c:'var(--and)',hex:'#D2B27A',t:'Em andamento',d:'Na frente: habilitação, adjudicação ou recurso'},
+  {k:'A disputar',c:'var(--disp)',hex:'#E8D8D0',t:'A disputar',d:'Sessão ainda vai acontecer'},
+  {k:'Não vencida',c:'var(--nao)',hex:'#6f665d',t:'Não vencidas',d:'Outra empresa à frente, inabilitação ou desistência'},
+  {k:'Suspensa',c:'var(--susp)',hex:'#d0705c',t:'Suspensas',d:'Paradas pelo órgão'}
+];
+const EC = Object.fromEntries(ET.map(e=>[e.k,e]));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const brl = v => v==null ? '—' : v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const curto = v => { if(v==null||!v) return '—'; if(v>=1e6) return 'R$ '+(v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:2})+' mi'; if(v>=1e3) return 'R$ '+Math.round(v/1e3).toLocaleString('pt-BR')+' mil'; return brl(v); };
+const pct = v => v==null ? '—' : v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
+const sum = (rs,k) => rs.reduce((a,r)=>a+(Number(r[k])||0),0);
+const dia = s => s.slice(8,10)+'/'+s.slice(5,7);
+const hojeISO = () => { const t=new Date(); return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0'); };
+const diasAte = s => Math.round((Date.parse(s)-Date.parse(hojeISO()))/864e5);
+const quando = s => { const d=diasAte(s); return d===0?'Hoje':d===1?'Amanhã':d<0?'há '+(-d)+' dias':'em '+d+' dias'; };
+const by = k => ET.map(e=>({...e,rows:DATA.filter(r=>r.etapa===e.k)}));
+const G = by();
+let filtro = '', busca = '';
+
+document.getElementById('upd').textContent = 'Carteira da VIDE Construtora — dados atualizados em ' + new Date(META.atualizado_em).toLocaleString('pt-BR', {day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'});
+/* relógio */
+const hEl=document.getElementById('hora'), dEl=document.getElementById('dia');
+const tick=()=>{const n=new Date();hEl.textContent=n.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});dEl.textContent=n.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});};
+tick(); setInterval(tick,15000);
+
+/* frase principal */
+const prox = DATA.filter(r=>r.etapa==='A disputar'&&r.data>=hojeISO()).sort((a,b)=>(a.data+(a.hora||'99')).localeCompare(b.data+(b.hora||'99')));
+const gV=G[0].rows, gA=G[1].rows, gD=G[2].rows;
+const p0=prox[0];
+document.getElementById('lead').innerHTML =
+  `A VIDE já venceu <strong>${gV.length} licitações</strong> (${esc(curto(sum(gV,'lance')))} em lances vencedores), está na frente em <strong>${gA.length}</strong> (${esc(curto(sum(gA,'lance')))}) e tem <strong>${prox.length} disputas</strong> pela frente.` +
+  (p0 ? ` A próxima é <strong>${esc(quando(p0.data).toLowerCase())}</strong>, em ${esc(p0.cidade)}/${esc(p0.uf)}${p0.hora?' às '+esc(p0.hora):''}.` : '');
+
+/* anel */
+const ring=document.getElementById('ring'), tip=document.getElementById('tip'), box=document.getElementById('ringBox');
+function drawRing(){
+  const W=box.clientWidth, H=box.clientHeight, R=Math.min(W,H)/2-6, r=R*0.72, cx=W/2, cy=H/2, total=DATA.length;
+  let a0=-Math.PI/2, out='';
+  const gap=0.018;
+  G.forEach((g,i)=>{ if(!g.rows.length) return;
+    const a1=a0+g.rows.length/total*Math.PI*2;
+    const s=a0+gap/2, e=a1-gap/2, big=(e-s)>Math.PI?1:0;
+    const P=(rad,a)=>[cx+rad*Math.cos(a),cy+rad*Math.sin(a)];
+    const [x1,y1]=P(R,s),[x2,y2]=P(R,e),[x3,y3]=P(r,e),[x4,y4]=P(r,s);
+    const op = filtro && filtro!==g.k ? .25 : 1;
+    out+=`<path class="arc" data-k="${esc(g.k)}" d="M${x1},${y1}A${R},${R} 0 ${big} 1 ${x2},${y2}L${x3},${y3}A${r},${r} 0 ${big} 0 ${x4},${y4}Z" fill="${g.hex}" opacity="${op}" style="cursor:pointer"></path>`;
+    a0=a1; });
+  out+=`<circle cx="${cx}" cy="${cy}" r="${r-10}" fill="none" stroke="#332c24"/>`;
+  out+=`<text x="${cx}" y="${cy+R*0.08}" text-anchor="middle" fill="#E8D8D0" font-family="Cormorant Garamond,Georgia,serif" font-weight="600" font-size="${Math.round(R*0.52)}">${total}</text>`;
+  out+=`<text x="${cx}" y="${cy+R*0.3}" text-anchor="middle" fill="#a9998a" font-family="Jost,sans-serif" font-size="${Math.max(12,Math.round(R*0.1))}">licitações na carteira</text>`;
+  ring.innerHTML=out;
+}
+const ringObs=new ResizeObserver(drawRing); ringObs.observe(box);
+ring.addEventListener('mousemove',e=>{const p=e.target.closest('.arc'); if(!p){tip.style.opacity=0;return;}
+  const g=G.find(x=>x.k===p.dataset.k); const b=box.getBoundingClientRect();
+  tip.textContent=`${g.t}: ${g.rows.length} (${Math.round(g.rows.length/DATA.length*100)}%)`;
+  tip.style.left=Math.min(e.clientX-b.left+12,b.width-160)+'px'; tip.style.top=(e.clientY-b.top+12)+'px'; tip.style.opacity=1;});
+ring.addEventListener('mouseleave',()=>tip.style.opacity=0);
+ring.addEventListener('click',e=>{const p=e.target.closest('.arc'); if(p) setFiltro(p.dataset.k, true);});
+
+const legend=document.getElementById('legend');
+function drawLegend(){ legend.innerHTML=G.map(g=>`<li data-k="${esc(g.k)}" class="${filtro===g.k?'on':''}"><i style="background:${g.c}"></i><span>${esc(g.t)}</span><b>${g.rows.length}</b><small>${esc(g.d)}</small></li>`).join(''); }
+legend.addEventListener('click',e=>{const li=e.target.closest('li'); if(li) setFiltro(li.dataset.k, true);});
+
+/* KPIs */
+const kp=[
+  {t:'Total na carteira',n:DATA.length,v:curto(sum(DATA,'valor_estimado')),p:'Valor estimado somado de todas as licitações.',c:'var(--cream)'},
+  {t:'Vencidas',n:gV.length,v:curto(sum(gV,'lance')),p:'Homologadas. Valor = nossos lances vencedores.',c:'var(--venc)'},
+  {t:'Em andamento',n:gA.length,v:curto(sum(gA,'lance')),p:'Estamos na frente; falta documento, adjudicação ou recurso.',c:'var(--and)'},
+  {t:'A disputar',n:gD.length,v:curto(sum(gD,'valor_estimado')),p:'Sessões marcadas (valor onde já informado).',c:'var(--disp)'},
+  {t:'Não vencidas',n:G[3].rows.length,v:curto(sum(G[3].rows,'valor_estimado')),p:'2º lugar ou abaixo, inabilitação ou desistência.',c:'var(--nao)'},
+  {t:'Suspensas',n:G[4].rows.length,v:curto(sum(G[4].rows,'valor_estimado')),p:'Paradas pelo órgão; podem voltar.',c:'var(--susp)'}
+];
+document.getElementById('kpis').innerHTML=kp.map(k=>`<div class="kpi" style="--c:${k.c}"><h3>${esc(k.t)}</h3><div class="n">${k.n}</div><div class="v">${esc(k.v)}</div><p>${esc(k.p)}</p></div>`).join('');
+
+/* taxa */
+const decid=gV.length+gA.length+G[3].rows.length;
+const frente=gV.length+gA.length;
+document.getElementById('ratePct').textContent=decid?Math.round(frente/decid*100)+'%':'—';
+document.getElementById('rateBar').innerHTML=`<span style="width:${gV.length/decid*100}%;background:var(--venc)"></span><span style="width:${gA.length/decid*100}%;background:var(--and)"></span><span style="width:${G[3].rows.length/decid*100}%;background:var(--nao)"></span>`;
+document.getElementById('rateTxt').textContent=`Das ${decid} disputas que já tiveram sessão, a VIDE venceu ou está na frente em ${frente}. Não contam as suspensas nem as que ainda vão acontecer.`;
+
+/* agenda e andamento */
+const passo = s => { s=(s||'').toLowerCase(); if(s.startsWith('homolog')) return 4; if(s.includes('adjudic')) return 3; return 2; };
+function item(r, tipo){
+  const hoje = r.data===hojeISO();
+  const val = tipo==='a' ? r.valor_estimado : r.lance;
+  let extra='';
+  if(tipo==='b'){ const p=passo(r.situacao), rec=/recurso/i.test(r.situacao);
+    extra=`<div class="steps">${[1,2,3,4].map(i=>`<i class="${i<=p?(rec&&i===p?'rec':'on'):''}"></i>`).join('')}</div><div class="stepl"><span>Sessão</span><span>${rec?'Recurso':'Habilitação'}</span><span>Adjudicação</span><span>Homologação</span></div>`;
+    if(r.obs) extra+=`<span style="color:var(--susp);font-size:12px">${esc(r.obs)}</span>`; }
+  return `<li class="ag ${hoje&&tipo==='a'?'today':''}"><div class="dt"><b>${esc(dia(r.data))}</b><span>${esc(tipo==='a'?quando(r.data)+(r.hora?' · '+r.hora:''):r.situacao)}</span></div>
+    <div class="who"><b>${esc(r.cidade)} / ${esc(r.uf)}</b><span title="${esc(r.objeto)}">${esc(r.objeto||'Objeto ainda não cadastrado')}</span>${extra}</div>
+    <div class="amt">${esc(curto(val))}<small>${esc(r.plataforma)}</small></div></li>`;
+}
+document.getElementById('agenda').innerHTML = prox.slice(0,7).map(r=>item(r,'a')).join('') || '<li class="sub">Nenhuma sessão marcada.</li>';
+document.getElementById('andamento').innerHTML = gA.slice().sort((a,b)=>b.data.localeCompare(a.data)).map(r=>item(r,'b')).join('') || '<li class="sub">Nenhuma em andamento.</li>';
+
+/* barras */
+function bars(id, rows){ const mx=Math.max(...rows.map(r=>r.w),1);
+  document.getElementById(id).innerHTML=rows.map(r=>`<div class="bar"><span>${esc(r.l)}</span><div class="tr"><span style="width:${r.w/mx*100}%;${r.c?'background:'+r.c:''}"></span></div><em>${esc(r.n)}${r.s?`<small>${esc(r.s)}</small>`:''}</em></div>`).join(''); }
+const grp=(k)=>Object.entries(DATA.reduce((m,r)=>{(m[r[k]]=m[r[k]]||[]).push(r);return m;},{})).sort((a,b)=>b[1].length-a[1].length);
+bars('bUF', grp('uf').map(([k,rs])=>({l:k,w:rs.length,n:rs.length,s:curto(sum(rs,'valor_estimado'))})));
+bars('bPlat', grp('plataforma').map(([k,rs])=>({l:k,w:rs.length,n:rs.length})));
+bars('bDesc', ET.filter(e=>e.k!=='A disputar'&&e.k!=='Suspensa').map(e=>{const rs=DATA.filter(r=>r.etapa===e.k&&r.lance!=null&&r.desconto_pct!=null); const m=rs.length?sum(rs,'desconto_pct')/rs.length:0; return {l:e.t,w:m,n:pct(m),s:rs.length+' lances',c:e.c};}));
+
+/* tabela */
+const chips=document.getElementById('chips');
+chips.innerHTML=`<button class="chip" type="button" data-k="" aria-pressed="true">Todas</button>`+ET.map(e=>`<button class="chip" type="button" data-k="${esc(e.k)}" aria-pressed="false"><i style="background:${e.c}"></i>${esc(e.t)}</button>`).join('')+`<input class="search" id="busca" type="search" placeholder="Buscar cidade, objeto, plataforma…" aria-label="Buscar">`;
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip'); if(b) setFiltro(b.dataset.k);});
+document.getElementById('busca').addEventListener('input',e=>{busca=e.target.value.toLowerCase();drawTable();});
+function drawTable(){
+  const rs=DATA.filter(r=>(!filtro||r.etapa===filtro)&&(!busca||[r.cidade,r.objeto,r.plataforma,r.uf,r.situacao,r.edital].join(' ').toLowerCase().includes(busca)))
+    .sort((a,b)=>(a.data+(a.hora||'')).localeCompare(b.data+(b.hora||'')));
+  document.getElementById('count').textContent=`Mostrando ${rs.length} de ${DATA.length} licitações${filtro?' · etapa: '+EC[filtro].t:''}.`;
+  document.getElementById('tbody').innerHTML=rs.map(r=>`<tr><td>${esc(r.n)}</td><td style="white-space:nowrap">${esc(dia(r.data))}${r.hora?' '+esc(r.hora):''}</td><td>${esc(r.cidade)}/${esc(r.uf)}${r.edital?`<span class="obs">Edital ${esc(r.edital)}</span>`:''}</td><td>${esc(r.objeto||'—')}${r.modalidade?`<span class="obs">${esc(r.modalidade)}</span>`:''}</td><td>${esc(r.plataforma)}</td><td class="num">${esc(brl(r.valor_estimado))}</td><td class="num">${r.lance==null?'—':esc(pct(r.desconto_pct))}</td><td class="num">${esc(brl(r.lance))}</td><td><span class="st"><i style="background:${EC[r.etapa].c}"></i>${esc(r.situacao||r.etapa)}</span>${r.obs?`<span class="obs">${esc(r.obs)}</span>`:''}</td></tr>`).join('') || '<tr><td colspan="9" class="sub">Nada encontrado.</td></tr>';
+}
+function setFiltro(k, rolar){
+  filtro = filtro===k && rolar ? '' : k;
+  chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed', String(c.dataset.k===filtro)));
+  drawTable(); drawLegend(); drawRing();
+  if(rolar) document.getElementById('lista').scrollIntoView({behavior:'smooth'});
+}
+drawLegend(); drawTable();
+
+/* tela cheia e rolagem automática */
+document.getElementById('bFull').addEventListener('click',async()=>{try{ if(document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); }catch(e){ document.getElementById('bFull').textContent='Use F11 para tela cheia'; }});
+let auto=false, raf=0, pausa=0, acc=0;
+const bAuto=document.getElementById('bAuto');
+function passoAuto(t){
+  if(!auto) return;
+  const fim = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+  if(pausa>t){ raf=requestAnimationFrame(passoAuto); return; }
+  if(fim){ pausa=t+6000; setTimeout(()=>window.scrollTo({top:0,behavior:'smooth'}),5000); }
+  else { acc+=0.6; if(acc>=1){ window.scrollBy(0,Math.floor(acc)); acc-=Math.floor(acc);} if(window.scrollY<4 && !pausa) pausa=t+6000; }
+  raf=requestAnimationFrame(passoAuto);
+}
+function setAuto(on){auto=on; store.set('vide-auto', on ? '1' : '0'); bAuto.setAttribute('aria-pressed',String(auto)); bAuto.textContent=auto?'❚❚ Pausar rolagem':'▶ Rolagem automática (TV)'; pausa=performance.now()+4000; cancelAnimationFrame(raf); if(auto) raf=requestAnimationFrame(passoAuto);}
+bAuto.addEventListener('click',()=>setAuto(!auto));
+if (store.get('vide-auto') === '1') setAuto(true);
+}
+}
+</script>
+</body>
+</html>
