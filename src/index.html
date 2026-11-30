@@ -253,6 +253,12 @@ th[data-s]{cursor:pointer;user-select:none}th[data-s]:hover{color:var(--cream)}t
 })();
 </script>
 <script>
+window.vdFs=function(){return !!(document.fullscreenElement||document.webkitFullscreenElement||document.webkitCurrentFullScreenElement||document.webkitIsFullScreen||document.mozFullScreenElement||document.msFullscreenElement);};
+window.vdEntrarFs=function(){var d=document.documentElement;var f=d.requestFullscreen||d.webkitRequestFullscreen||d.webkitRequestFullScreen||d.mozRequestFullScreen||d.msRequestFullscreen;if(!f)return false;try{var r=f.call(d);if(r&&r.catch)r.catch(function(){});}catch(e){return false;}return true;};
+window.vdSairFs=function(){var f=document.exitFullscreen||document.webkitExitFullscreen||document.webkitCancelFullScreen||document.mozCancelFullScreen||document.msExitFullscreen;if(f){try{var r=f.call(document);if(r&&r.catch)r.catch(function(){});}catch(e){}}};
+window.vdAlternarFs=function(){if(window.vdFs())window.vdSairFs();else window.vdEntrarFs();};
+</script>
+<script>
 window.onerror=function(msg,src,lin){try{var d=document.getElementById('tvErro');if(!d){d=document.createElement('div');d.id='tvErro';d.style.cssText='position:fixed;left:10px;bottom:10px;z-index:99;background:#3a1510;color:#ffd9cf;font:14px sans-serif;padding:8px 12px;border-radius:8px;max-width:90%';document.body.appendChild(d);}d.textContent='Erro no painel: '+msg+' (linha '+lin+')';}catch(e){}};
 </script>
 </head>
@@ -486,7 +492,10 @@ window.TV = (() => {
     render(rows, meta); tick(); setInterval(tick, 10000);
     setInterval(() => { if (aberto) render(dados, null); }, 30 * 60 * 1000);
     $('tvExit').addEventListener('click', fechar);
-    $('tvFull').addEventListener('click', async () => { try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); } catch (e) {} });
+    $('tvFull').addEventListener('click', () => window.vdAlternarFs());
+    /* entra em tela cheia no primeiro toque do controle remoto ou clique */
+    const autoFs = e => { if (e && e.target && e.target.closest && e.target.closest('#tvFull, #tvExit')) return; if (aberto && !window.vdFs()) window.vdEntrarFs(); };
+    document.addEventListener('keydown', autoFs, true); document.addEventListener('click', autoFs, true);
     const b = $('bTV'); if (b) b.addEventListener('click', abrir);
     document.addEventListener('keydown', e => { if (aberto && e.key === 'Escape') fechar(); });
     ['click', 'keydown', 'touchstart', 'wheel', 'mousemove'].forEach(ev => document.addEventListener(ev, () => { if (!aberto) armar(); }, {passive: true}));
@@ -675,7 +684,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dwbg.hidden) fecha
 window.TV.init(DATA, META);
 
 /* tela cheia e rolagem automática */
-document.getElementById('bFull').addEventListener('click',async()=>{try{ if(document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); }catch(e){ document.getElementById('bFull').textContent='Use F11 para tela cheia'; }});
+document.getElementById('bFull').addEventListener('click',()=>{ if(!window.vdFs() && !window.vdEntrarFs()) document.getElementById('bFull').textContent='Tela cheia: use o menu do navegador'; else if(window.vdFs()) window.vdSairFs(); });
 let auto=false, raf=0, pausa=0, acc=0;
 const bAuto=document.getElementById('bAuto');
 function passoAuto(t){
