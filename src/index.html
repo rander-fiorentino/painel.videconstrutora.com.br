@@ -238,6 +238,21 @@ th[data-s]{cursor:pointer;user-select:none}th[data-s]:hover{color:var(--cream)}t
 @media (prefers-reduced-motion:no-preference){.arc{transition:opacity .2s}.kpi,.card{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(10px)}}}
 </style>
 <script>
+/* substitutos para navegadores de TV antigos (Samsung/LG) */
+(function(){
+  var EP=window.Element&&Element.prototype;
+  if(EP&&!EP.matches){EP.matches=EP.msMatchesSelector||EP.webkitMatchesSelector||function(s){var m=(this.document||this.ownerDocument).querySelectorAll(s),i=m.length;while(--i>=0&&m.item(i)!==this){}return i>-1;};}
+  if(EP&&!EP.closest){EP.closest=function(s){var el=this;while(el&&el.nodeType===1){if(el.matches(s))return el;el=el.parentElement||el.parentNode;}return null;};}
+  if(EP&&!EP.toggleAttribute){EP.toggleAttribute=function(n,f){if(f===undefined)f=!this.hasAttribute(n);if(f)this.setAttribute(n,'');else this.removeAttribute(n);return f;};}
+  if(!window.ResizeObserver){window.ResizeObserver=function(cb){var els=[],self=this,t=0;function fire(){cb(els.map(function(e){return {target:e};}),self);}
+    window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fire,150);});
+    this.observe=function(e){els.push(e);setTimeout(fire,0);};this.unobserve=function(e){els=els.filter(function(x){return x!==e;});};this.disconnect=function(){els=[];};};}
+  function fixScroll(o,name){var orig=o[name];if(!orig)return;o[name]=function(a,b){if(a&&typeof a==='object'){try{return orig.call(this,a);}catch(e){return orig.call(this,a.left||0,a.top||0);}}return orig.apply(this,arguments);};}
+  try{var tst=document.createElement('div');tst.scrollTo({top:0});}catch(e){fixScroll(window,'scrollTo');fixScroll(window,'scrollBy');if(EP){fixScroll(EP,'scrollTo');}}
+  if(EP&&!EP.scrollTo){EP.scrollTo=function(a,b){if(a&&typeof a==='object'){if(a.top!=null)this.scrollTop=a.top;if(a.left!=null)this.scrollLeft=a.left;}else{this.scrollLeft=a;this.scrollTop=b;}};}
+})();
+</script>
+<script>
 window.onerror=function(msg,src,lin){try{var d=document.getElementById('tvErro');if(!d){d=document.createElement('div');d.id='tvErro';d.style.cssText='position:fixed;left:10px;bottom:10px;z-index:99;background:#3a1510;color:#ffd9cf;font:14px sans-serif;padding:8px 12px;border-radius:8px;max-width:90%';document.body.appendChild(d);}d.textContent='Erro no painel: '+msg+' (linha '+lin+')';}catch(e){}};
 </script>
 </head>
@@ -487,7 +502,7 @@ const load = () => fetch('dados.json?t=' + Date.now(), {cache: 'no-store'}).then
 let versao = null;
 const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
 load().then(j => { versao = j.atualizado_em; iniciar(j.licitacoes, j); })
-  .catch(() => { document.getElementById('lead').textContent = 'Não foi possível carregar os dados agora. Recarregue a página em instantes.'; });
+  .catch(e => { document.getElementById('lead').textContent = 'Não foi possível montar o painel: ' + (e && e.message ? e.message : e) + '. Recarregue a página em instantes.'; if (window.onerror) window.onerror(e && e.message ? e.message : String(e), '', 0); });
 setInterval(() => { load().then(j => { if (!versao || j.atualizado_em === versao) return; versao = j.atualizado_em; if (window.TV && window.TV.aberto()) { window.TV.render(j.licitacoes, j); window.__recarregar = true; } else location.reload(); }).catch(() => {}); }, 2 * 60 * 1000);
 function iniciar(DATA, META) {
 const ET = [
