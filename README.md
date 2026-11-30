@@ -1,23 +1,22 @@
 # Painel de Licitações — VIDE Construtora
 
-Site estático (HTML + dados.json), pronto para o GitHub Pages.
+Endereço: **https://painel.videconstrutora.com.br**
 
+Site estático no GitHub Pages. Abre em qualquer navegador ou TV, sem login.
+
+## Arquivos
 - `index.html` — o painel
-- `dados.json` — a carteira de licitações (é o único arquivo que muda nas atualizações)
-- `logo.png` — logotipo oficial
+- `dados.json` — a carteira de licitações (único arquivo que muda nas atualizações)
+- `logo.png`, `favicon.png`, `apple-touch-icon.png` — identidade VIDE
+- `atualizar_dados.py` — gera `dados.json` a partir de uma planilha CSV
+- `CNAME` — domínio personalizado
 
-## Publicar no GitHub Pages
-1. Crie um repositório chamado `painel.videconstrutora.com.br` no GitHub e envie estes arquivos.
-2. Settings → Pages → Source: "Deploy from a branch", branch `main`, pasta `/ (root)`.
-3. Em Settings → Pages → Custom domain, digite `painel.videconstrutora.com.br` e marque "Enforce HTTPS".
+## Como atualizar
+Troque o `dados.json` (pelo Claude, ou rodando `python3 atualizar_dados.py carteira.csv` e enviando o arquivo).
+O site muda em 1–2 minutos. A TV com o painel aberto confere a cada 3 minutos e recarrega sozinha.
 
-## Ligar o domínio (no Registro.br ou onde o domínio estiver)
-Crie um registro DNS:
-- Tipo: CNAME
-- Nome: painel
-- Valor: rander-fiorentino.github.io
+## Na TV
+Abra o endereço, toque em **Tela cheia** e em **Rolagem automática**. A rolagem continua ligada depois de recarregar.
 
-Em até algumas horas, `painel.videconstrutora.com.br` abre o painel.
-
-## Atualizar
-Troque o `dados.json` no repositório. A TV com o painel aberto confere a cada 3 minutos e recarrega sozinha.
+## DNS (Registro.br)
+`CNAME painel → rander-fiorentino.github.io`
