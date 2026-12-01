@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-01T09:30:03-03:00",
+ "atualizado_em": "2026-12-01T09:32:24-03:00",
  "fonte": "PDF licitações_Vide de 30/11/2026",
  "licitacoes": [
   {
@@ -485,7 +485,7 @@
    "desconto_pct": 5.29,
    "lance": 29998.98,
    "situacao": "Homologado",
-   "obs": "Processo 108/2026; contrato 318/2026 emitido, assinatura a confirmar.",
+   "obs": "Processo 108/2026; contrato 318/2026 assinado pela VIDE e reenviado em 01/12; assinatura do órgão a confirmar.",
    "etapa": "Vencida"
   },
   {
@@ -696,12 +696,12 @@
    "plataforma": "BLL",
    "garantia": "",
    "modalidade": "Concorrência eletrônica",
-   "objeto": "",
-   "valor_estimado": null,
+   "objeto": "Construção de barracão na quadra da Escola Pedro Effko",
+   "valor_estimado": 345121.3,
    "desconto_pct": null,
    "lance": null,
    "situacao": "",
-   "obs": "",
+   "obs": "Processo 129/2026; propostas até 13h30.",
    "etapa": "A disputar"
   },
   {
@@ -714,12 +714,12 @@
    "plataforma": "BLL",
    "garantia": "",
    "modalidade": "Concorrência eletrônica",
-   "objeto": "",
-   "valor_estimado": null,
+   "objeto": "Construção de barracão",
+   "valor_estimado": 558845.92,
    "desconto_pct": null,
    "lance": null,
    "situacao": "",
-   "obs": "",
+   "obs": "Processo 61/2026; valor do edital; planilha divergente (R$ 564.954,02).",
    "etapa": "A disputar"
   },
   {
@@ -887,7 +887,7 @@
   {
    "n": "48-A",
    "data": "2026-12-15",
-   "hora": "",
+   "hora": "10:00",
    "cidade": "Presidente Prudente",
    "uf": "SP",
    "edital": "",
