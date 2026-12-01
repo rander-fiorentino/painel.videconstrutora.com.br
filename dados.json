@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-01T15:01:48-03:00",
+ "atualizado_em": "2026-12-01T18:00:23-03:00",
  "fonte": "PDF licitações_Vide de 30/11/2026",
  "licitacoes": [
   {
@@ -644,10 +644,10 @@
    "modalidade": "Pregão eletrônico",
    "objeto": "Tubulação de incêndio (AVCB) do Fórum de Botucatu",
    "valor_estimado": 150222.33,
-   "desconto_pct": null,
-   "lance": null,
-   "situacao": "Aguardando confirmação de resultado",
-   "obs": "Processo 2026/100958.",
+   "desconto_pct": 2.21,
+   "lance": 146899.99,
+   "situacao": "Convocação para proposta readequada",
+   "obs": "Processo 2026/100958. Último lance informado pela VIDE em 01/12/2026: R$ 146.899,99; convocação para proposta e planilha; homologação não confirmada.",
    "etapa": "Em andamento"
   },
   {
