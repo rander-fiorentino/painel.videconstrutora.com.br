@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-01T09:27:47-03:00",
+ "atualizado_em": "2026-12-01T09:30:03-03:00",
  "fonte": "PDF licitações_Vide de 30/11/2026",
  "licitacoes": [
   {
@@ -23,19 +23,19 @@
   {
    "n": "2",
    "data": "2026-11-13",
-   "hora": "",
+   "hora": "09:00",
    "cidade": "Inúbia Paulista",
    "uf": "SP",
    "edital": "13/2026",
    "plataforma": "Fiorilli",
    "garantia": "Não",
-   "modalidade": "",
+   "modalidade": "Concorrência eletrônica",
    "objeto": "Construção de barracão multiuso",
    "valor_estimado": 960535.57,
    "desconto_pct": null,
    "lance": null,
    "situacao": "Suspenso",
-   "obs": "",
+   "obs": "Processo 61/2026; horário original do edital.",
    "etapa": "Suspensa"
   },
   {
@@ -47,13 +47,13 @@
    "edital": "101/2026",
    "plataforma": "Licitanet",
    "garantia": "Não",
-   "modalidade": "",
+   "modalidade": "Concorrência eletrônica",
    "objeto": "Troca das coberturas da Clínica da Mulher e de 3 ESFs",
    "valor_estimado": 397947.57,
    "desconto_pct": 0,
    "lance": 397947.57,
    "situacao": "Homologado",
-   "obs": "",
+   "obs": "Concorrência 018/2026; processo 214/2026; contrato 277/2026 emitido, assinatura a confirmar.",
    "etapa": "Vencida"
   },
   {
@@ -62,16 +62,16 @@
    "hora": "09:00",
    "cidade": "Colorado",
    "uf": "PR",
-   "edital": "",
+   "edital": "015/2026",
    "plataforma": "BNC",
    "garantia": "Sim",
-   "modalidade": "",
+   "modalidade": "Concorrência eletrônica",
    "objeto": "Construção de 25 unidades habitacionais",
    "valor_estimado": 3275000.05,
    "desconto_pct": null,
    "lance": null,
    "situacao": "Suspenso",
-   "obs": "",
+   "obs": "Processo 193/2026.",
    "etapa": "Suspensa"
   },
   {
@@ -149,19 +149,19 @@
   {
    "n": "9",
    "data": "2026-11-23",
-   "hora": "",
+   "hora": "09:00",
    "cidade": "Paraguaçu Paulista",
    "uf": "SP",
    "edital": "15/2026",
    "plataforma": "Fiorilli",
    "garantia": "Não",
-   "modalidade": "",
+   "modalidade": "Concorrência eletrônica",
    "objeto": "Reforma da sede do Tiro de Guerra",
    "valor_estimado": 100553.24,
    "desconto_pct": null,
    "lance": null,
    "situacao": "Suspenso",
-   "obs": "",
+   "obs": "Processo 160/2026; edital 131/2026; horário original.",
    "etapa": "Suspensa"
   },
   {
@@ -224,7 +224,7 @@
    "hora": "09:00",
    "cidade": "Mandaguaçu",
    "uf": "PR",
-   "edital": "",
+   "edital": "95/2026",
    "plataforma": "BLL",
    "garantia": "Não",
    "modalidade": "Pregão eletrônico",
@@ -233,7 +233,7 @@
    "desconto_pct": 6.72,
    "lance": 23649.99,
    "situacao": "7º lugar",
-   "obs": "Outra empresa ganhou",
+   "obs": "Processo 267/2026; valor cadastrado mantido (certame por item).",
    "etapa": "Não vencida"
   },
   {
@@ -350,16 +350,16 @@
    "hora": "09:00",
    "cidade": "Ourinhos",
    "uf": "SP",
-   "edital": "",
+   "edital": "90009/2026",
    "plataforma": "Compras.gov",
    "garantia": "Não",
-   "modalidade": "",
+   "modalidade": "Pregão eletrônico",
    "objeto": "Troca de pisos e forro do Prédio Paranapanema (FCTE)",
    "valor_estimado": 78297.57,
    "desconto_pct": 25,
    "lance": 58723.18,
    "situacao": "Inabilitado",
-   "obs": "",
+   "obs": "Processo 259/2026.",
    "etapa": "Não vencida"
   },
   {
@@ -485,7 +485,7 @@
    "desconto_pct": 5.29,
    "lance": 29998.98,
    "situacao": "Homologado",
-   "obs": "",
+   "obs": "Processo 108/2026; contrato 318/2026 emitido, assinatura a confirmar.",
    "etapa": "Vencida"
   },
   {
@@ -674,7 +674,7 @@
    "hora": "10:00",
    "cidade": "Estrela d'Oeste",
    "uf": "SP",
-   "edital": "",
+   "edital": "303/2026",
    "plataforma": "Compras.gov",
    "garantia": "",
    "modalidade": "Pregão eletrônico",
@@ -683,7 +683,7 @@
    "desconto_pct": null,
    "lance": null,
    "situacao": "",
-   "obs": "",
+   "obs": "Processo 2026/112113.",
    "etapa": "A disputar"
   },
   {
@@ -746,16 +746,16 @@
    "hora": "09:00",
    "cidade": "Teodoro Sampaio",
    "uf": "SP",
-   "edital": "",
+   "edital": "16/2026",
    "plataforma": "BNC",
    "garantia": "Sim",
-   "modalidade": "",
+   "modalidade": "Concorrência eletrônica",
    "objeto": "Ampliação e reforma da Creche Maria Lúcia",
    "valor_estimado": 455028.7,
    "desconto_pct": null,
    "lance": null,
    "situacao": "",
-   "obs": "",
+   "obs": "Processo 142/2026.",
    "etapa": "A disputar"
   },
   {
@@ -815,19 +815,19 @@
   {
    "n": "45-A",
    "data": "2026-12-09",
-   "hora": "",
+   "hora": "09:00",
    "cidade": "Presidente Prudente",
    "uf": "SP",
-   "edital": "",
+   "edital": "46/2026",
    "plataforma": "Licitar Digital",
    "garantia": "",
    "modalidade": "Concorrência eletrônica",
    "objeto": "Construção de praça no bairro Santo Expedito",
-   "valor_estimado": null,
+   "valor_estimado": 1685094.67,
    "desconto_pct": null,
    "lance": null,
    "situacao": "",
-   "obs": "",
+   "obs": "Processo 18.063/2026.",
    "etapa": "A disputar"
   },
   {
@@ -851,10 +851,10 @@
   {
    "n": "47",
    "data": "2026-12-14",
-   "hora": "",
+   "hora": "11:00",
    "cidade": "São Paulo (4ª RAJ)",
    "uf": "SP",
-   "edital": "",
+   "edital": "251/2026",
    "plataforma": "Compras.gov",
    "garantia": "",
    "modalidade": "Pregão eletrônico",
@@ -863,7 +863,7 @@
    "desconto_pct": null,
    "lance": null,
    "situacao": "",
-   "obs": "",
+   "obs": "Processo 2026/078648.",
    "etapa": "A disputar"
   },
   {
