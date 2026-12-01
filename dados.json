@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-01T09:41:55-03:00",
+ "atualizado_em": "2026-12-01T09:53:07-03:00",
  "fonte": "PDF licitações_Vide de 30/11/2026",
  "licitacoes": [
   {
@@ -840,8 +840,8 @@
    "plataforma": "BLL",
    "garantia": "",
    "modalidade": "Concorrência eletrônica",
-   "objeto": "",
-   "valor_estimado": null,
+   "objeto": "Reforma do ginásio da E.M. José de Oliveira Santos",
+   "valor_estimado": 352335.93,
    "desconto_pct": null,
    "lance": null,
    "situacao": "",
@@ -876,12 +876,12 @@
    "plataforma": "BLL",
    "garantia": "",
    "modalidade": "Concorrência eletrônica",
-   "objeto": "",
-   "valor_estimado": null,
+   "objeto": "Reforma e adaptação dos quiosques 01 a 05 da Orla da Praia Centro",
+   "valor_estimado": 5963680.62,
    "desconto_pct": null,
    "lance": null,
    "situacao": "",
-   "obs": "",
+   "obs": "Processo 5482/2025.",
    "etapa": "A disputar"
   },
   {
