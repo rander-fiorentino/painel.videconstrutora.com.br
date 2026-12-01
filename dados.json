@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-01T09:53:07-03:00",
+ "atualizado_em": "2026-12-01T09:58:27-03:00",
  "fonte": "PDF licitações_Vide de 30/11/2026",
  "licitacoes": [
   {
@@ -628,9 +628,9 @@
    "valor_estimado": 113868.98,
    "desconto_pct": null,
    "lance": null,
-   "situacao": "",
+   "situacao": "Aguardando confirmação de resultado",
    "obs": "",
-   "etapa": "A disputar"
+   "etapa": "Em andamento"
   },
   {
    "n": "36",
@@ -664,9 +664,9 @@
    "valor_estimado": 62670.07,
    "desconto_pct": null,
    "lance": null,
-   "situacao": "",
+   "situacao": "Aguardando confirmação de resultado",
    "obs": "",
-   "etapa": "A disputar"
+   "etapa": "Em andamento"
   },
   {
    "n": "38",
@@ -912,12 +912,12 @@
    "plataforma": "BLL",
    "garantia": "",
    "modalidade": "Concorrência eletrônica",
-   "objeto": "",
-   "valor_estimado": null,
+   "objeto": "Reforma do posto de saúde no Quilombo Porto Velho",
+   "valor_estimado": 284707.3,
    "desconto_pct": null,
    "lance": null,
    "situacao": "",
-   "obs": "",
+   "obs": "Processo 310/2026; lote 1; proposta registrada R$ 284.707,00 (resumo BLL de 26/11/2026); resultado não confirmado.",
    "etapa": "A disputar"
   },
   {
@@ -934,9 +934,9 @@
    "valor_estimado": 154448.03,
    "desconto_pct": null,
    "lance": null,
-   "situacao": "",
+   "situacao": "Aguardando confirmação de resultado",
    "obs": "Processo 424/2026; resultado a confirmar.",
-   "etapa": "A disputar"
+   "etapa": "Em andamento"
   },
   {
    "n": "51",
@@ -952,9 +952,9 @@
    "valor_estimado": 78432.32,
    "desconto_pct": null,
    "lance": null,
-   "situacao": "",
+   "situacao": "Aguardando confirmação de resultado",
    "obs": "Processo 17.515/2026; resultado a confirmar.",
-   "etapa": "A disputar"
+   "etapa": "Em andamento"
   },
   {
    "n": "52",
