@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-01T09:32:24-03:00",
+ "atualizado_em": "2026-12-01T09:41:55-03:00",
  "fonte": "PDF licitações_Vide de 30/11/2026",
  "licitacoes": [
   {
@@ -768,12 +768,12 @@
    "plataforma": "BLL",
    "garantia": "",
    "modalidade": "Concorrência eletrônica",
-   "objeto": "",
-   "valor_estimado": null,
+   "objeto": "Construção de canil/gatil",
+   "valor_estimado": 520720.42,
    "desconto_pct": null,
    "lance": null,
    "situacao": "",
-   "obs": "",
+   "obs": "Concorrência 14/2026; processo 550/2026.",
    "etapa": "A disputar"
   },
   {
@@ -786,8 +786,8 @@
    "plataforma": "BLL",
    "garantia": "",
    "modalidade": "Concorrência eletrônica",
-   "objeto": "",
-   "valor_estimado": null,
+   "objeto": "Construção de Centro de Atenção Psicossocial – CAPS I (564,56 m²)",
+   "valor_estimado": 2963262.08,
    "desconto_pct": null,
    "lance": null,
    "situacao": "",
