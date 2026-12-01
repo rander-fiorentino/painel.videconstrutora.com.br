@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-01T09:58:27-03:00",
+ "atualizado_em": "2026-12-01T12:00:00-03:00",
  "fonte": "PDF licitações_Vide de 30/11/2026",
  "licitacoes": [
   {
@@ -107,7 +107,7 @@
    "desconto_pct": 0.68,
    "lance": 199940,
    "situacao": "Homologado",
-   "obs": "",
+   "obs": "Contrato 082/2026 emitido em 01/12/2026; assinatura a confirmar.",
    "etapa": "Vencida"
   },
   {
@@ -646,9 +646,9 @@
    "valor_estimado": 150222.33,
    "desconto_pct": null,
    "lance": null,
-   "situacao": "",
+   "situacao": "Aguardando confirmação de resultado",
    "obs": "Processo 2026/100958.",
-   "etapa": "A disputar"
+   "etapa": "Em andamento"
   },
   {
    "n": "37",
@@ -671,7 +671,7 @@
   {
    "n": "38",
    "data": "2026-12-03",
-   "hora": "10:00",
+   "hora": "11:00",
    "cidade": "Estrela d'Oeste",
    "uf": "SP",
    "edital": "303/2026",
@@ -683,7 +683,7 @@
    "desconto_pct": null,
    "lance": null,
    "situacao": "",
-   "obs": "Processo 2026/112113.",
+   "obs": "Processo 2026/112113. Horário confirmado no Anexo 3 do edital 303/2026: 03/12 às 11h.",
    "etapa": "A disputar"
   },
   {
