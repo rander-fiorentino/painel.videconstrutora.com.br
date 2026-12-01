@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-11-30T15:15:00-03:00",
+ "atualizado_em": "2026-12-01T09:19:47-03:00",
  "fonte": "PDF licitações_Vide de 30/11/2026",
  "licitacoes": [
   {
@@ -15,7 +15,7 @@
    "objeto": "Reforma do piso da Praça dos Pioneiros",
    "valor_estimado": 272203.97,
    "desconto_pct": 1.58,
-   "lance": 267900.0,
+   "lance": 267900,
    "situacao": "Interposição de recursos",
    "obs": "",
    "etapa": "Em andamento"
@@ -50,7 +50,7 @@
    "modalidade": "",
    "objeto": "Troca das coberturas da Clínica da Mulher e de 3 ESFs",
    "valor_estimado": 397947.57,
-   "desconto_pct": 0.0,
+   "desconto_pct": 0,
    "lance": 397947.57,
    "situacao": "Homologado",
    "obs": "",
@@ -87,7 +87,7 @@
    "objeto": "Cobertura da quadra da EMEF Dina Tereza",
    "valor_estimado": 531047.42,
    "desconto_pct": 27.13,
-   "lance": 387000.0,
+   "lance": 387000,
    "situacao": "2º colocado",
    "obs": "",
    "etapa": "Não vencida"
@@ -105,7 +105,7 @@
    "objeto": "Prevenção e combate a incêndio em prédios da Educação",
    "valor_estimado": 201315.09,
    "desconto_pct": 0.68,
-   "lance": 199940.0,
+   "lance": 199940,
    "situacao": "Homologado",
    "obs": "",
    "etapa": "Vencida"
@@ -123,7 +123,7 @@
    "objeto": "Reforma do antigo Tênis Clube (Projeto Anjo da Guarda)",
    "valor_estimado": 95999.45,
    "desconto_pct": 1.21,
-   "lance": 94840.0,
+   "lance": 94840,
    "situacao": "Interposição de recursos",
    "obs": "",
    "etapa": "Em andamento"
@@ -140,8 +140,8 @@
    "modalidade": "",
    "objeto": "Reforma do Estádio Municipal Dr. Ross",
    "valor_estimado": 338872.35,
-   "desconto_pct": 3.0,
-   "lance": 328699.0,
+   "desconto_pct": 3,
+   "lance": 328699,
    "situacao": "Em adjudicação",
    "obs": "Licitação suspensa pelo Comitê de Governança Fiscal",
    "etapa": "Em andamento"
@@ -195,7 +195,7 @@
    "objeto": "Calçadas, piso de concreto e piso podotátil",
    "valor_estimado": 208052.7,
    "desconto_pct": 1.18,
-   "lance": 205600.0,
+   "lance": 205600,
    "situacao": "Homologado",
    "obs": "",
    "etapa": "Vencida"
@@ -212,7 +212,7 @@
    "modalidade": "Concorrência eletrônica",
    "objeto": "Revitalização do Escadão da Viela Lima",
    "valor_estimado": 59209.26,
-   "desconto_pct": 0.0,
+   "desconto_pct": 0,
    "lance": 59209.25,
    "situacao": "Habilitação",
    "obs": "",
@@ -267,7 +267,7 @@
    "objeto": "Campo de futebol sintético e paisagismo",
    "valor_estimado": 635210.57,
    "desconto_pct": 6.09,
-   "lance": 596499.0,
+   "lance": 596499,
    "situacao": "4º lugar",
    "obs": "",
    "etapa": "Não vencida"
@@ -285,7 +285,7 @@
    "objeto": "Reforma e adequação da Praça Cardeais",
    "valor_estimado": 186898.69,
    "desconto_pct": 4.28,
-   "lance": 178899.0,
+   "lance": 178899,
    "situacao": "Habilitação",
    "obs": "",
    "etapa": "Em andamento"
@@ -303,7 +303,7 @@
    "objeto": "Adequações na E.M. Profa. Daisi Guidio de Mello",
    "valor_estimado": 198575.21,
    "desconto_pct": 1.85,
-   "lance": 194900.0,
+   "lance": 194900,
    "situacao": "Habilitação",
    "obs": "",
    "etapa": "Em andamento"
@@ -321,7 +321,7 @@
    "objeto": "Chapéu Pensador e Mirante Círculo do Sol",
    "valor_estimado": 540699.83,
    "desconto_pct": 0.31,
-   "lance": 538999.0,
+   "lance": 538999,
    "situacao": "2º lugar",
    "obs": "",
    "etapa": "Não vencida"
@@ -356,7 +356,7 @@
    "modalidade": "",
    "objeto": "Troca de pisos e forro do Prédio Paranapanema (FCTE)",
    "valor_estimado": 78297.57,
-   "desconto_pct": 25.0,
+   "desconto_pct": 25,
    "lance": 58723.18,
    "situacao": "Inabilitado",
    "obs": "",
@@ -375,7 +375,7 @@
    "objeto": "Reforma hidráulica do Fórum da Comarca de Tietê",
    "valor_estimado": 31094.59,
    "desconto_pct": 13.17,
-   "lance": 27000.0,
+   "lance": 27000,
    "situacao": "Inabilitado",
    "obs": "",
    "etapa": "Não vencida"
@@ -393,7 +393,7 @@
    "objeto": "Pintura interna da sede da 2ª Cia do 40º BPM/I",
    "valor_estimado": 65928.99,
    "desconto_pct": 8.99,
-   "lance": 60000.0,
+   "lance": 60000,
    "situacao": "15º lugar",
    "obs": "",
    "etapa": "Não vencida"
@@ -411,7 +411,7 @@
    "objeto": "Construção do Ecoponto",
    "valor_estimado": 1975187.35,
    "desconto_pct": 0.29,
-   "lance": 1969500.0,
+   "lance": 1969500,
    "situacao": "14º lugar",
    "obs": "",
    "etapa": "Não vencida"
@@ -427,9 +427,9 @@
    "garantia": "Não",
    "modalidade": "Registro de preço",
    "objeto": "Calçadas e canteiros em concreto polido",
-   "valor_estimado": 250029.0,
-   "desconto_pct": 0.0,
-   "lance": 250029.0,
+   "valor_estimado": 250029,
+   "desconto_pct": 0,
+   "lance": 250029,
    "situacao": "4º lugar",
    "obs": "",
    "etapa": "Não vencida"
@@ -447,7 +447,7 @@
    "objeto": "Manutenção predial, lâmpadas LED e pintura",
    "valor_estimado": 9015.72,
    "desconto_pct": 18.48,
-   "lance": 7350.0,
+   "lance": 7350,
    "situacao": "6º lugar",
    "obs": "",
    "etapa": "Não vencida"
@@ -465,7 +465,7 @@
    "objeto": "Campo de futebol suíço no Alto Porã",
    "valor_estimado": 328459.64,
    "desconto_pct": 2.44,
-   "lance": 320451.0,
+   "lance": 320451,
    "situacao": "Habilitação",
    "obs": "",
    "etapa": "Em andamento"
@@ -501,7 +501,7 @@
    "objeto": "Obra na E.M. Edna Carnelos Barbosa",
    "valor_estimado": 698032.89,
    "desconto_pct": 12.4,
-   "lance": 611500.0,
+   "lance": 611500,
    "situacao": "4º lugar",
    "obs": "",
    "etapa": "Não vencida"
@@ -536,8 +536,8 @@
    "modalidade": "Pregão eletrônico",
    "objeto": "Playground infantil completo",
    "valor_estimado": 111693.47,
-   "desconto_pct": 0.0,
-   "lance": 111689.0,
+   "desconto_pct": 0,
+   "lance": 111689,
    "situacao": "6º lugar",
    "obs": "Outra empresa ganhou",
    "etapa": "Não vencida"
@@ -554,7 +554,7 @@
    "modalidade": "Pregão eletrônico",
    "objeto": "Rede de incêndio e de água do Paço Municipal",
    "valor_estimado": 16596.23,
-   "desconto_pct": 0.0,
+   "desconto_pct": 0,
    "lance": 16596.23,
    "situacao": "Habilitação",
    "obs": "",
@@ -573,7 +573,7 @@
    "objeto": "Manutenção do refeitório da FCT/UNESP",
    "valor_estimado": 189732.45,
    "desconto_pct": 16.72,
-   "lance": 158000.0,
+   "lance": 158000,
    "situacao": "Desistência",
    "obs": "",
    "etapa": "Não vencida"
@@ -609,7 +609,7 @@
    "objeto": "Barracão industrial com escritório",
    "valor_estimado": 1679216.4,
    "desconto_pct": 3.12,
-   "lance": 1626800.0,
+   "lance": 1626800,
    "situacao": "3º lugar",
    "obs": "",
    "etapa": "Não vencida"
@@ -918,6 +918,24 @@
    "lance": null,
    "situacao": "",
    "obs": "",
+   "etapa": "A disputar"
+  },
+  {
+   "n": "50",
+   "data": "2026-12-01",
+   "hora": "09:05",
+   "cidade": "Tarabai",
+   "uf": "SP",
+   "edital": "06/2026",
+   "plataforma": "",
+   "garantia": "Sim",
+   "modalidade": "Concorrência eletrônica",
+   "objeto": "Infraestrutura elétrica em três escolas municipais",
+   "valor_estimado": 154448.03,
+   "desconto_pct": null,
+   "lance": null,
+   "situacao": "",
+   "obs": "Processo 424/2026; resultado a confirmar.",
    "etapa": "A disputar"
   }
  ]
