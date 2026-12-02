@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-02T06:00:00-03:00",
+ "atualizado_em": "2026-12-02T08:27:56-03:00",
  "fonte": "PDF licitações_Vide de 30/11/2026",
  "licitacoes": [
   {
@@ -683,7 +683,7 @@
    "desconto_pct": null,
    "lance": null,
    "situacao": "",
-   "obs": "Processo 2026/112113. Horário confirmado no Anexo 3 do edital 303/2026: 03/12 às 11h.",
+   "obs": "Processo 2026/112113. Horário confirmado no Anexo 3 do edital 303/2026: 03/12 às 11h. Captura Compras.gov de 02/12: UASG 926495 (TJSP), participação até 03/12 às 10h00; sessão às 11h conforme edital registrado.",
    "etapa": "A disputar"
   },
   {
@@ -1080,6 +1080,78 @@
    "lance": null,
    "situacao": "",
    "obs": "FAI-UFSCar, sede São Carlos; objeto no campus Sorocaba; sessão remarcada de 04/12/2026 conforme auditoria da conversa; prazo de propostas a confirmar.",
+   "etapa": "A disputar"
+  },
+  {
+   "n": "59",
+   "data": "2026-12-03",
+   "hora": "",
+   "cidade": "",
+   "uf": "SP",
+   "edital": "488/2026",
+   "plataforma": "Compras.gov",
+   "garantia": "",
+   "modalidade": "Dispensa eletrônica",
+   "objeto": "",
+   "valor_estimado": null,
+   "desconto_pct": null,
+   "lance": null,
+   "situacao": "Aberta para participação",
+   "obs": "UNESP; UASG 102321; prazo de participação 2026-12-03 às 07:59 (captura da plataforma enviada em 02/12/2026). Horário da sessão não confirmado.",
+   "etapa": "A disputar"
+  },
+  {
+   "n": "60",
+   "data": "2026-12-02",
+   "hora": "",
+   "cidade": "",
+   "uf": "SP",
+   "edital": "70/2026",
+   "plataforma": "Compras.gov",
+   "garantia": "",
+   "modalidade": "Dispensa eletrônica",
+   "objeto": "",
+   "valor_estimado": null,
+   "desconto_pct": null,
+   "lance": null,
+   "situacao": "Aberta para participação",
+   "obs": "UNESP; UASG 102334; prazo de participação 2026-12-02 às 08:29 (captura da plataforma enviada em 02/12/2026). Horário da sessão não confirmado. Exclusiva ME/EPP conforme indicação da plataforma.",
+   "etapa": "A disputar"
+  },
+  {
+   "n": "61",
+   "data": "2026-12-03",
+   "hora": "",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "edital": "54/2026",
+   "plataforma": "Compras.gov",
+   "garantia": "",
+   "modalidade": "Dispensa eletrônica",
+   "objeto": "",
+   "valor_estimado": null,
+   "desconto_pct": null,
+   "lance": null,
+   "situacao": "Aberta para participação",
+   "obs": "Subprefeitura Freguesia/Brasilândia; UASG 925073; prazo de participação 2026-12-03 às 07:59 (captura da plataforma enviada em 02/12/2026). Horário da sessão não confirmado.",
+   "etapa": "A disputar"
+  },
+  {
+   "n": "62",
+   "data": "2026-12-02",
+   "hora": "",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "edital": "45/2026",
+   "plataforma": "Compras.gov",
+   "garantia": "",
+   "modalidade": "Concorrência eletrônica",
+   "objeto": "",
+   "valor_estimado": null,
+   "desconto_pct": null,
+   "lance": null,
+   "situacao": "Aberta para participação",
+   "obs": "Subprefeitura Pirituba/Jaraguá; UASG 925087; prazo de participação 2026-12-02 às 10:00 (captura da plataforma enviada em 02/12/2026). Horário da sessão não confirmado.",
    "etapa": "A disputar"
   }
  ]
