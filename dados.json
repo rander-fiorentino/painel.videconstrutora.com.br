@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-02T08:27:56-03:00",
+ "atualizado_em": "2026-12-02T09:01:37-03:00",
  "fonte": "PDF licitações_Vide de 30/11/2026",
  "licitacoes": [
   {
@@ -970,9 +970,9 @@
    "valor_estimado": 445931.53,
    "desconto_pct": null,
    "lance": null,
-   "situacao": "",
+   "situacao": "Sessão prevista iniciada; resultado a confirmar",
    "obs": "Processo 17.491/2026.",
-   "etapa": "A disputar"
+   "etapa": "Em andamento"
   },
   {
    "n": "53",
@@ -988,9 +988,9 @@
    "valor_estimado": 73026.1,
    "desconto_pct": null,
    "lance": null,
-   "situacao": "",
+   "situacao": "Sessão prevista iniciada; resultado a confirmar",
    "obs": "Processo 109/2026; propostas até 08h30.",
-   "etapa": "A disputar"
+   "etapa": "Em andamento"
   },
   {
    "n": "54",
@@ -1024,7 +1024,7 @@
    "valor_estimado": 499410.53,
    "desconto_pct": null,
    "lance": null,
-   "situacao": "",
+   "situacao": "Prazo de propostas encerrado conforme edital; envio a confirmar",
    "obs": "Prefeitura; edital 121/2026; processo 10639/2026; propostas até 09h; participação confirmada pela VIDE, envio não confirmado.",
    "etapa": "A disputar"
   },
@@ -1085,38 +1085,38 @@
   {
    "n": "59",
    "data": "2026-12-03",
-   "hora": "",
-   "cidade": "",
+   "hora": "08:00",
+   "cidade": "Presidente Prudente",
    "uf": "SP",
    "edital": "488/2026",
    "plataforma": "Compras.gov",
    "garantia": "",
    "modalidade": "Dispensa eletrônica",
-   "objeto": "",
-   "valor_estimado": null,
+   "objeto": "Manutenção de cabines de energia",
+   "valor_estimado": 122405.66,
    "desconto_pct": null,
    "lance": null,
    "situacao": "Aberta para participação",
-   "obs": "UNESP; UASG 102321; prazo de participação 2026-12-03 às 07:59 (captura da plataforma enviada em 02/12/2026). Horário da sessão não confirmado.",
+   "obs": "UNESP; UASG 102321; prazo de participação 2026-12-03 às 07:59 (captura da plataforma enviada em 02/12/2026). Horário da sessão não confirmado. Auditoria da conversa de 02/12: lances 03/12 das 08h às 14h; dados recuperados do histórico.",
    "etapa": "A disputar"
   },
   {
    "n": "60",
    "data": "2026-12-02",
-   "hora": "",
-   "cidade": "",
+   "hora": "08:30",
+   "cidade": "São Paulo",
    "uf": "SP",
    "edital": "70/2026",
    "plataforma": "Compras.gov",
    "garantia": "",
    "modalidade": "Dispensa eletrônica",
-   "objeto": "",
-   "valor_estimado": null,
+   "objeto": "Reforma de trecho irregular de calçada e acessibilidade",
+   "valor_estimado": 59455.6,
    "desconto_pct": null,
    "lance": null,
-   "situacao": "Aberta para participação",
-   "obs": "UNESP; UASG 102334; prazo de participação 2026-12-02 às 08:29 (captura da plataforma enviada em 02/12/2026). Horário da sessão não confirmado. Exclusiva ME/EPP conforme indicação da plataforma.",
-   "etapa": "A disputar"
+   "situacao": "Sessão prevista iniciada; resultado a confirmar",
+   "obs": "UNESP; UASG 102334; prazo de participação 2026-12-02 às 08:29 (captura da plataforma enviada em 02/12/2026). Horário da sessão não confirmado. Exclusiva ME/EPP conforme indicação da plataforma. Aviso 70/2026, UNESP Instituto de Artes, Campus São Paulo: lances 08h30–14h30.",
+   "etapa": "Em andamento"
   },
   {
    "n": "61",
@@ -1139,19 +1139,19 @@
   {
    "n": "62",
    "data": "2026-12-02",
-   "hora": "",
+   "hora": "10:00",
    "cidade": "São Paulo",
    "uf": "SP",
    "edital": "45/2026",
    "plataforma": "Compras.gov",
    "garantia": "",
    "modalidade": "Concorrência eletrônica",
-   "objeto": "",
-   "valor_estimado": null,
+   "objeto": "Reforma de praça e quadra",
+   "valor_estimado": 376017.67,
    "desconto_pct": null,
    "lance": null,
    "situacao": "Aberta para participação",
-   "obs": "Subprefeitura Pirituba/Jaraguá; UASG 925087; prazo de participação 2026-12-02 às 10:00 (captura da plataforma enviada em 02/12/2026). Horário da sessão não confirmado.",
+   "obs": "Subprefeitura Pirituba/Jaraguá; UASG 925087; prazo de participação 2026-12-02 às 10:00 (captura da plataforma enviada em 02/12/2026). Horário da sessão não confirmado. Auditoria da conversa de 02/12: sessão às 10h; resultado não informado.",
    "etapa": "A disputar"
   }
  ]
