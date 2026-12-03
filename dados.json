@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-02T21:00:21-03:00",
+ "atualizado_em": "2026-12-03T06:04:31-03:00",
  "fonte": "PDF licitações_Vide de 30/11/2026",
  "licitacoes": [
   {
@@ -1161,7 +1161,7 @@
    "cidade": "Avanhandava",
    "uf": "SP",
    "edital": "040/2026",
-   "plataforma": "SCPI/Fiorilli",
+   "plataforma": "Compras Edital (SCPI/Fiorilli)",
    "garantia": "",
    "modalidade": "Pregão eletrônico",
    "objeto": "Fornecimento e execução de guias e sarjetas",
@@ -1169,7 +1169,7 @@
    "desconto_pct": null,
    "lance": null,
    "situacao": "Proposta preparada",
-   "obs": "Prefeitura; processo 102/2026; histórico de auditoria de 02/12 registra proposta pelo valor integral, envio não confirmado. Plataforma também descrita como Compras Edital; conferir.",
+   "obs": "Prefeitura; processo 102/2026; histórico de auditoria de 02/12 registra proposta pelo valor integral, envio não confirmado. Plataforma também descrita como Compras Edital; conferir. Edital PE 040/2026, processo 102/2026, confirma endereço http://45.71.14.83:8079/comprasedital/, sessão 03/12 às 09h, modo aberto/fechado e menor preço global (conferência documental 03/12/2026).",
    "etapa": "A disputar"
   },
   {
