@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-04T12:02:51-03:00",
+  "atualizado_em": "2026-12-05T09:01:31-03:00",
   "fonte": "PDF licitações_Vide de 30/11/2026",
   "licitacoes": [
     {
@@ -1315,6 +1315,60 @@
       "situacao": "Em análise; envio não confirmado",
       "obs": "Prefeitura Municipal; processo 59/2026; lote 1, item 1; edital CE 12/2026 informa abertura às 09h e Anexo I indica 09h01; confirmar horário na plataforma. Propostas até 09h; modo aberto; intervalo mínimo 1%. Conferência documental 04/12/2026.",
       "etapa": "A disputar"
+    },
+    {
+      "n": "72",
+      "data": "2026-12-10",
+      "hora": "09:30",
+      "cidade": "Ortigueira",
+      "uf": "PR",
+      "edital": "119/2026",
+      "plataforma": "BLL",
+      "garantia": "",
+      "modalidade": "Pregão eletrônico",
+      "objeto": "Fornecimento e instalação de 20 abrigos de passageiros de ônibus, incluindo base de concreto",
+      "valor_estimado": 667296.6,
+      "desconto_pct": null,
+      "lance": null,
+      "situacao": "Proposta preparada; envio não confirmado",
+      "obs": "Prefeitura Municipal; processo 187/2026; item 01; modo aberto/fechado; propostas até 09/12/2026 às 23h59. Proposta preparada de R$ 667.296,60. Fontes: edital PE 119/2026 itens 1.3, 1.5 e TR item 2.1; Anexo III Proposta Comercial. Conferência 05/12/2026.",
+      "etapa": "A disputar"
+    },
+    {
+      "n": "73",
+      "data": "2026-12-04",
+      "hora": "",
+      "cidade": "Taciba",
+      "uf": "SP",
+      "edital": "50/2026",
+      "plataforma": "Licitar Digital",
+      "garantia": "",
+      "modalidade": "Pregão eletrônico",
+      "objeto": "Lote 06 — Registro de preços para fornecimento de guias, canaletas e tubos de concreto",
+      "valor_estimado": null,
+      "desconto_pct": null,
+      "lance": null,
+      "situacao": "Proposta preparada; resultado oficial a confirmar",
+      "obs": "Prefeitura Municipal; processo 118/2026; lote 06; proposta comercial datada de 04/12/2026 no valor de R$ 1.116.500,00. Fonte: Proposta Comercial Lote 06.pdf; histórico da sessão de 04/12. Conferência 05/12/2026.",
+      "etapa": "Em andamento"
+    },
+    {
+      "n": "74",
+      "data": "2026-12-04",
+      "hora": "",
+      "cidade": "Taciba",
+      "uf": "SP",
+      "edital": "50/2026",
+      "plataforma": "Licitar Digital",
+      "garantia": "",
+      "modalidade": "Pregão eletrônico",
+      "objeto": "Lote 07 — Registro de preços para fornecimento de areia e pedra",
+      "valor_estimado": null,
+      "desconto_pct": null,
+      "lance": null,
+      "situacao": "Proposta preparada; resultado oficial a confirmar",
+      "obs": "Prefeitura Municipal; processo 118/2026; lote 07; planilha de preços de 04/12/2026 registra valor inicial de R$ 1.735.500,00 e final de R$ 1.005.500,00. Fonte: Planilha de Preços Taciba.xlsx. Conferência 05/12/2026.",
+      "etapa": "Em andamento"
     }
   ]
 }
