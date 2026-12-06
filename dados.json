@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-06T03:02:59-03:00",
+  "atualizado_em": "2026-12-06T11:56:39-03:00",
   "fonte": "PDF licitações_Vide de 30/11/2026",
   "licitacoes": [
     {
@@ -1369,6 +1369,24 @@
       "situacao": "Proposta preparada; resultado oficial a confirmar",
       "obs": "Prefeitura Municipal; processo 118/2026; lote 07; planilha de preços de 04/12/2026 registra valor inicial de R$ 1.735.500,00 e final de R$ 1.005.500,00. Fonte: Planilha de Preços Taciba.xlsx. Conferência 05/12/2026. Chat oficial da sala de disputa, exportado em 04/12/2026: início da fase de lances do lote às 10h07min29s (não corresponde ao horário de abertura da sessão). Fonte: chat-118_2026 (1).docx; conferência 06/12/2026.",
       "etapa": "Em andamento"
+    },
+    {
+      "n": "75",
+      "data": "2026-12-08",
+      "hora": "09:00",
+      "cidade": "Laranjal Paulista",
+      "uf": "SP",
+      "edital": "012/2026",
+      "plataforma": "Compras.gov",
+      "garantia": "",
+      "modalidade": "Concorrência eletrônica",
+      "objeto": "Recuperação e substituição do gramado natural do campo de futebol João Roma",
+      "valor_estimado": 140312.64,
+      "desconto_pct": null,
+      "lance": null,
+      "situacao": "Em preparação; envio não confirmado",
+      "obs": "Prefeitura Municipal; processo 285/2026. Dados recuperados do histórico da auditoria VIDE de 04/12/2026 e relatório de 06/12/2026; área 4.680 m², modo aberto. Edital original ainda não recuperado diretamente; documentação pendente conforme auditoria. Conferência histórica em 06/12/2026.",
+      "etapa": "A disputar"
     }
   ]
 }
