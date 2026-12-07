@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-07T12:00:56-03:00",
+  "atualizado_em": "2026-12-07T17:57:40-03:00",
   "fonte": "PDF licitações_Vide de 30/11/2026",
   "licitacoes": [
     {
@@ -1404,6 +1404,24 @@
       "lance": null,
       "situacao": "Documentação em preparação; envio da proposta não confirmado",
       "obs": "Prefeitura Municipal; processo 179/2026; item 1; menor preço por lote; modo aberto/fechado; propostas até 06/12/2026 às 23h59. Fontes: edital CE 016/2026 (763d33e7e9594fd6b8b614adeed144ac.pdf), itens 1.2–1.5 e TR item 2.1; Anexo II Declaração Unificada(9).pdf da VIDE. Conferência 06/12/2026.",
+      "etapa": "A disputar"
+    },
+    {
+      "n": "77",
+      "data": "2026-12-08",
+      "hora": "09:00",
+      "cidade": "Presidente Venceslau",
+      "uf": "SP",
+      "edital": "17/2026",
+      "plataforma": "Licitar Digital",
+      "garantia": "",
+      "modalidade": "Concorrência eletrônica",
+      "objeto": "Construção do Cemitério Municipal de Presidente Venceslau",
+      "valor_estimado": 4861373.34,
+      "desconto_pct": null,
+      "lance": null,
+      "situacao": "Em análise documental; envio não confirmado",
+      "obs": "Prefeitura Municipal; processo 777/2026; menor preço global; modo aberto; propostas até 08/12/2026 às 08h59. Fonte: edital_co_17_2026_construcao_do_cemiterio_municipal_presidente_venceslau_1.pdf, página 1; histórico de auditoria VIDE de 07/12/2026. Conferência documental em 07/12/2026.",
       "etapa": "A disputar"
     }
   ]
