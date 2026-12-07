@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-07T08:56:55-03:00",
+  "atualizado_em": "2026-12-07T12:00:56-03:00",
   "fonte": "PDF licitações_Vide de 30/11/2026",
   "licitacoes": [
     {
@@ -79,18 +79,18 @@
       "data": "2026-11-18",
       "hora": "09:00",
       "cidade": "Jacarezinho",
-      "uf": "SP",
+      "uf": "PR",
       "edital": "008/2026",
       "plataforma": "Compras.gov",
       "garantia": "Não",
-      "modalidade": "",
+      "modalidade": "Concorrência eletrônica",
       "objeto": "Cobertura da quadra da EMEF Dina Tereza",
       "valor_estimado": 531047.42,
       "desconto_pct": 27.13,
       "lance": 387000,
-      "situacao": "2º colocado",
-      "obs": "",
-      "etapa": "Não vencida"
+      "situacao": "2º colocado; fase recursal, protocolo a confirmar",
+      "obs": "07/12/2026: Recurso_VIDE.pdf confirma Município de Jacarezinho/PR, processo 3002/2026, CE 008/2026 (Compras.gov CE 33/2026, item 1), recurso preparado contra habilitação da concorrente. Dossiê registra abertura da fase recursal em 30/11, até 03/12; protocolo e decisão não confirmados. Classificação anterior preservada.",
+      "etapa": "Em andamento"
     },
     {
       "n": "6",
