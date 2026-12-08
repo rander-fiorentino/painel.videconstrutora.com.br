@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-07T17:57:40-03:00",
+  "atualizado_em": "2026-12-08T03:03:28-03:00",
   "fonte": "PDF licitações_Vide de 30/11/2026",
   "licitacoes": [
     {
@@ -1422,6 +1422,24 @@
       "lance": null,
       "situacao": "Em análise documental; envio não confirmado",
       "obs": "Prefeitura Municipal; processo 777/2026; menor preço global; modo aberto; propostas até 08/12/2026 às 08h59. Fonte: edital_co_17_2026_construcao_do_cemiterio_municipal_presidente_venceslau_1.pdf, página 1; histórico de auditoria VIDE de 07/12/2026. Conferência documental em 07/12/2026.",
+      "etapa": "A disputar"
+    },
+    {
+      "n": "78",
+      "data": "2026-12-09",
+      "hora": "09:00",
+      "cidade": "Ibiporã",
+      "uf": "PR",
+      "edital": "10/2026",
+      "plataforma": "",
+      "garantia": "",
+      "modalidade": "Concorrência eletrônica",
+      "objeto": "Cobertura da quadra escolar da Escola Municipal Sebastião Luiz de Oliveira – Vila John Kennedy",
+      "valor_estimado": 420708.44,
+      "desconto_pct": null,
+      "lance": null,
+      "situacao": "Em análise documental; envio não confirmado",
+      "obs": "Prefeitura Municipal; processo 146/2026; lote 1, item 1; cobertura de 261,62 m²; menor preço global; modo aberto e fechado; propostas até 09/12/2026 às 08h40; execução 120 dias. Fontes: CC10.26+-+EDITAL+E+ANEXOS.pdf, abertura e Anexo I; CC10.26+-+AVISO+DE+LICITACAO.pdf; Diário Oficial edição 2736, p. 4. Auditoria VIDE de 07/12/2026. Conferência documental 08/12/2026.",
       "etapa": "A disputar"
     }
   ]
