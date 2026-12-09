@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-09T00:00:55-03:00",
+ "atualizado_em": "2026-12-09T02:59:00-03:00",
  "fonte": "PDF licitações_Vide de 30/11/2026",
  "licitacoes": [
   {
@@ -125,7 +125,7 @@
    "desconto_pct": 1.21,
    "lance": 94840,
    "situacao": "Interposição de recursos",
-   "obs": "02/12: histórico registra recursos de LAGFEM e Guarino e período de contrarrazões de 03 a 07/12; eventual extensão até 09/12 pendente de conferência do ato original. 03/12/2026: minutas de contrarrazões contra LAGFEM e Guarino identificadas; envio não confirmado. Processo administrativo 536/2026 recuperado dos documentos.",
+   "obs": "02/12: histórico registra recursos de LAGFEM e Guarino e período de contrarrazões de 03 a 07/12; eventual extensão até 09/12 pendente de conferência do ato original. 03/12/2026: minutas de contrarrazões contra LAGFEM e Guarino identificadas; envio não confirmado. Processo administrativo 536/2026 recuperado dos documentos. 08/12: histórico da VIDE registra prazo final anunciado para contrarrazões em 09/12/2026, horário não confirmado; protocolo pendente.",
    "etapa": "Em andamento"
   },
   {
@@ -1448,7 +1448,7 @@
    "garantia": "",
    "desconto_pct": null,
    "lance": null,
-   "situacao": "Participação confirmada; envio a confirmar",
+   "situacao": "Proposta cadastrada; habilitação anexada",
    "etapa": "A disputar",
    "cidade": "Rancharia",
    "edital": "79/2026",
@@ -1458,7 +1458,7 @@
    "objeto": "Cobertura da Escola Dona Miloca",
    "plataforma": "Fiorilli / SCPI",
    "valor_estimado": null,
-   "obs": "Processo 195/2026; participação confirmada pela VIDE em 08/12; proposta R$ 716.637,57; disputa 09h–15h; envio não confirmado neste ciclo."
+   "obs": "Processo 195/2026; participação confirmada pela VIDE em 08/12; proposta R$ 716.637,57; disputa 09h–15h; envio não confirmado neste ciclo. 08/12: histórico da conversa de Rancharia registra confirmação da plataforma de alteração concluída com sucesso e anexação da proposta e habilitação."
   },
   {
    "n": "80",
@@ -1477,6 +1477,24 @@
    "plataforma": "Portal de Compras Municipal",
    "valor_estimado": 311456.28,
    "obs": "Processo 4-000195/2026; participação confirmada pela VIDE em 08/12; habilitação e envio pendentes de confirmação."
+  },
+  {
+   "n": "81",
+   "data": "2026-12-09",
+   "hora": "08:30",
+   "cidade": "Taciba",
+   "uf": "SP",
+   "edital": "13/2026",
+   "plataforma": "Licitar Digital",
+   "garantia": "",
+   "modalidade": "Concorrência eletrônica",
+   "objeto": "Reforma do Centro Social Urbano",
+   "valor_estimado": 489281.23,
+   "desconto_pct": null,
+   "lance": null,
+   "situacao": "Participação confirmada; proposta cadastrada conforme declaração da VIDE",
+   "obs": "Processo 121/2026 conforme levantamento anterior; edital e proposta comercial de 23/11/2026, R$ 489.281,23; VIDE informou em 08/12 que todas as propostas do painel de 09/12 estavam cadastradas. Protocolo individual não recuperado.",
+   "etapa": "A disputar"
   }
  ]
 }
