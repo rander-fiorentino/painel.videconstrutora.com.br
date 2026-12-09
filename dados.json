@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-09T11:58:56-03:00",
+  "atualizado_em": "2026-12-09T14:57:49-03:00",
   "fonte": "PDF licitações_Vide de 30/11/2026",
   "licitacoes": [
     {
@@ -119,13 +119,13 @@
       "edital": "428/2026",
       "plataforma": "BLL",
       "garantia": "Não",
-      "modalidade": "",
+      "modalidade": "Dispensa eletrônica",
       "objeto": "Reforma do antigo Tênis Clube (Projeto Anjo da Guarda)",
       "valor_estimado": 95999.45,
       "desconto_pct": 1.21,
       "lance": 94840,
-      "situacao": "Interposição de recursos",
-      "obs": "02/12: histórico registra recursos de LAGFEM e Guarino e período de contrarrazões de 03 a 07/12; eventual extensão até 09/12 pendente de conferência do ato original. 03/12/2026: minutas de contrarrazões contra LAGFEM e Guarino identificadas; envio não confirmado. Processo administrativo 536/2026 recuperado dos documentos. 08/12: histórico da VIDE registra prazo final anunciado para contrarrazões em 09/12/2026, horário não confirmado; protocolo pendente.",
+      "situacao": "Contrarrazões enviadas por e-mail; protocolo pendente",
+      "obs": "02/12: histórico registra recursos de LAGFEM e Guarino e período de contrarrazões de 03 a 07/12; eventual extensão até 09/12 pendente de conferência do ato original. 03/12/2026: minutas de contrarrazões contra LAGFEM e Guarino identificadas; envio não confirmado. Processo administrativo 536/2026 recuperado dos documentos. 08/12: histórico da VIDE registra prazo final anunciado para contrarrazões em 09/12/2026, horário não confirmado; protocolo pendente. 09/12/2026: contrarrazões encaminhadas por e-mail pela VIDE; confirmação de recebimento, juntada e protocolo administrativo pendentes.",
       "etapa": "Em andamento"
     },
     {
