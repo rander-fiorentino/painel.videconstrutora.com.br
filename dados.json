@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-09T08:55:34-03:00",
+  "atualizado_em": "2026-12-09T11:58:56-03:00",
   "fonte": "PDF licitações_Vide de 30/11/2026",
   "licitacoes": [
     {
@@ -790,9 +790,9 @@
       "valor_estimado": 2963262.08,
       "desconto_pct": null,
       "lance": null,
-      "situacao": "Proposta cadastrada conforme declaração da VIDE; aguardando disputa",
-      "obs": "09/12/2026: VIDE confirmou cadastro das propostas de hoje; protocolo individual não recuperado.",
-      "etapa": "A disputar"
+      "situacao": "Sessão suspensa para análise da habilitação; retomada 11/12 às 14h",
+      "obs": "09/12/2026: VIDE confirmou cadastro das propostas de hoje; protocolo individual não recuperado. 09/12/2026: histórico da conversa registra suspensão para análise de habilitação e retomada anunciada para 11/12/2026 às 14h; ato original não recuperado neste ciclo. Resultado final pendente.",
+      "etapa": "Em andamento"
     },
     {
       "n": "45",
@@ -1490,10 +1490,10 @@
       "modalidade": "Concorrência eletrônica",
       "objeto": "Reforma do Centro Social Urbano",
       "valor_estimado": 489281.23,
-      "desconto_pct": null,
-      "lance": null,
-      "situacao": "Em disputa, conforme confirmação da VIDE",
-      "obs": "Processo 121/2026 conforme levantamento anterior; edital e proposta comercial de 23/11/2026, R$ 489.281,23; VIDE informou em 08/12 que todas as propostas do painel de 09/12 estavam cadastradas. Protocolo individual não recuperado. 09/12/2026: VIDE confirmou disputa em andamento.",
+      "desconto_pct": 0.26,
+      "lance": 487999.99,
+      "situacao": "Em disputa; 4º lugar na última posição informada",
+      "obs": "Processo 121/2026 conforme levantamento anterior; edital e proposta comercial de 23/11/2026, R$ 489.281,23; VIDE informou em 08/12 que todas as propostas do painel de 09/12 estavam cadastradas. Protocolo individual não recuperado. 09/12/2026: VIDE confirmou disputa em andamento. 09/12/2026: histórico da VIDE registra 4º lugar e lance de R$ 487.999,99 durante a disputa; resultado final não confirmado.",
       "etapa": "Em andamento"
     }
   ]
