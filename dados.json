@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-10T18:00:08-03:00",
+  "atualizado_em": "2026-12-10T21:01:37-03:00",
   "fonte": "PDF licitações_Vide de 30/11/2026",
   "licitacoes": [
     {
@@ -1549,6 +1549,78 @@
       "lance": 43999,
       "situacao": "1º lugar provisório; convocada para habilitação",
       "etapa": "Em andamento"
+    },
+    {
+      "n": "85",
+      "cidade": "Campina Grande do Sul",
+      "uf": "PR",
+      "edital": "10/2026",
+      "data": "2026-12-17",
+      "hora": "09:00",
+      "plataforma": "Compras BR",
+      "modalidade": "Concorrência eletrônica",
+      "objeto": "Construção de Unidade de Pronto Atendimento (UPA Porte I)",
+      "valor_estimado": 9992703.1,
+      "obs": "Prefeitura Municipal; processo 299/2026; propostas até 08h59. Edital e capa recuperados; inclusão na agenda solicitada pela VIDE. Conferência histórica em 10/12/2026; envio de proposta não confirmado.",
+      "garantia": "",
+      "desconto_pct": null,
+      "lance": null,
+      "situacao": "Em preparação; proposta não confirmada",
+      "etapa": "A disputar"
+    },
+    {
+      "n": "86",
+      "cidade": "Vera Cruz",
+      "uf": "SP",
+      "edital": "074/2026",
+      "data": "2026-12-18",
+      "hora": "09:00",
+      "plataforma": "Fiorilli",
+      "modalidade": "Concorrência eletrônica",
+      "objeto": "Reforma e ampliação da Creche São Francisco",
+      "valor_estimado": 1261972.35,
+      "obs": "Prefeitura Municipal; CE 013/2026; processo 0116/2026; documentos até 08h30. Histórico da auditoria e inclusão na agenda em 10/12. Conferência histórica em 10/12/2026; envio de proposta não confirmado.",
+      "garantia": "",
+      "desconto_pct": null,
+      "lance": null,
+      "situacao": "Em preparação; proposta não confirmada",
+      "etapa": "A disputar"
+    },
+    {
+      "n": "87",
+      "cidade": "Apucarana",
+      "uf": "PR",
+      "edital": "10/2026",
+      "data": "2027-01-07",
+      "hora": "09:00",
+      "plataforma": "Compras.gov",
+      "modalidade": "Concorrência eletrônica",
+      "objeto": "Reforma e ampliação do CEMSA",
+      "valor_estimado": 5180291.41,
+      "obs": "Prefeitura Municipal; processo 75833/2026; UASG 987425. Histórico da auditoria e inclusão na agenda em 10/12. Conferência histórica em 10/12/2026; envio de proposta não confirmado.",
+      "garantia": "",
+      "desconto_pct": null,
+      "lance": null,
+      "situacao": "Em preparação; proposta não confirmada",
+      "etapa": "A disputar"
+    },
+    {
+      "n": "88",
+      "cidade": "Guarulhos",
+      "uf": "SP",
+      "edital": "95047/2026",
+      "data": "2027-03-10",
+      "hora": "09:00",
+      "plataforma": "Compras.gov",
+      "modalidade": "Concorrência eletrônica",
+      "objeto": "Complexo de Saúde Alvorada (UBS Alvorada e CAPS Alvorecer)",
+      "valor_estimado": 11924035.64,
+      "obs": "Prefeitura Municipal; processo SEI 1111.2026/0017916-3; UASG 986477; Compras.gov 1141/2026. Histórico da auditoria e inclusão na agenda em 10/12. Conferência histórica em 10/12/2026; envio de proposta não confirmado.",
+      "garantia": "Não",
+      "desconto_pct": null,
+      "lance": null,
+      "situacao": "Em preparação; proposta não confirmada",
+      "etapa": "A disputar"
     }
   ]
 }
