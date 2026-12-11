@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-11T09:00:20-03:00",
+  "atualizado_em": "2026-12-11T11:56:41-03:00",
   "fonte": "PDF licitações_Vide de 30/11/2026",
   "licitacoes": [
     {
@@ -1382,10 +1382,10 @@
       "modalidade": "Concorrência eletrônica",
       "objeto": "Recuperação e substituição do gramado natural do campo de futebol João Roma",
       "valor_estimado": 140312.64,
-      "desconto_pct": null,
-      "lance": null,
-      "situacao": "Em preparação; envio não confirmado",
-      "obs": "Prefeitura Municipal; processo 285/2026. Dados recuperados do histórico da auditoria VIDE de 04/12/2026 e relatório de 06/12/2026; área 4.680 m², modo aberto. Edital original ainda não recuperado diretamente; documentação pendente conforme auditoria. Conferência histórica em 06/12/2026. Sessão prevista já transcorrida; resultado e eventual participação aguardam confirmação.",
+      "desconto_pct": 0.29,
+      "lance": 139900,
+      "situacao": "Proposta aceita; convocada para habilitação",
+      "obs": "Prefeitura Municipal; processo 285/2026. Dados recuperados do histórico da auditoria VIDE de 04/12/2026 e relatório de 06/12/2026; área 4.680 m², modo aberto. Edital original ainda não recuperado diretamente; documentação pendente conforme auditoria. Conferência histórica em 06/12/2026. Sessão prevista já transcorrida; resultado e eventual participação aguardam confirmação. 11/12/2026: histórico da sessão retomada registra proposta aceita de R$ 139.900,00; convocação reproduzida pela VIDE para item 1, habilitação até 12h56 de 11/12, prorrogável por igual período mediante justificativa antes do prazo. Envio e julgamento não confirmados.",
       "etapa": "Em andamento"
     },
     {
@@ -1675,6 +1675,60 @@
       "lance": null,
       "situacao": "Em análise; envio não confirmado",
       "etapa": "A disputar"
+    },
+    {
+      "garantia": "",
+      "desconto_pct": null,
+      "lance": null,
+      "etapa": "A disputar",
+      "n": "92",
+      "cidade": "Capela do Alto",
+      "uf": "SP",
+      "edital": "013/2026",
+      "data": "2026-12-16",
+      "hora": "10:05",
+      "plataforma": "BBMNET",
+      "modalidade": "Concorrência eletrônica",
+      "objeto": "Construção de UBS Porte 1 no Jardim Esperança",
+      "valor_estimado": 2881796.96,
+      "situacao": "Em preparação; credenciamento pendente",
+      "obs": "Prefeitura Municipal; processo 120/2026; propostas até 10h. Fonte: 0z0qhqpb.pdf e auditoria VIDE de 11/12/2026 (valor recuperado do histórico); inclusão na agenda solicitada; envio não confirmado."
+    },
+    {
+      "garantia": "",
+      "desconto_pct": null,
+      "lance": null,
+      "etapa": "A disputar",
+      "n": "93",
+      "cidade": "Maringá",
+      "uf": "PR",
+      "edital": "019/2026",
+      "data": "2026-12-28",
+      "hora": "09:00",
+      "plataforma": "Compras.gov",
+      "modalidade": "Concorrência eletrônica",
+      "objeto": "Construção do CEU da Cultura no distrito de Floriano",
+      "valor_estimado": 2982209.27,
+      "situacao": "Participação confirmada; envio não confirmado",
+      "obs": "Prefeitura Municipal; processo 01.20.00174995/2026.81; licitação 455/2026; UASG 987691. Fonte: EDITAL_CPN_019_2026_COMPRASGOV_455.pdf e decisão da VIDE em 11/12/2026."
+    },
+    {
+      "garantia": "",
+      "desconto_pct": null,
+      "lance": null,
+      "etapa": "A disputar",
+      "n": "94",
+      "cidade": "Espigão Alto do Iguaçu",
+      "uf": "PR",
+      "edital": "014/2026/PMEAI",
+      "data": "2027-01-19",
+      "hora": "09:00",
+      "plataforma": "Presencial",
+      "modalidade": "Concorrência presencial",
+      "objeto": "Construção da Unidade Mista de Saúde",
+      "valor_estimado": 5914172.39,
+      "situacao": "Em análise; habilitação econômico-financeira pendente",
+      "obs": "Prefeitura Municipal; propostas às 08h45 conforme histórico de auditoria de 11/12/2026. Fonte: CP014-EDITAL.pdf e histórico VIDE; participação e envio não confirmados."
     }
   ]
 }
