@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-11T12:08:14-03:00",
+  "atualizado_em": "2026-12-11T14:55:39-03:00",
   "fonte": "PDF licitações_Vide de 30/11/2026",
   "licitacoes": [
     {
@@ -1007,7 +1007,7 @@
       "desconto_pct": null,
       "lance": null,
       "situacao": "",
-      "obs": "Processo 008/2026; propostas até 08h30.",
+      "obs": "Processo 008/2026; propostas até 08h30. 11/12/2026: comunicado oficial de retificação de 02/12 confirma valor máximo R$ 235.742,91; erro de cadastro BNC de R$ 102.495.102,92 corrigido, demais condições inalteradas. Fonte: COMUNICADO_DE_RETIFICACAO_assinado.pdf e Edital_assinado(1).pdf.",
       "etapa": "A disputar"
     },
     {
@@ -1205,7 +1205,7 @@
       "desconto_pct": null,
       "lance": null,
       "situacao": "Em análise de habilitação; aguardando resultado",
-      "obs": "Prefeitura; histórico de auditoria de 02/12; propostas até 08h59; garantia R$ 11.000; envio não confirmado. 04/12/2026: VIDE informou retomada em 08/12 às 09h, proposta de R$ 1.148.715,56 e disputa ainda não iniciada. Sessão original 04/12 às 09h. Sessão prevista já transcorrida; resultado e eventual participação aguardam confirmação.",
+      "obs": "Prefeitura; histórico de auditoria de 02/12; propostas até 08h59; garantia R$ 11.000; envio não confirmado. 04/12/2026: VIDE informou retomada em 08/12 às 09h, proposta de R$ 1.148.715,56 e disputa ainda não iniciada. Sessão original 04/12 às 09h. Sessão prevista já transcorrida; resultado e eventual participação aguardam confirmação. 11/12/2026: histórico da sessão informa retomada prevista em 14/12 às 13h30; qualificação técnica em análise, disputa não iniciada; ato original não conferido.",
       "etapa": "Em andamento"
     },
     {
@@ -1384,8 +1384,8 @@
       "valor_estimado": 140312.64,
       "desconto_pct": 0.29,
       "lance": 139900,
-      "situacao": "Proposta aceita; convocada para habilitação",
-      "obs": "Prefeitura Municipal; processo 285/2026. Dados recuperados do histórico da auditoria VIDE de 04/12/2026 e relatório de 06/12/2026; área 4.680 m², modo aberto. Edital original ainda não recuperado diretamente; documentação pendente conforme auditoria. Conferência histórica em 06/12/2026. Sessão prevista já transcorrida; resultado e eventual participação aguardam confirmação. 11/12/2026: histórico da sessão retomada registra proposta aceita de R$ 139.900,00; convocação reproduzida pela VIDE para item 1, habilitação até 12h56 de 11/12, prorrogável por igual período mediante justificativa antes do prazo. Envio e julgamento não confirmados.",
+      "situacao": "Habilitação enviada; análise técnica e contábil pendente",
+      "obs": "Prefeitura Municipal; processo 285/2026. Dados recuperados do histórico da auditoria VIDE de 04/12/2026 e relatório de 06/12/2026; área 4.680 m², modo aberto. Edital original ainda não recuperado diretamente; documentação pendente conforme auditoria. Conferência histórica em 06/12/2026. Sessão prevista já transcorrida; resultado e eventual participação aguardam confirmação. 11/12/2026: histórico da sessão retomada registra proposta aceita de R$ 139.900,00; convocação reproduzida pela VIDE para item 1, habilitação até 12h56 de 11/12, prorrogável por igual período mediante justificativa antes do prazo. Envio e julgamento não confirmados. 11/12/2026: relato da VIDE registra envio às 12h38, dentro do prazo, e retomada prevista às 16h (Compras.gov CE 24/2026, UASG 986629). Julgamento e homologação pendentes.",
       "etapa": "Em andamento"
     },
     {
@@ -1665,11 +1665,11 @@
       "edital": "003/2026",
       "data": "2026-12-18",
       "hora": "09:00",
-      "plataforma": "",
+      "plataforma": "Portal de Compras da Prefeitura de Iepê",
       "modalidade": "Concorrência eletrônica",
       "objeto": "Construção de praça pública",
       "valor_estimado": 343121.49,
-      "obs": "Prefeitura Municipal; processo 55/2026; convênio 101860/2026; execução 3 meses. Fonte: histórico da auditoria e solicitação de inclusão na agenda VIDE de 10/12/2026; plataforma e envio não confirmados. Conferência histórica 11/12/2026.",
+      "obs": "Prefeitura Municipal; processo 55/2026; convênio 101860/2026; execução 3 meses. Fonte: histórico da auditoria e solicitação de inclusão na agenda VIDE de 10/12/2026; plataforma e envio não confirmados. Conferência histórica 11/12/2026. 11/12/2026: plataforma confirmada na página inicial do edital CE 003/2026, http://licitapmi.iepe.app.br:8024/comprasedital/.",
       "garantia": "",
       "desconto_pct": null,
       "lance": null,
@@ -1729,6 +1729,24 @@
       "valor_estimado": 5914172.39,
       "situacao": "Em análise; habilitação econômico-financeira pendente",
       "obs": "Prefeitura Municipal; propostas às 08h45 conforme histórico de auditoria de 11/12/2026. Fonte: CP014-EDITAL.pdf e histórico VIDE; participação e envio não confirmados."
+    },
+    {
+      "n": "95",
+      "data": "2026-12-16",
+      "hora": "09:00",
+      "cidade": "Nova Esperança do Sudoeste",
+      "uf": "PR",
+      "edital": "14/2026",
+      "plataforma": "Compras.gov",
+      "garantia": "",
+      "modalidade": "Concorrência eletrônica",
+      "objeto": "Construção do Pronto Atendimento Municipal (PAM)",
+      "valor_estimado": 6352194.91,
+      "desconto_pct": null,
+      "lance": null,
+      "situacao": "Em preparação; envio não confirmado",
+      "obs": "Prefeitura Municipal; processo 140/2026; UASG 985477, CE 28/2026. Fonte: EDITAL+CONCORRENCIA(1).pdf, preâmbulo; valor recuperado do histórico da auditoria VIDE de 11/12/2026; inclusão na agenda solicitada. Envio não confirmado.",
+      "etapa": "A disputar"
     }
   ]
 }
