@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-11T20:55:38-03:00",
+  "atualizado_em": "2026-12-12T00:02:37-03:00",
   "fonte": "PDF licitações_Vide de 30/11/2026",
   "licitacoes": [
     {
@@ -1431,7 +1431,7 @@
       "cidade": "Ibiporã",
       "uf": "PR",
       "edital": "10/2026",
-      "plataforma": "",
+      "plataforma": "BNC",
       "garantia": "",
       "modalidade": "Concorrência eletrônica",
       "objeto": "Cobertura da quadra escolar da Escola Municipal Sebastião Luiz de Oliveira – Vila John Kennedy",
@@ -1439,7 +1439,7 @@
       "desconto_pct": null,
       "lance": null,
       "situacao": "Proposta cadastrada conforme declaração da VIDE; resultado a confirmar",
-      "obs": "Prefeitura Municipal; processo 146/2026; lote 1, item 1; cobertura de 261,62 m²; menor preço global; modo aberto e fechado; propostas até 09/12/2026 às 08h40; execução 120 dias. Fontes: CC10.26+-+EDITAL+E+ANEXOS.pdf, abertura e Anexo I; CC10.26+-+AVISO+DE+LICITACAO.pdf; Diário Oficial edição 2736, p. 4. Auditoria VIDE de 07/12/2026. Conferência documental 08/12/2026. 09/12/2026: VIDE confirmou cadastro das propostas de hoje; protocolo individual não recuperado. 09/12/2026, 17h56: horário previsto da sessão transcorrido; resultado ou eventual remarcação ainda não confirmado.",
+      "obs": "Prefeitura Municipal; processo 146/2026; lote 1, item 1; cobertura de 261,62 m²; menor preço global; modo aberto e fechado; propostas até 09/12/2026 às 08h40; execução 120 dias. Fontes: CC10.26+-+EDITAL+E+ANEXOS.pdf, abertura e Anexo I; CC10.26+-+AVISO+DE+LICITACAO.pdf; Diário Oficial edição 2736, p. 4. Auditoria VIDE de 07/12/2026. Conferência documental 08/12/2026. 09/12/2026: VIDE confirmou cadastro das propostas de hoje; protocolo individual não recuperado. 09/12/2026, 17h56: horário previsto da sessão transcorrido; resultado ou eventual remarcação ainda não confirmado. 12/12/2026: plataforma BNC confirmada no edital CC10.26 - EDITAL E ANEXOS, itens 1.7 e 1.8, processo 146/2026; resultado não confirmado.",
       "etapa": "Em andamento"
     },
     {
@@ -1746,6 +1746,24 @@
       "lance": null,
       "situacao": "Em preparação; envio não confirmado",
       "obs": "Prefeitura Municipal; processo 140/2026; UASG 985477, CE 28/2026. Fonte: EDITAL+CONCORRENCIA(1).pdf, preâmbulo; valor recuperado do histórico da auditoria VIDE de 11/12/2026; inclusão na agenda solicitada. Envio não confirmado.",
+      "etapa": "A disputar"
+    },
+    {
+      "n": "96",
+      "data": "2026-12-17",
+      "hora": "09:00",
+      "cidade": "Castro",
+      "uf": "PR",
+      "edital": "019/2026",
+      "plataforma": "BLL",
+      "garantia": "",
+      "modalidade": "Concorrência eletrônica",
+      "objeto": "Manutenção predial",
+      "valor_estimado": 9119195.94,
+      "desconto_pct": null,
+      "lance": null,
+      "situacao": "Participação confirmada; proposta não protocolada",
+      "obs": "Município de Castro; processo 39248/2026. Identidade e objeto confirmados no Pedido de Esclarecimento de 11/12/2026; sessão, plataforma e valor recuperados da auditoria VIDE. Propostas até 08h30 conforme histórico. Divergência de quantitativos nos itens 153 e 181; pedido preparado, envio não confirmado.",
       "etapa": "A disputar"
     }
   ]
