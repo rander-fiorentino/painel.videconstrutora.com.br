@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-12T00:02:37-03:00",
+  "atualizado_em": "2026-12-12T06:00:03-03:00",
   "fonte": "PDF licitações_Vide de 30/11/2026",
   "licitacoes": [
     {
@@ -887,19 +887,19 @@
     {
       "n": "48-A",
       "data": "2026-12-15",
-      "hora": "10:00",
+      "hora": "09:00",
       "cidade": "Presidente Prudente",
       "uf": "SP",
-      "edital": "",
+      "edital": "52/2026",
       "plataforma": "Licitar Digital",
       "garantia": "",
       "modalidade": "Concorrência eletrônica",
       "objeto": "Reforma das praças esportivas",
-      "valor_estimado": null,
+      "valor_estimado": 2386549.71,
       "desconto_pct": null,
       "lance": null,
       "situacao": "",
-      "obs": "",
+      "obs": "Prefeitura Municipal; processo 19.056/2026. Edital EDITAL_CE_52_2026.pdf, capa e preâmbulo, conferidos em 12/12/2026: sessão 15/12 às 09h Brasília, divergente do horário anterior de 10h; menor preço global por lote. Participação não confirmada.",
       "etapa": "A disputar"
     },
     {
@@ -1764,6 +1764,24 @@
       "lance": null,
       "situacao": "Participação confirmada; proposta não protocolada",
       "obs": "Município de Castro; processo 39248/2026. Identidade e objeto confirmados no Pedido de Esclarecimento de 11/12/2026; sessão, plataforma e valor recuperados da auditoria VIDE. Propostas até 08h30 conforme histórico. Divergência de quantitativos nos itens 153 e 181; pedido preparado, envio não confirmado.",
+      "etapa": "A disputar"
+    },
+    {
+      "n": "97",
+      "data": "2027-01-04",
+      "hora": "08:45",
+      "cidade": "Campo Grande",
+      "uf": "MS",
+      "edital": "011/2026",
+      "plataforma": "Portal de Compras de Campo Grande",
+      "garantia": "",
+      "modalidade": "Concorrência eletrônica",
+      "objeto": "Requalificação da Avenida Bom Pastor — 1ª etapa: praça",
+      "valor_estimado": 4139322.96,
+      "desconto_pct": null,
+      "lance": null,
+      "situacao": "Em análise; participação não confirmada",
+      "obs": "Município de Campo Grande; SELC; demandante SISEP; processo 015652/2025-13; item único. Edital-Requalificacao-Bom-Pastor.pdf.pdf, p. 1, conferido em 12/12/2026: sessão 07h45 MS (08h45 Brasília), propostas até 07h44 MS (08h44 Brasília). Valor conforme capa recuperada no histórico. Portal: https://compras.campogrande.ms.gov.br/licitacao. Auditoria histórica indica pendências de qualificação técnica; envio não confirmado.",
       "etapa": "A disputar"
     }
   ]
