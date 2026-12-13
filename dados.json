@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-12T06:00:03-03:00",
+  "atualizado_em": "2026-12-12T21:01:23-03:00",
   "fonte": "PDF licitações_Vide de 30/11/2026",
   "licitacoes": [
     {
@@ -166,21 +166,21 @@
     },
     {
       "n": "10",
-      "data": "2026-11-24",
+      "data": "2026-12-22",
       "hora": "09:00",
       "cidade": "Cândido Mota",
       "uf": "SP",
-      "edital": "166/2026",
+      "edital": "011/2026",
       "plataforma": "Portal de Compras Públicas",
       "garantia": "Não",
-      "modalidade": "",
-      "objeto": "Pintura nas escolas municipais",
-      "valor_estimado": 579037.24,
+      "modalidade": "Concorrência eletrônica",
+      "objeto": "Pintura das escolas municipais Valter Aparecido Franciscani e Helena Pupim Albanez",
+      "valor_estimado": null,
       "desconto_pct": null,
       "lance": null,
-      "situacao": "Suspenso",
-      "obs": "",
-      "etapa": "Suspensa"
+      "situacao": "Reaberta; proposta registrada",
+      "obs": "12/12/2026: edital retificado CE 011/2026, processo 166/2026, reaberto após impugnação. Registro anterior: sessão 24/11 às 09h, referência R$ 579.037,24, suspenso. Nova sessão 22/12 às 09h conforme edital; comprovante Portal de Compras Públicas indica abertura 09h01 e proposta registrada de R$ 572.111,92 (lote único). Referência retificada ainda a conferir diretamente. Esclarecimentos até 17/12 às 23h59. Fontes: EDITAL RETIFICADO.pdf e Portal de Compras Públicas - Proposta Registrada.pdf.",
+      "etapa": "A disputar"
     },
     {
       "n": "11",
@@ -1114,8 +1114,8 @@
       "valor_estimado": 59455.6,
       "desconto_pct": null,
       "lance": null,
-      "situacao": "Sessão prevista iniciada; resultado a confirmar",
-      "obs": "UNESP; UASG 102334; prazo de participação 2026-12-02 às 08:29 (captura da plataforma enviada em 02/12/2026). Horário da sessão não confirmado. Exclusiva ME/EPP conforme indicação da plataforma. Aviso 70/2026, UNESP Instituto de Artes, Campus São Paulo: lances 08h30–14h30.",
+      "situacao": "Proposta final assinada; resultado a confirmar",
+      "obs": "UNESP; UASG 102334; prazo de participação 2026-12-02 às 08:29 (captura da plataforma enviada em 02/12/2026). Horário da sessão não confirmado. Exclusiva ME/EPP conforme indicação da plataforma. Aviso 70/2026, UNESP Instituto de Artes, Campus São Paulo: lances 08h30–14h30. 12/12/2026: proposta final assinada em 08/12, processo 411/2026, item 1, R$ 57.671,93, desconto ofertado 3%, execução 20 dias corridos. Fonte: Proposta Final VIDE DE70-2026 e aviso 70/2026. Envio, aceitação, homologação e empenho não comprovados nesta conferência.",
       "etapa": "Em andamento"
     },
     {
