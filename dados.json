@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-14T03:00:01-03:00",
+  "atualizado_em": "2026-12-14T15:04:26-03:00",
   "fonte": "PDF licitações_Vide de 30/11/2026",
   "licitacoes": [
     {
@@ -197,7 +197,7 @@
       "desconto_pct": 1.18,
       "lance": 205600,
       "situacao": "Homologado",
-      "obs": "Processo 231/2026; lote 1.",
+      "obs": "Processo 231/2026; lote 1. 14/12/2026: recuperada Ata de Registro de Preços 226/2026, datada de 09/12/2026, valor R$ 205.600,00; anexo LC-02 informa data de assinatura 09/12/2026 e vigência até 08/12/2027. Assinaturas efetivas e ordem de serviço não verificadas nesta rodada.",
       "etapa": "Vencida"
     },
     {
@@ -1873,6 +1873,24 @@
       "situacao": "Intenção de recurso registrada; razões pendentes de protocolo confirmado",
       "obs": "Processo 118/2026. Dossiê Probatório Taciba.pdf, fl. 28, registra intenção da VIDE em 11/12/2026. Minutas recursais de 12/12 indicam prazo de razões 16/12/2026 às 23h59 e contrarrazões 21/12/2026 às 23h59. Protocolo das razões não comprovado. Conferência 13/12/2026. 13/12/2026: valor de referência divulgado pelo sistema Licitar Digital em 04/12/2026, Dossiê Probatório Taciba.pdf, fl. 23; não corresponde a lance da VIDE.",
       "etapa": "Em andamento"
+    },
+    {
+      "n": "98",
+      "data": "2026-12-17",
+      "hora": "09:00",
+      "cidade": "Campinas",
+      "uf": "SP",
+      "edital": "2774/2026",
+      "plataforma": "Compras.gov",
+      "garantia": "",
+      "modalidade": "Pregão eletrônico",
+      "objeto": "Troca do piso do térreo da Biblioteca Central César Lattes (UNICAMP)",
+      "valor_estimado": 225516.6,
+      "desconto_pct": null,
+      "lance": null,
+      "situacao": "Em preparação; proposta não confirmada",
+      "obs": "UNICAMP, UASG 450161, controle interno 90515/2026, processo 01-P-13043/2024. Edital assinado, página 1, recuperado em 14/12/2026; inclusão na agenda solicitada pela VIDE.",
+      "etapa": "A disputar"
     }
   ]
 }
