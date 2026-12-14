@@ -214,8 +214,8 @@
       "valor_estimado": 59209.26,
       "desconto_pct": 0,
       "lance": 59209.25,
-      "situacao": "Habilitação",
-      "obs": "",
+      "situacao": "Fase recursal; VIDE informou recurso contra habilitação",
+      "obs": " 14/12/2026: VIDE informou recurso contra habilitação da concorrente; histórico recuperado indica prazo 17/12/2026 às 00h00. Protocolo das razões não confirmado.",
       "etapa": "Em andamento"
     },
     {
@@ -466,8 +466,8 @@
       "valor_estimado": 328459.64,
       "desconto_pct": 2.44,
       "lance": 320451,
-      "situacao": "Diligência econômico-financeira",
-      "obs": "07/12/2026: proposta comercial assinada em 01/12/2026 identifica CE 30/2026, edital 328/2026, processo 5.717/2026, campo suíço Alto Porã, R$ 320.451,00, item 1, prazo 150 dias. Divergência com número 18/2026 da base; confirmação pelo edital oficial pendente. Proposta assinada não comprova homologação. 10/12/2026: histórico da sessão de 09/12 registra aceitação da proposta de R$ 320.451,00 e convocação de habilitação até 17h de 09/12. Prazo transcorrido; protocolo definitivo de envio não recuperado. 11/12/2026: histórico da sessão registra diligência às 15h34, prazo 14/12/2026 às 10h, relativa à documentação contábil de 2024; resposta de esclarecimento informada. Julgamento pendente.",
+      "situacao": "Diligência encerrada conforme histórico; habilitação definitiva pendente",
+      "obs": "07/12/2026: proposta comercial assinada em 01/12/2026 identifica CE 30/2026, edital 328/2026, processo 5.717/2026, campo suíço Alto Porã, R$ 320.451,00, item 1, prazo 150 dias. Divergência com número 18/2026 da base; confirmação pelo edital oficial pendente. Proposta assinada não comprova homologação. 10/12/2026: histórico da sessão de 09/12 registra aceitação da proposta de R$ 320.451,00 e convocação de habilitação até 17h de 09/12. Prazo transcorrido; protocolo definitivo de envio não recuperado. 11/12/2026: histórico da sessão registra diligência às 15h34, prazo 14/12/2026 às 10h, relativa à documentação contábil de 2024; resposta de esclarecimento informada. Julgamento pendente. 14/12/2026: histórico recuperado informa encerramento da diligência contábil às 10h04 e acolhimento do esclarecimento; decisão oficial ainda não recuperada. Mantida divergência de numeração.",
       "etapa": "Em andamento"
     },
     {
@@ -754,8 +754,8 @@
       "valor_estimado": 455028.7,
       "desconto_pct": null,
       "lance": null,
-      "situacao": "Proposta cadastrada conforme declaração da VIDE; resultado a confirmar",
-      "obs": "Processo 142/2026. 09/12/2026: VIDE confirmou cadastro das propostas de hoje; protocolo individual não recuperado. 09/12/2026, 17h56: horário previsto da sessão transcorrido; resultado ou eventual remarcação ainda não confirmado.",
+      "situacao": "Fase recursal informada; recurso da VIDE a confirmar",
+      "obs": "Processo 142/2026. 09/12/2026: VIDE confirmou cadastro das propostas de hoje; protocolo individual não recuperado. 09/12/2026, 17h56: horário previsto da sessão transcorrido; resultado ou eventual remarcação ainda não confirmado. 14/12/2026: histórico recuperado indica fase recursal até 16/12/2026 às 00h00 e primeiro colocado com lance de R$ 454.985,00; protocolo da VIDE não confirmado.",
       "etapa": "Em andamento"
     },
     {
@@ -1006,9 +1006,9 @@
       "valor_estimado": 235742.91,
       "desconto_pct": null,
       "lance": null,
-      "situacao": "",
-      "obs": "Processo 008/2026; propostas até 08h30. 11/12/2026: comunicado oficial de retificação de 02/12 confirma valor máximo R$ 235.742,91; erro de cadastro BNC de R$ 102.495.102,92 corrigido, demais condições inalteradas. Fonte: COMUNICADO_DE_RETIFICACAO_assinado.pdf e Edital_assinado(1).pdf.",
-      "etapa": "A disputar"
+      "situacao": "Lote 04 arrematado; convocação de habilitação informada",
+      "obs": "Processo 008/2026; propostas até 08h30. 11/12/2026: comunicado oficial de retificação de 02/12 confirma valor máximo R$ 235.742,91; erro de cadastro BNC de R$ 102.495.102,92 corrigido, demais condições inalteradas. Fonte: COMUNICADO_DE_RETIFICACAO_assinado.pdf e Edital_assinado(1).pdf. 14/12/2026: VIDE informou arremate do lote 04 por R$ 43.096,99 e convocação até 11h45. Anexo VI - Proposta Comercial.pdf confirma lote 04, reforma e adaptação dos banheiros e acessibilidade, PA 008/2026. Valor estimado cadastrado é global do certame; não comparar com lance do lote. Envio e habilitação definitiva não confirmados.",
+      "etapa": "Em andamento"
     },
     {
       "n": "55",
@@ -1420,8 +1420,8 @@
       "valor_estimado": 4861373.34,
       "desconto_pct": null,
       "lance": null,
-      "situacao": "Em análise documental; envio não confirmado",
-      "obs": "Prefeitura Municipal; processo 777/2026; menor preço global; modo aberto; propostas até 08/12/2026 às 08h59. Fonte: edital_co_17_2026_construcao_do_cemiterio_municipal_presidente_venceslau_1.pdf, página 1; histórico de auditoria VIDE de 07/12/2026. Conferência documental em 07/12/2026. Sessão prevista já transcorrida; resultado e eventual participação aguardam confirmação.",
+      "situacao": "Retomada informada para 16/12/2026 às 09h",
+      "obs": "Prefeitura Municipal; processo 777/2026; menor preço global; modo aberto; propostas até 08/12/2026 às 08h59. Fonte: edital_co_17_2026_construcao_do_cemiterio_municipal_presidente_venceslau_1.pdf, página 1; histórico de auditoria VIDE de 07/12/2026. Conferência documental em 07/12/2026. Sessão prevista já transcorrida; resultado e eventual participação aguardam confirmação. 14/12/2026: histórico recuperado informa retomada do PA 777/2026 em 16/12 às 09h; ata original ainda não recuperada. Data original preservada.",
       "etapa": "Em andamento"
     },
     {
