@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-15T00:04:26-03:00",
+  "atualizado_em": "2026-12-15T02:57:39-03:00",
   "fonte": "PDF licitações_Vide de 30/11/2026",
   "licitacoes": [
     {
@@ -286,8 +286,8 @@
       "valor_estimado": 186898.69,
       "desconto_pct": 4.28,
       "lance": 178899,
-      "situacao": "Habilitação",
-      "obs": "",
+      "situacao": "Inabilitação contestada; fase recursal, recurso preparado",
+      "obs": " 14/12/2026: Processo 33162/2026. Recurso Administrativo Consolidado.pdf, fl. 11, registra inabilitação da VIDE contestada e classificação da LIMA por R$ 186.898,69; fase recursal de 11/12 às 10h40min21s até 17/12 às 00h00. Recurso preparado, assinatura e protocolo não comprovados.",
       "etapa": "Em andamento"
     },
     {
