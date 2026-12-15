@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-15T05:58:29-03:00",
+  "atualizado_em": "2026-12-15",
   "fonte": "PDF licitações_Vide de 30/11/2026",
   "licitacoes": [
     {
@@ -16,8 +16,8 @@
       "valor_estimado": 272203.97,
       "desconto_pct": 1.58,
       "lance": 267900,
-      "situacao": "Inabilitada após acolhimento de recurso; notificação administrativa preparada",
-      "obs": "Processo 128/2026. 14/12/2026: decisão assinada às 19h15min53s; comunicação BNC de acolhimento do recurso e inabilitação da VIDE às 19h20min48s; convocação da concorrente às 19h22min27s, prazo até 15/12 às 12h. Fase exibida em adjudicação, sem homologação comprovada. Notificação administrativa preparada, protocolo não confirmado. Fontes: Cronologia Processual.pdf e Notificação Administrativa.pdf, fl. 4.",
+      "situacao": "Inabilitada; notificação recebida, reconsideração pendente",
+      "obs": "Processo 128/2026. 14/12/2026: decisão assinada às 19h15min53s; comunicação BNC de acolhimento do recurso e inabilitação da VIDE às 19h20min48s; convocação da concorrente às 19h22min27s, prazo até 15/12 às 12h. Fase exibida em adjudicação, sem homologação comprovada. Notificação administrativa preparada, protocolo não confirmado. Fontes: Cronologia Processual.pdf e Notificação Administrativa.pdf, fl. 4. 15/12/2026: recebimento da manifestação complementar e da notificação com pedido de suspensão informado em correspondência da Prefeitura, conforme histórico recuperado; sem decisão de reconsideração, suspensão efetiva ou protocolo formal comprovado.",
       "etapa": "Não vencida"
     },
     {
@@ -880,9 +880,9 @@
       "valor_estimado": 5963680.62,
       "desconto_pct": null,
       "lance": null,
-      "situacao": "",
-      "obs": "Processo 5482/2025.",
-      "etapa": "A disputar"
+      "situacao": "Horário previsto transcorrido; resultado não confirmado",
+      "obs": "Processo 5482/2025. 15/12/2026: horário previsto de 10h transcorrido; participação, resultado ou remarcação ainda não confirmados.",
+      "etapa": "Em andamento"
     },
     {
       "n": "48-A",
