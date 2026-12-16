@@ -1909,6 +1909,24 @@
       "situacao": "Proposta preparada; envio não confirmado",
       "obs": "Prefeitura Municipal. Edital CE 15/2026, item 1.3, e aviso de reabertura de 06/11/2026: propostas até 17/12/2026 às 17h, sessão 18/12 às 09h. VIDE informou em 15/12 proposta de R$ 99.450,73; envio não comprovado.",
       "etapa": "A disputar"
+    },
+    {
+      "n": "100",
+      "data": "2026-12-16",
+      "hora": "09:00",
+      "cidade": "Presidente Prudente",
+      "uf": "SP",
+      "edital": "76/2026",
+      "plataforma": "Licitar Digital",
+      "garantia": "",
+      "modalidade": "Pregão eletrônico",
+      "objeto": "Registro de preços para demolição, reconstrução e reforma de sarjetas, sarjetões e guias em concreto",
+      "valor_estimado": 1677093.34,
+      "desconto_pct": null,
+      "lance": null,
+      "situacao": "Sessão prevista; participação e resultado a confirmar",
+      "obs": "Prefeitura Municipal; processo 19.853/2026; item único, lote 1. Fonte: PE_76_2026_EDITAL.pdf, capa e p. 2; licitacaoformulario.pdf, p. 1. Conferência em 16/12/2026. Envio da proposta não confirmado.",
+      "etapa": "Em andamento"
     }
   ]
 }
