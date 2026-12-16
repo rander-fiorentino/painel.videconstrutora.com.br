@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-15T20:57:36-03:00",
+  "atualizado_em": "2026-12-16T11:57:21-03:00",
   "fonte": "PDF licitações_Vide de 30/11/2026",
   "licitacoes": [
     {
@@ -1680,7 +1680,7 @@
       "garantia": "",
       "desconto_pct": null,
       "lance": null,
-      "etapa": "A disputar",
+      "etapa": "Em andamento",
       "n": "92",
       "cidade": "Capela do Alto",
       "uf": "SP",
@@ -1691,8 +1691,8 @@
       "modalidade": "Concorrência eletrônica",
       "objeto": "Construção de UBS Porte 1 no Jardim Esperança",
       "valor_estimado": 2881796.96,
-      "situacao": "Em preparação; credenciamento pendente",
-      "obs": "Prefeitura Municipal; processo 120/2026; propostas até 10h. Fonte: 0z0qhqpb.pdf e auditoria VIDE de 11/12/2026 (valor recuperado do histórico); inclusão na agenda solicitada; envio não confirmado."
+      "situacao": "Julgamento e aceitação informados; resultado da VIDE pendente",
+      "obs": "Prefeitura Municipal; processo 120/2026; propostas até 10h. Fonte: 0z0qhqpb.pdf e auditoria VIDE de 11/12/2026 (valor recuperado do histórico); inclusão na agenda solicitada; envio não confirmado. 16/12/2026: edital 0z0qhqpb.pdf e Proposta Comercial Inicial.pdf confirmam execução integrada dos lotes 01 (UBS, R$ 2.343.738,98) e 02 (serviços complementares, R$ 538.057,98), total da proposta inicial preparada R$ 2.881.796,96. Histórico de 16/12 informa fase de julgamento e aceitação do lote 01 às 10h40; classificação e resultado da VIDE não confirmados."
     },
     {
       "garantia": "",
