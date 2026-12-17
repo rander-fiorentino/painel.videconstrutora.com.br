@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-17T00:04:51-03:00",
+  "atualizado_em": "2026-12-17T08:59:50-03:00",
   "fonte": "PDF licitações_Vide de 30/11/2026",
   "licitacoes": [
     {
@@ -1953,12 +1953,12 @@
       "cidade": "Ubatuba",
       "uf": "SP",
       "edital": "20/2026",
-      "plataforma": "",
+      "plataforma": "BLL",
       "modalidade": "Dispensa eletrônica",
       "objeto": "Manutenção de extintores e mangueiras de incêndio",
       "valor_estimado": 2314.58,
       "situacao": "Proposta preparada; envio não confirmado",
-      "obs": "FUNDART; processo de compras 33/2026; lote único; cadastro até 08h00, lances 08h30–14h30; exclusiva MEI/ME/EPP. Proposta inicial R$ 2.314,58. Participação solicitada pela VIDE em 16/12. Fontes: aeef4e03f63942d89da100cb67ad7e42.pdf e Proposta Comercial(20261216-193703).pdf.",
+      "obs": "FUNDART; processo de compras 33/2026; lote único; cadastro até 08h00, lances 08h30–14h30; exclusiva MEI/ME/EPP. Proposta inicial R$ 2.314,58. Participação solicitada pela VIDE em 16/12. Fontes: aeef4e03f63942d89da100cb67ad7e42.pdf e Proposta Comercial(20261216-193703).pdf. 17/12/2026: aviso de contratação direta 20/2026, p. 3, confirma plataforma BLL (https://bll.org.br/).",
       "garantia": "",
       "desconto_pct": null,
       "lance": null,
