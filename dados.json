@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-17T08:59:50-03:00",
+  "atualizado_em": "2026-12-17T12:00:00-03:00",
   "fonte": "PDF licitações_Vide de 30/11/2026",
   "licitacoes": [
     {
@@ -1192,8 +1192,8 @@
     },
     {
       "n": "65",
-      "data": "2026-12-08",
-      "hora": "09:00",
+      "data": "2026-12-21",
+      "hora": "10:00",
       "cidade": "Taguaí",
       "uf": "SP",
       "edital": "005/2026",
@@ -1204,8 +1204,8 @@
       "valor_estimado": 1148715.56,
       "desconto_pct": null,
       "lance": null,
-      "situacao": "Qualificação técnica favorável; diligência contábil, habilitação definitiva pendente",
-      "obs": "Prefeitura; histórico de auditoria de 02/12; propostas até 08h59; garantia R$ 11.000; envio não confirmado. 04/12/2026: VIDE informou retomada em 08/12 às 09h, proposta de R$ 1.148.715,56 e disputa ainda não iniciada. Sessão original 04/12 às 09h. Sessão prevista já transcorrida; resultado e eventual participação aguardam confirmação. 11/12/2026: histórico da sessão informa retomada prevista em 14/12 às 13h30; qualificação técnica em análise, disputa não iniciada; ato original não conferido. 15/12/2026: parecer técnico de engenharia CE 005/2026 favorável à VIDE; manifestação de atendimento à diligência identifica processos 529/2026 e 4790/2026 e atendimento dos índices e patrimônio líquido, restando comprovação contábil e DRE. Histórico da sessão informa prazo 16/12 às 23h59 e retomada 17/12 às 09h, protocolo informado às 13h52min35s; confirmação direta da plataforma pendente. Disputa não confirmada.",
+      "situacao": "Habilitada após diligência; fase recursal",
+      "obs": "Prefeitura; histórico de auditoria de 02/12; propostas até 08h59; garantia R$ 11.000; envio não confirmado. 04/12/2026: VIDE informou retomada em 08/12 às 09h, proposta de R$ 1.148.715,56 e disputa ainda não iniciada. Sessão original 04/12 às 09h. Sessão prevista já transcorrida; resultado e eventual participação aguardam confirmação. 11/12/2026: histórico da sessão informa retomada prevista em 14/12 às 13h30; qualificação técnica em análise, disputa não iniciada; ato original não conferido. 15/12/2026: parecer técnico de engenharia CE 005/2026 favorável à VIDE; manifestação de atendimento à diligência identifica processos 529/2026 e 4790/2026 e atendimento dos índices e patrimônio líquido, restando comprovação contábil e DRE. Histórico da sessão informa prazo 16/12 às 23h59 e retomada 17/12 às 09h, protocolo informado às 13h52min35s; confirmação direta da plataforma pendente. Disputa não confirmada. 17/12/2026: despacho de habilitação da CE 005/2026 confirma habilitação da VIDE; intenção de recurso até 18/12 às 23h59; retomada prevista 21/12 às 10h, sujeita a alteração em caso de recurso. Fonte: DESPACHO_DE_HABILITACAO_assinado.pdf, p. 3.",
       "etapa": "Em andamento"
     },
     {
@@ -1561,12 +1561,12 @@
       "modalidade": "Concorrência eletrônica",
       "objeto": "Construção de Unidade de Pronto Atendimento (UPA Porte I)",
       "valor_estimado": 9992703.1,
-      "obs": "Prefeitura Municipal; processo 299/2026; propostas até 08h59. Edital e capa recuperados; inclusão na agenda solicitada pela VIDE. Conferência histórica em 10/12/2026; envio de proposta não confirmado.",
+      "obs": "Prefeitura Municipal; processo 299/2026; propostas até 08h59. Edital e capa recuperados; inclusão na agenda solicitada pela VIDE. Conferência histórica em 10/12/2026; envio de proposta não confirmado. 17/12/2026: VIDE informou proposta final de R$ 9.400.000,00; aceitação, classificação e homologação não comprovadas.",
       "garantia": "",
       "desconto_pct": null,
       "lance": null,
-      "situacao": "Em preparação; proposta não confirmada",
-      "etapa": "A disputar"
+      "situacao": "Proposta final informada pela VIDE; resultado pendente",
+      "etapa": "Em andamento"
     },
     {
       "n": "86",
@@ -1981,6 +1981,24 @@
       "desconto_pct": null,
       "lance": null,
       "etapa": "A disputar"
+    },
+    {
+      "n": "NaN",
+      "data": "2026-12-17",
+      "hora": "09:00",
+      "cidade": "Rancharia",
+      "uf": "SP",
+      "edital": "012/2026",
+      "plataforma": "SCPI",
+      "garantia": "",
+      "modalidade": "Concorrência eletrônica",
+      "objeto": "Restauração do reservatório elevado em concreto armado (Caixa Central) do S.A.E.",
+      "valor_estimado": 104997.91,
+      "desconto_pct": null,
+      "lance": null,
+      "situacao": "Proposta preparada; envio e resultado não confirmados",
+      "obs": "Prefeitura Municipal; processo 145/2026; proposta VIDE de R$ 104.997,91 datada de 16/12/2026. Aviso de reabertura de 06/11/2026: sessão 17/12 às 09h, propostas até 08h30. Fontes: proposta comercial VIDE e aviso de reabertura.",
+      "etapa": "Em andamento"
     }
   ]
 }
