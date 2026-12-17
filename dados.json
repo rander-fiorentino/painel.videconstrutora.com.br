@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-17T12:00:00-03:00",
+  "atualizado_em": "2026-12-17T15:00:00-03:00",
   "fonte": "PDF licitações_Vide de 30/11/2026",
   "licitacoes": [
     {
@@ -1983,7 +1983,7 @@
       "etapa": "A disputar"
     },
     {
-      "n": "NaN",
+      "n": "104",
       "data": "2026-12-17",
       "hora": "09:00",
       "cidade": "Rancharia",
@@ -1999,6 +1999,78 @@
       "situacao": "Proposta preparada; envio e resultado não confirmados",
       "obs": "Prefeitura Municipal; processo 145/2026; proposta VIDE de R$ 104.997,91 datada de 16/12/2026. Aviso de reabertura de 06/11/2026: sessão 17/12 às 09h, propostas até 08h30. Fontes: proposta comercial VIDE e aviso de reabertura.",
       "etapa": "Em andamento"
+    },
+    {
+      "n": "105",
+      "data": "2027-01-11",
+      "hora": "09:00",
+      "cidade": "Presidente Venceslau",
+      "uf": "SP",
+      "edital": "18/2026",
+      "plataforma": "Licitar Digital",
+      "modalidade": "Concorrência eletrônica",
+      "objeto": "Reforma do pátio do CRAS",
+      "valor_estimado": 115493.48,
+      "situacao": "Em análise; participação e envio não confirmados",
+      "obs": "Prefeitura Municipal; processo 832/2026; propostas até 08h59; disputa aberta, menor preço global. Fonte: EDITAL_CONCORRENCIA_ELETRONICA_18.pdf, p. 1. Auditoria solicitada pela VIDE em 17/12/2026.",
+      "garantia": "",
+      "desconto_pct": null,
+      "lance": null,
+      "etapa": "A disputar"
+    },
+    {
+      "n": "106",
+      "data": "2027-01-12",
+      "hora": "09:00",
+      "cidade": "Presidente Prudente",
+      "uf": "SP",
+      "edital": "50/2026",
+      "plataforma": "Licitar Digital",
+      "modalidade": "Concorrência eletrônica",
+      "objeto": "Construção de praça pública no Jardim São Sebastião",
+      "valor_estimado": 285454.24,
+      "situacao": "Em análise; participação e envio não confirmados",
+      "obs": "Município; processo 18.911/2026; item único; disputa aberta, menor preço global. Fonte: EDITAL_CE_50_2026.pdf. Auditoria solicitada pela VIDE em 17/12/2026.",
+      "garantia": "",
+      "desconto_pct": null,
+      "lance": null,
+      "etapa": "A disputar"
+    },
+    {
+      "n": "107",
+      "data": "2027-01-11",
+      "hora": "09:00",
+      "cidade": "Presidente Prudente",
+      "uf": "SP",
+      "edital": "54/2026",
+      "plataforma": "Licitar Digital",
+      "modalidade": "Concorrência eletrônica",
+      "objeto": "Instalação de infraestrutura de iluminação pública no Parque Ecológico Nelson Bugalho",
+      "valor_estimado": 211546.72,
+      "situacao": "Em análise; participação e envio não confirmados",
+      "obs": "Município; processo 19.947/2026; item único; disputa aberta, menor preço global. Fonte: EDITAL_CE_54_2026.pdf. Auditoria solicitada pela VIDE em 17/12/2026.",
+      "garantia": "",
+      "desconto_pct": null,
+      "lance": null,
+      "etapa": "A disputar"
+    },
+    {
+      "n": "108",
+      "data": "2026-12-23",
+      "hora": "08:00",
+      "cidade": "Presidente Epitácio",
+      "uf": "SP",
+      "edital": "38/2026",
+      "plataforma": "Compras.gov.br",
+      "modalidade": "Pregão eletrônico",
+      "objeto": "Instalação de duas coberturas metálicas para pedestres no IFSP",
+      "valor_estimado": 316262.44,
+      "situacao": "Em análise; participação e envio não confirmados",
+      "obs": "IFSP Campus Presidente Epitácio; UASG 158584; processo 23440.002096.2026-12; item único. Fontes: Edital(20261217-164711).pdf e Anexos do TR. Auditoria solicitada pela VIDE em 17/12/2026.",
+      "garantia": "",
+      "desconto_pct": null,
+      "lance": null,
+      "etapa": "A disputar"
     }
   ]
 }
