@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-17T21:00:00-03:00",
+  "atualizado_em": "2026-12-18T13:15:00-03:00",
   "fonte": "PDF licitações_Vide de 30/11/2026",
   "licitacoes": [
     {
@@ -862,9 +862,9 @@
       "valor_estimado": 1383200.4,
       "desconto_pct": null,
       "lance": null,
-      "situacao": "",
-      "obs": "Processo 2026/078648.",
-      "etapa": "A disputar"
+      "situacao": "Sessão prevista transcorrida; resultado a confirmar",
+      "obs": "Processo 2026/078648. 18/12/2026: horário previsto transcorrido; sem resultado ou remarcação confirmados nesta revisão.",
+      "etapa": "Em andamento"
     },
     {
       "n": "48",
@@ -1060,9 +1060,9 @@
       "valor_estimado": 568510.48,
       "desconto_pct": null,
       "lance": null,
-      "situacao": "",
-      "obs": "SAAE; processo 4171/2025; sessão agendada pela VIDE; maior desconto.",
-      "etapa": "A disputar"
+      "situacao": "Sessão prevista transcorrida; resultado a confirmar",
+      "obs": "SAAE; processo 4171/2025; sessão agendada pela VIDE; maior desconto. 18/12/2026: horário previsto transcorrido; sem resultado ou remarcação confirmados nesta revisão.",
+      "etapa": "Em andamento"
     },
     {
       "n": "58",
@@ -1114,8 +1114,8 @@
       "valor_estimado": 59455.6,
       "desconto_pct": 3,
       "lance": 57671.93,
-      "situacao": "Homologado; empenho emitido, contrato 23/2026 aguardando assinatura",
-      "obs": "UNESP; UASG 102334; prazo de participação 2026-12-02 às 08:29 (captura da plataforma enviada em 02/12/2026). Horário da sessão não confirmado. Exclusiva ME/EPP conforme indicação da plataforma. Aviso 70/2026, UNESP Instituto de Artes, Campus São Paulo: lances 08h30–14h30. 12/12/2026: proposta final assinada em 08/12, processo 411/2026, item 1, R$ 57.671,93, desconto ofertado 3%, execução 20 dias corridos. Fonte: Proposta Final VIDE DE70-2026 e aviso 70/2026. Envio, aceitação, homologação e empenho não comprovados nesta conferência. 13/12/2026: divergência documental: ato de autorização da Diretoria da DE 70/2026 identifica processo administrativo 414/2026 – IA/UNESP, enquanto aviso e proposta final identificam 411/2026. Mantida a referência do aviso, pendente conciliação pelo órgão. Aviso confirma sessão em 02/12/2026, lances 08h30–14h30. 16/12/2026: Termo de Contrato Administrativo 23/2026 – IA/UNESP, primeira página, confirma processo 411/2026 e Dispensa 70/2026, com a VIDE como contratada. Instrumento localizado na biblioteca; assinatura e homologação formal não verificadas. 17/12/2026: Nota de Empenho 0659/0410, p. 1–2, assinada eletronicamente em 14/12, confirma adjudicação e homologação pela autoridade competente em 11/12/2026, valor final R$ 57.671,93, processo 411/2026, DE 70/2026, contrato 23/2026. Correspondência institucional de 16/12 confirma adjudicação e convocação para assinatura; resposta da VIDE em 17/12 registra solicitação de adequação documental. Ordem de serviço prevista para janeiro de 2027, não emitida nesta confirmação. Fonte: nota-empenho_0659-0410.pdf e termo-contrato_23-2026.pdf, pp. 1–2.",
+      "situacao": "Homologado; contrato 23/2026 enviado assinado pela VIDE; assinatura do órgão pendente",
+      "obs": "UNESP; UASG 102334; prazo de participação 2026-12-02 às 08:29 (captura da plataforma enviada em 02/12/2026). Horário da sessão não confirmado. Exclusiva ME/EPP conforme indicação da plataforma. Aviso 70/2026, UNESP Instituto de Artes, Campus São Paulo: lances 08h30–14h30. 12/12/2026: proposta final assinada em 08/12, processo 411/2026, item 1, R$ 57.671,93, desconto ofertado 3%, execução 20 dias corridos. Fonte: Proposta Final VIDE DE70-2026 e aviso 70/2026. Envio, aceitação, homologação e empenho não comprovados nesta conferência. 13/12/2026: divergência documental: ato de autorização da Diretoria da DE 70/2026 identifica processo administrativo 414/2026 – IA/UNESP, enquanto aviso e proposta final identificam 411/2026. Mantida a referência do aviso, pendente conciliação pelo órgão. Aviso confirma sessão em 02/12/2026, lances 08h30–14h30. 16/12/2026: Termo de Contrato Administrativo 23/2026 – IA/UNESP, primeira página, confirma processo 411/2026 e Dispensa 70/2026, com a VIDE como contratada. Instrumento localizado na biblioteca; assinatura e homologação formal não verificadas. 17/12/2026: Nota de Empenho 0659/0410, p. 1–2, assinada eletronicamente em 14/12, confirma adjudicação e homologação pela autoridade competente em 11/12/2026, valor final R$ 57.671,93, processo 411/2026, DE 70/2026, contrato 23/2026. Correspondência institucional de 16/12 confirma adjudicação e convocação para assinatura; resposta da VIDE em 17/12 registra solicitação de adequação documental. Ordem de serviço prevista para janeiro de 2027, não emitida nesta confirmação. Fonte: nota-empenho_0659-0410.pdf e termo-contrato_23-2026.pdf, pp. 1–2. 18/12/2026 às 12h39: mensagem da VIDE à UNESP informa devolução do contrato 23/2026 e anexo LC-01 assinados, solicitando via assinada pela Administração. Fonte: correspondência institucional de 18/12; assinatura do órgão e emissão da ordem de serviço não confirmadas.",
       "etapa": "Vencida"
     },
     {
@@ -1294,9 +1294,9 @@
       "valor_estimado": 48094260,
       "desconto_pct": null,
       "lance": null,
-      "situacao": "Em análise; envio não confirmado",
-      "obs": "Prefeitura Municipal; processo 183/2026; lote único; inversão de fases; envio de proposta e habilitação até 16/12/2026 às 09h00; sessão às 09h01; impugnação até 11/12/2026 às 23h59. Valor estimado global da ata, sem obrigação de contratação integral. Fonte: edital PE 037/2026, quadro inicial e item 1.7; conferência documental 04/12/2026.",
-      "etapa": "A disputar"
+      "situacao": "Em análise; envio não confirmado; horário previsto transcorrido, resultado a confirmar",
+      "obs": "Prefeitura Municipal; processo 183/2026; lote único; inversão de fases; envio de proposta e habilitação até 16/12/2026 às 09h00; sessão às 09h01; impugnação até 11/12/2026 às 23h59. Valor estimado global da ata, sem obrigação de contratação integral. Fonte: edital PE 037/2026, quadro inicial e item 1.7; conferência documental 04/12/2026. 18/12/2026: horário previsto transcorrido; sem resultado ou remarcação confirmados nesta revisão.",
+      "etapa": "Em andamento"
     },
     {
       "n": "71",
@@ -1384,8 +1384,8 @@
       "valor_estimado": 140312.64,
       "desconto_pct": 0.29,
       "lance": 139900,
-      "situacao": "Resposta à diligência enviada; julgamento pendente",
-      "obs": "Prefeitura Municipal; processo 285/2026. Dados recuperados do histórico da auditoria VIDE de 04/12/2026 e relatório de 06/12/2026; área 4.680 m², modo aberto. Edital original ainda não recuperado diretamente; documentação pendente conforme auditoria. Conferência histórica em 06/12/2026. Sessão prevista já transcorrida; resultado e eventual participação aguardam confirmação. 11/12/2026: histórico da sessão retomada registra proposta aceita de R$ 139.900,00; convocação reproduzida pela VIDE para item 1, habilitação até 12h56 de 11/12, prorrogável por igual período mediante justificativa antes do prazo. Envio e julgamento não confirmados. 11/12/2026: relato da VIDE registra envio às 12h38, dentro do prazo, e retomada prevista às 16h (Compras.gov CE 24/2026, UASG 986629). Julgamento e homologação pendentes. 11/12/2026: histórico da auditoria do Ofício 256/2026 registra diligência técnica com cinco esclarecimentos; prazo não indicado no ofício. Julgamento pendente. 11/12/2026: VIDE confirmou envio da resposta ao Ofício 256/2026; documento Resposta a Diligencia Of 256-2026 VIDE (1).pdf identifica CE 012/2026 e processo 285/2026. Protocolo oficial e julgamento ainda não conferidos.",
+      "situacao": "Recurso contra a VIDE relatado; contrarrazões em preparação",
+      "obs": "Prefeitura Municipal; processo 285/2026. Dados recuperados do histórico da auditoria VIDE de 04/12/2026 e relatório de 06/12/2026; área 4.680 m², modo aberto. Edital original ainda não recuperado diretamente; documentação pendente conforme auditoria. Conferência histórica em 06/12/2026. Sessão prevista já transcorrida; resultado e eventual participação aguardam confirmação. 11/12/2026: histórico da sessão retomada registra proposta aceita de R$ 139.900,00; convocação reproduzida pela VIDE para item 1, habilitação até 12h56 de 11/12, prorrogável por igual período mediante justificativa antes do prazo. Envio e julgamento não confirmados. 11/12/2026: relato da VIDE registra envio às 12h38, dentro do prazo, e retomada prevista às 16h (Compras.gov CE 24/2026, UASG 986629). Julgamento e homologação pendentes. 11/12/2026: histórico da auditoria do Ofício 256/2026 registra diligência técnica com cinco esclarecimentos; prazo não indicado no ofício. Julgamento pendente. 11/12/2026: VIDE confirmou envio da resposta ao Ofício 256/2026; documento Resposta a Diligencia Of 256-2026 VIDE (1).pdf identifica CE 012/2026 e processo 285/2026. Protocolo oficial e julgamento ainda não conferidos. 18/12/2026: histórico da conversa de Laranjal Paulista registra preparação de defesa contra recurso de concorrente; protocolo das contrarrazões e decisão não comprovados. Mantido o resultado provisório anterior, sem homologação.",
       "etapa": "Em andamento"
     },
     {
@@ -1466,7 +1466,7 @@
       "garantia": "",
       "desconto_pct": null,
       "lance": null,
-      "situacao": "Suspensa para diligência; retomada em 18/12 às 09h",
+      "situacao": "Retomada prevista; resultado e participação efetiva da VIDE pendentes",
       "etapa": "Em andamento",
       "cidade": "Ourinhos",
       "edital": "42/2026",
@@ -1476,7 +1476,7 @@
       "objeto": "Aquecimento de piscinas",
       "plataforma": "Portal de Compras Municipal",
       "valor_estimado": 311456.28,
-      "obs": "Processo 4-000195/2026; participação confirmada pela VIDE em 08/12; habilitação e envio pendentes de confirmação. 17/12/2026: mensagem do pregoeiro informa suspensão para diligência junto à plataforma e retomada em 18/12/2026 às 09h00. Documento de confirmação de proposta de 16/12/2026 identifica fornecedor distinto da VIDE; atribuição do lance e regularização cadastral pendentes. Fonte: mensagem da sessão recuperada no histórico e MPP20500_16122026_132925.pdf. Sem vitória confirmada."
+      "obs": "Processo 4-000195/2026; participação confirmada pela VIDE em 08/12; habilitação e envio pendentes de confirmação. 17/12/2026: mensagem do pregoeiro informa suspensão para diligência junto à plataforma e retomada em 18/12/2026 às 09h00. Documento de confirmação de proposta de 16/12/2026 identifica fornecedor distinto da VIDE; atribuição do lance e regularização cadastral pendentes. Fonte: mensagem da sessão recuperada no histórico e MPP20500_16122026_132925.pdf. Sem vitória confirmada. 18/12/2026: histórico atualizado informa que a proposta registrada pertence a outro fornecedor; não atribuir seu lance ou classificação à VIDE. Retorno do órgão e regularização ainda não confirmados."
     },
     {
       "n": "81",
@@ -1507,12 +1507,12 @@
       "modalidade": "Concorrência eletrônica",
       "objeto": "Construção de campo de futebol no Bairro Alto Aeroporto",
       "valor_estimado": 398000,
-      "obs": "Processo 3109/2026; UASG 926552, CE 42/2026. Edital recuperado da biblioteca; inclusão na agenda solicitada pela VIDE em 08/12. Proposta enviada não confirmada.",
+      "obs": "Processo 3109/2026; UASG 926552, CE 42/2026. Edital recuperado da biblioteca; inclusão na agenda solicitada pela VIDE em 08/12. Proposta enviada não confirmada. 18/12/2026: horário previsto transcorrido; sem resultado ou remarcação confirmados nesta revisão.",
       "garantia": "",
       "desconto_pct": null,
       "lance": null,
-      "situacao": "Em preparação; proposta não confirmada",
-      "etapa": "A disputar"
+      "situacao": "Em preparação; proposta não confirmada; horário previsto transcorrido, resultado a confirmar",
+      "etapa": "Em andamento"
     },
     {
       "n": "83",
@@ -1579,12 +1579,12 @@
       "modalidade": "Concorrência eletrônica",
       "objeto": "Reforma e ampliação da Creche São Francisco",
       "valor_estimado": 1261972.35,
-      "obs": "Prefeitura Municipal; CE 013/2026; processo 0116/2026; documentos até 08h30. Histórico da auditoria e inclusão na agenda em 10/12. Conferência histórica em 10/12/2026; envio de proposta não confirmado.",
+      "obs": "Prefeitura Municipal; CE 013/2026; processo 0116/2026; documentos até 08h30. Histórico da auditoria e inclusão na agenda em 10/12. Conferência histórica em 10/12/2026; envio de proposta não confirmado. 18/12/2026: horário previsto transcorrido; sem resultado ou remarcação confirmados nesta revisão.",
       "garantia": "",
       "desconto_pct": null,
       "lance": null,
-      "situacao": "Em preparação; proposta não confirmada",
-      "etapa": "A disputar"
+      "situacao": "Em preparação; proposta não confirmada; horário previsto transcorrido, resultado a confirmar",
+      "etapa": "Em andamento"
     },
     {
       "n": "87",
@@ -1633,12 +1633,12 @@
       "modalidade": "Pregão eletrônico",
       "objeto": "Desmontagem, transporte e instalação de reservatório metálico de água de 160.000 litros",
       "valor_estimado": 131119.3,
-      "obs": "Prefeitura Municipal; PE 061/2026; processo 0117/2026; propostas até 08h30; abertura e análise às 09h. Edital p. 1–2 contém erro material na data de início da disputa (187/12/2026); horário da disputa sujeito a confirmação. Auditoria solicitada pela VIDE em 10/12; envio não confirmado.",
+      "obs": "Prefeitura Municipal; PE 061/2026; processo 0117/2026; propostas até 08h30; abertura e análise às 09h. Edital p. 1–2 contém erro material na data de início da disputa (187/12/2026); horário da disputa sujeito a confirmação. Auditoria solicitada pela VIDE em 10/12; envio não confirmado. 18/12/2026: horário previsto transcorrido; sem resultado ou remarcação confirmados nesta revisão.",
       "garantia": "",
       "desconto_pct": null,
       "lance": null,
-      "situacao": "Em análise; envio não confirmado",
-      "etapa": "A disputar"
+      "situacao": "Em análise; envio não confirmado; horário previsto transcorrido, resultado a confirmar",
+      "etapa": "Em andamento"
     },
     {
       "n": "90",
@@ -1651,12 +1651,12 @@
       "modalidade": "Concorrência eletrônica",
       "objeto": "Construção do Restaurante Popular Municipal – Zona Norte",
       "valor_estimado": null,
-      "obs": "Prefeitura Municipal; processo 219/2026; contratação 988461-60/2026; UASG 988461; execução 240 dias. Divergência de orçamento: capa/TR R$ 4.478.559,59 e item 1.1.1 R$ 4.118.084,42; valor estimado não consolidado. Fonte: edital CE25_2026-Restaurante_Popular_+Norte+-+988461_60_2026.pdf e histórico da auditoria VIDE de 10/12/2026. Conferência 11/12/2026; envio não confirmado.",
+      "obs": "Prefeitura Municipal; processo 219/2026; contratação 988461-60/2026; UASG 988461; execução 240 dias. Divergência de orçamento: capa/TR R$ 4.478.559,59 e item 1.1.1 R$ 4.118.084,42; valor estimado não consolidado. Fonte: edital CE25_2026-Restaurante_Popular_+Norte+-+988461_60_2026.pdf e histórico da auditoria VIDE de 10/12/2026. Conferência 11/12/2026; envio não confirmado. 18/12/2026: horário previsto transcorrido; sem resultado ou remarcação confirmados nesta revisão.",
       "garantia": "",
       "desconto_pct": null,
       "lance": null,
-      "situacao": "Em análise; envio não confirmado",
-      "etapa": "A disputar"
+      "situacao": "Em análise; envio não confirmado; horário previsto transcorrido, resultado a confirmar",
+      "etapa": "Em andamento"
     },
     {
       "n": "91",
@@ -1669,12 +1669,12 @@
       "modalidade": "Concorrência eletrônica",
       "objeto": "Construção de praça pública",
       "valor_estimado": 343121.49,
-      "obs": "Prefeitura Municipal; processo 55/2026; convênio 101860/2026; execução 3 meses. Fonte: histórico da auditoria e solicitação de inclusão na agenda VIDE de 10/12/2026; plataforma e envio não confirmados. Conferência histórica 11/12/2026. 11/12/2026: plataforma confirmada na página inicial do edital CE 003/2026, http://licitapmi.iepe.app.br:8024/comprasedital/.",
+      "obs": "Prefeitura Municipal; processo 55/2026; convênio 101860/2026; execução 3 meses. Fonte: histórico da auditoria e solicitação de inclusão na agenda VIDE de 10/12/2026; plataforma e envio não confirmados. Conferência histórica 11/12/2026. 11/12/2026: plataforma confirmada na página inicial do edital CE 003/2026, http://licitapmi.iepe.app.br:8024/comprasedital/. 18/12/2026: Proposta Comercial de 17/12/2026, p. 1, confirma item 1, valor global preparado R$343.121,49, validade 60 dias; sem prova de submissão ou resultado. 18/12/2026: horário previsto transcorrido; sem resultado ou remarcação confirmados nesta revisão.",
       "garantia": "",
       "desconto_pct": null,
       "lance": null,
-      "situacao": "Em análise; envio não confirmado",
-      "etapa": "A disputar"
+      "situacao": "Proposta preparada; resultado e envio não confirmados",
+      "etapa": "Em andamento"
     },
     {
       "garantia": "",
@@ -1744,9 +1744,9 @@
       "valor_estimado": 6352194.91,
       "desconto_pct": null,
       "lance": null,
-      "situacao": "Em preparação; envio não confirmado",
-      "obs": "Prefeitura Municipal; processo 140/2026; UASG 985477, CE 28/2026. Fonte: EDITAL+CONCORRENCIA(1).pdf, preâmbulo; valor recuperado do histórico da auditoria VIDE de 11/12/2026; inclusão na agenda solicitada. Envio não confirmado.",
-      "etapa": "A disputar"
+      "situacao": "Em preparação; envio não confirmado; horário previsto transcorrido, resultado a confirmar",
+      "obs": "Prefeitura Municipal; processo 140/2026; UASG 985477, CE 28/2026. Fonte: EDITAL+CONCORRENCIA(1).pdf, preâmbulo; valor recuperado do histórico da auditoria VIDE de 11/12/2026; inclusão na agenda solicitada. Envio não confirmado. 18/12/2026: horário previsto transcorrido; sem resultado ou remarcação confirmados nesta revisão.",
+      "etapa": "Em andamento"
     },
     {
       "n": "96",
@@ -1762,9 +1762,9 @@
       "valor_estimado": 9119195.94,
       "desconto_pct": null,
       "lance": null,
-      "situacao": "Participação confirmada; proposta não protocolada",
-      "obs": "Município de Castro; processo 39248/2026. Identidade e objeto confirmados no Pedido de Esclarecimento de 11/12/2026; sessão, plataforma e valor recuperados da auditoria VIDE. Propostas até 08h30 conforme histórico. Divergência de quantitativos nos itens 153 e 181; pedido preparado, envio não confirmado.",
-      "etapa": "A disputar"
+      "situacao": "Participação confirmada; proposta não protocolada; horário previsto transcorrido, resultado a confirmar",
+      "obs": "Município de Castro; processo 39248/2026. Identidade e objeto confirmados no Pedido de Esclarecimento de 11/12/2026; sessão, plataforma e valor recuperados da auditoria VIDE. Propostas até 08h30 conforme histórico. Divergência de quantitativos nos itens 153 e 181; pedido preparado, envio não confirmado. 18/12/2026: horário previsto transcorrido; sem resultado ou remarcação confirmados nesta revisão.",
+      "etapa": "Em andamento"
     },
     {
       "n": "97",
@@ -1888,9 +1888,9 @@
       "valor_estimado": 225516.6,
       "desconto_pct": null,
       "lance": null,
-      "situacao": "Em preparação; proposta não confirmada",
-      "obs": "UNICAMP, UASG 450161, controle interno 90515/2026, processo 01-P-13043/2024. Edital assinado, página 1, recuperado em 14/12/2026; inclusão na agenda solicitada pela VIDE.",
-      "etapa": "A disputar"
+      "situacao": "Em preparação; proposta não confirmada; horário previsto transcorrido, resultado a confirmar",
+      "obs": "UNICAMP, UASG 450161, controle interno 90515/2026, processo 01-P-13043/2024. Edital assinado, página 1, recuperado em 14/12/2026; inclusão na agenda solicitada pela VIDE. 18/12/2026: horário previsto transcorrido; sem resultado ou remarcação confirmados nesta revisão.",
+      "etapa": "Em andamento"
     },
     {
       "n": "99",
@@ -1906,9 +1906,9 @@
       "valor_estimado": 99450.73,
       "desconto_pct": null,
       "lance": null,
-      "situacao": "Proposta preparada; envio não confirmado",
-      "obs": "Prefeitura Municipal. Edital CE 15/2026, item 1.3, e aviso de reabertura de 06/11/2026: propostas até 17/12/2026 às 17h, sessão 18/12 às 09h. VIDE informou em 15/12 proposta de R$ 99.450,73; envio não comprovado.",
-      "etapa": "A disputar"
+      "situacao": "Proposta preparada; envio não confirmado; horário previsto transcorrido, resultado a confirmar",
+      "obs": "Prefeitura Municipal. Edital CE 15/2026, item 1.3, e aviso de reabertura de 06/11/2026: propostas até 17/12/2026 às 17h, sessão 18/12 às 09h. VIDE informou em 15/12 proposta de R$ 99.450,73; envio não comprovado. 18/12/2026: horário previsto transcorrido; sem resultado ou remarcação confirmados nesta revisão.",
+      "etapa": "Em andamento"
     },
     {
       "n": "100",
@@ -1939,12 +1939,12 @@
       "modalidade": "Dispensa eletrônica",
       "objeto": "Projetos executivos multidisciplinares para reforma do prédio administrativo",
       "valor_estimado": 61203.04,
-      "situacao": "Proposta cadastrada; disputa pendente",
-      "obs": "Processo 1.044/2026; lote único. Edital 2e94bb8a66c04818ac591384c673df20.pdf e comprovante ReportPage.aspx(2).pdf recuperados em 16/12/2026: proposta R$ 61.203,0394; documentos anexados às 18h52. Resultado não confirmado.",
+      "situacao": "Proposta cadastrada; disputa pendente; horário previsto transcorrido, resultado a confirmar",
+      "obs": "Processo 1.044/2026; lote único. Edital 2e94bb8a66c04818ac591384c673df20.pdf e comprovante ReportPage.aspx(2).pdf recuperados em 16/12/2026: proposta R$ 61.203,0394; documentos anexados às 18h52. Resultado não confirmado. 18/12/2026: horário previsto transcorrido; sem resultado ou remarcação confirmados nesta revisão.",
       "garantia": "",
       "desconto_pct": null,
       "lance": null,
-      "etapa": "A disputar"
+      "etapa": "Em andamento"
     },
     {
       "n": "102",
@@ -1957,12 +1957,12 @@
       "modalidade": "Dispensa eletrônica",
       "objeto": "Manutenção de extintores e mangueiras de incêndio",
       "valor_estimado": 2314.58,
-      "situacao": "Proposta preparada; envio não confirmado",
-      "obs": "FUNDART; processo de compras 33/2026; lote único; cadastro até 08h00, lances 08h30–14h30; exclusiva MEI/ME/EPP. Proposta inicial R$ 2.314,58. Participação solicitada pela VIDE em 16/12. Fontes: aeef4e03f63942d89da100cb67ad7e42.pdf e Proposta Comercial(20261216-193703).pdf. 17/12/2026: aviso de contratação direta 20/2026, p. 3, confirma plataforma BLL (https://bll.org.br/).",
+      "situacao": "Proposta preparada; envio não confirmado; horário previsto transcorrido, resultado a confirmar",
+      "obs": "FUNDART; processo de compras 33/2026; lote único; cadastro até 08h00, lances 08h30–14h30; exclusiva MEI/ME/EPP. Proposta inicial R$ 2.314,58. Participação solicitada pela VIDE em 16/12. Fontes: aeef4e03f63942d89da100cb67ad7e42.pdf e Proposta Comercial(20261216-193703).pdf. 17/12/2026: aviso de contratação direta 20/2026, p. 3, confirma plataforma BLL (https://bll.org.br/). 18/12/2026: horário previsto transcorrido; sem resultado ou remarcação confirmados nesta revisão.",
       "garantia": "",
       "desconto_pct": null,
       "lance": null,
-      "etapa": "A disputar"
+      "etapa": "Em andamento"
     },
     {
       "n": "103",
@@ -2086,9 +2086,9 @@
       "valor_estimado": 18500,
       "desconto_pct": null,
       "lance": null,
-      "situacao": "Em análise; envio não confirmado",
-      "obs": "Prefeitura Municipal; PA 3130/2026; julgamento global, propostas até 08h10, disputa aberta de seis horas. Fonte: Aviso_e_anexos.pdf.pdf, p. 1; auditoria da VIDE de 16/12/2026, recuperada em 17/12/2026.",
-      "etapa": "A disputar"
+      "situacao": "Em análise; envio não confirmado; horário previsto transcorrido, resultado a confirmar",
+      "obs": "Prefeitura Municipal; PA 3130/2026; julgamento global, propostas até 08h10, disputa aberta de seis horas. Fonte: Aviso_e_anexos.pdf.pdf, p. 1; auditoria da VIDE de 16/12/2026, recuperada em 17/12/2026. 18/12/2026: horário previsto transcorrido; sem resultado ou remarcação confirmados nesta revisão.",
+      "etapa": "Em andamento"
     },
     {
       "n": "110",
@@ -2104,9 +2104,9 @@
       "valor_estimado": 102259.5,
       "desconto_pct": null,
       "lance": null,
-      "situacao": "Em análise; envio não confirmado",
-      "obs": "Prefeitura Municipal; PA 133/2026; propostas até 08h30; disputa aberta, julgamento pelo menor preço. Fonte: EDITAL+DE+LICITACAO+PE+50+-+PISO+DO+CENTRO+DE+EVENTOS.pdf, pp. 1–3, recuperado da biblioteca; auditoria da VIDE de 10/12/2026.",
-      "etapa": "A disputar"
+      "situacao": "Em análise; envio não confirmado; horário previsto transcorrido, resultado a confirmar",
+      "obs": "Prefeitura Municipal; PA 133/2026; propostas até 08h30; disputa aberta, julgamento pelo menor preço. Fonte: EDITAL+DE+LICITACAO+PE+50+-+PISO+DO+CENTRO+DE+EVENTOS.pdf, pp. 1–3, recuperado da biblioteca; auditoria da VIDE de 10/12/2026. 18/12/2026: horário previsto transcorrido; sem resultado ou remarcação confirmados nesta revisão.",
+      "etapa": "Em andamento"
     },
     {
       "n": "111",
@@ -2197,6 +2197,78 @@
       "valor_estimado": 295402.24,
       "situacao": "Proposta preparada; envio não confirmado",
       "obs": "Prefeitura Municipal; processo 118/2026, edital 090/2026. Edital, capa e preâmbulo, e Carta Proposta Identificada de 17/12/2026 confirmam sessão e proposta preparada de R$ 295.402,24; sem confirmação de submissão."
+    },
+    {
+      "plataforma": "Portal de Compras Públicas",
+      "garantia": "Sim",
+      "modalidade": "Concorrência eletrônica",
+      "desconto_pct": null,
+      "lance": null,
+      "etapa": "A disputar",
+      "situacao": "Em análise; envio de proposta não confirmado",
+      "n": "116",
+      "data": "2027-01-06",
+      "hora": "09:30",
+      "cidade": "Sandovalina",
+      "uf": "SP",
+      "edital": "07/2026",
+      "objeto": "Reforma da Unidade Básica de Saúde",
+      "valor_estimado": null,
+      "obs": "Prefeitura Municipal; PA 39/2026; julgamento global. Edital pp. 1, 4, 7 e 21: propostas até 06/01/2027 às 08h30, abertura 09h, disputa 09h30; execução 6 meses. Garantia exigida, divergência de R$8.567,03 e R$8.867,03 entre itens 6.1.4 e 7.11.1; recursos próprios de R$856.703,03 não tratados como valor estimado sem planilha confirmada. Impugnacoes_531705.pdf: indeferimento de impugnação de terceiro em 15/12; sem atribuição à VIDE. Auditoria de 18/12."
+    },
+    {
+      "plataforma": "Portal de Compras Públicas",
+      "garantia": "",
+      "modalidade": "Concorrência eletrônica",
+      "desconto_pct": null,
+      "lance": null,
+      "etapa": "A disputar",
+      "situacao": "Em análise; envio de proposta não confirmado",
+      "n": "117-1",
+      "data": "2027-01-05",
+      "hora": "09:00",
+      "cidade": "Pariquera-Açu",
+      "uf": "SP",
+      "edital": "018/2026",
+      "objeto": "Lote 01 — Recuperação das coberturas do Ginásio Luiz Wosniak Filho",
+      "valor_estimado": 48374.01,
+      "obs": "Prefeitura Municipal; edital 088/2026, PA 159/2026; lote 01 exclusivo ME/EPP, disputa aberta; execução 3 meses. Edital pp. 1–2, 24–26. Inclusão na agenda solicitada pela VIDE em 18/12; participação individual e envio não confirmados."
+    },
+    {
+      "plataforma": "Portal de Compras Públicas",
+      "garantia": "",
+      "modalidade": "Concorrência eletrônica",
+      "desconto_pct": null,
+      "lance": null,
+      "etapa": "A disputar",
+      "situacao": "Em análise; envio de proposta não confirmado",
+      "n": "117-2",
+      "data": "2027-01-05",
+      "hora": "09:00",
+      "cidade": "Pariquera-Açu",
+      "uf": "SP",
+      "edital": "018/2026",
+      "objeto": "Lote 02 — Recuperação das coberturas do Centro de Artes Marciais",
+      "valor_estimado": 110912.82,
+      "obs": "Prefeitura Municipal; edital 088/2026, PA 159/2026; lote 02, disputa aberta; execução 3 meses. Edital pp. 1–2, 25–26. Inclusão na agenda solicitada pela VIDE em 18/12; participação individual e envio não confirmados."
+    },
+    {
+      "plataforma": "eLicita",
+      "garantia": "",
+      "modalidade": "Concorrência eletrônica",
+      "desconto_pct": null,
+      "lance": null,
+      "etapa": "Em andamento",
+      "situacao": "Sessão prevista transcorrida; participação e resultado a confirmar",
+      "n": "118",
+      "data": "2026-12-18",
+      "hora": "09:00",
+      "cidade": "Paranavaí",
+      "uf": "PR",
+      "edital": "21/2026",
+      "objeto": "Revitalização das Mini Arenas Estádio e Sumaré",
+      "valor_estimado": 1304042.86,
+      "obs": "Prefeitura Municipal; PA 170/2026. Edital CE 21/2026, itens 1.1–1.9 e Anexo I: julgamento por lote, itens 1 e 2, valor total estimado do certame; pedido de auditoria VIDE de 17/12/2026. Não individualizar participação sem comprovação. Envio e resultado desconhecidos."
     }
   ]
 }
