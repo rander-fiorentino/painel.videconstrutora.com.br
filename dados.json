@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-18T18:42:00-03:00",
+  "atualizado_em": "2026-12-18T18:24:00-03:00",
   "fonte": "PDF licitações_Vide de 30/11/2026",
   "licitacoes": [
     {
@@ -340,8 +340,8 @@
       "valor_estimado": 703737.78,
       "desconto_pct": 0.5,
       "lance": 700219.09,
-      "situacao": "Contrato encaminhado pela Prefeitura em 18/12/2026 para assinatura da VIDE; devolução assinada ainda não confirmada",
-      "obs": "09/12/2026: VIDE informou envio da habilitação pelo Compras.gov antes das 12h, cinco ZIPs registrados; aceitação não comprovada. Fonte: relato da VIDE na conversa de Marília. 18/12/2026 às 16h28 (Brasília): Divisão de Contratos da Prefeitura Municipal de Marília encaminhou por e-mail termo contratual referente ao Pregão Eletrônico 106/2026, processo administrativo 32938/2026, reforma da Praça Dr. João Neves Camargo, instruindo assinatura digital ICP Brasil e envio de declaração CadTCESP. Anexo nomeado 'CST-..._26 - PE-106_26 - PA-32938_26 - reforma Praça Dr João Neves Camargo - STTDE - VIDE CONSTRUTORA.pdf'. Evidência confirma envio de minuta/instrumento para assinatura, NÃO contrato bilateralmente assinado, ordem de serviço ou execução. Fonte: Gmail institucional, assunto 'Contrato para assinaturas – Ref. Pregão Eletrônico n.º 106/26 – Prefeitura de Marília/SP', mensagem de 18/12.",
+      "situacao": "Habilitada e convocada para assinatura do contrato em 18/12/2026; contrato da VIDE ainda não devolvido assinado, homologação formal não verificada",
+      "obs": "09/12/2026: VIDE informou envio da habilitação pelo Compras.gov antes das 12h, cinco ZIPs registrados; aceitação não comprovada. Fonte: relato da VIDE na conversa de Marília. 18/12/2026 às 16h28 (Brasília): Divisão de Contratos da Prefeitura Municipal de Marília encaminhou por e-mail termo contratual referente ao Pregão Eletrônico 106/2026, processo administrativo 32938/2026, reforma da Praça Dr. João Neves Camargo, instruindo assinatura digital ICP Brasil e envio de declaração CadTCESP. Anexo nomeado 'CST-..._26 - PE-106_26 - PA-32938_26 - reforma Praça Dr João Neves Camargo - STTDE - VIDE CONSTRUTORA.pdf'. Evidência confirma envio de minuta/instrumento para assinatura, NÃO contrato bilateralmente assinado, ordem de serviço ou execução. Fonte: Gmail institucional, assunto 'Contrato para assinaturas – Ref. Pregão Eletrônico n.º 106/26 – Prefeitura de Marília/SP', mensagem de 18/12. 18/12/2026 — conciliação da fase recursal: histórico recuperável da sessão de 16/12 registra habilitação favorável da VIDE e encerramento do prazo recursal sem manifestação, conforme confirmação da VIDE, mas ato formal de adjudicação/homologação não foi apresentado. E-mail da Divisão de Contratos de Marília recebido em 18/12 às 16h28 encaminha instrumento contratual para assinatura digital ICP-Brasil e exige declaração de atualização CadTCESP. Não confundir convocação para assinatura com contrato bilateralmente firmado. Resultado oficial final e devolução assinada permanecem pendentes.",
       "etapa": "Em andamento"
     },
     {
@@ -484,8 +484,8 @@
       "valor_estimado": 31675.28,
       "desconto_pct": 5.29,
       "lance": 29998.98,
-      "situacao": "Homologado",
-      "obs": "Processo 108/2026; contrato 318/2026 assinado pela VIDE e reenviado em 01/12; assinatura do órgão a confirmar. Reenvio após solicitação de assinatura da página 12 confirmado por e-mail enviado em 01/12/2026 às 09h20; assinatura do órgão não confirmada. 02/12: histórico identifica arquivo contratual assinado; assinatura de ambas as partes não conferida diretamente nesta rodada. 09/12/2026: controle interno contratos.pdf registra O.S. em 04/12 e mobilização máxima em 11/12; início físico não confirmado.",
+      "situacao": "Homologado; contrato 318/2026 assinado pela VIDE; O.S. emitida em 04/12/2026 e recebida; início físico não confirmado",
+      "obs": "Processo 108/2026; contrato 318/2026 assinado pela VIDE e reenviado em 01/12; assinatura do órgão a confirmar. Reenvio após solicitação de assinatura da página 12 confirmado por e-mail enviado em 01/12/2026 às 09h20; assinatura do órgão não confirmada. 02/12: histórico identifica arquivo contratual assinado; assinatura de ambas as partes não conferida diretamente nesta rodada. 09/12/2026: controle interno contratos.pdf registra O.S. em 04/12 e mobilização máxima em 11/12; início físico não confirmado. 18/12/2026 — conferência direta do Gmail: e-mail da Prefeitura de Pirapozinho de 04/12 às 12h13 transmite a O.S. para início da obra do Museu Municipal Cacique Tibiriçá em até cinco dias úteis; a VIDE confirmou o recebimento em 04/12 às 13h28, e enviou ART.pdf em 14/12 às 12h55 para assinatura. Instrumento 'CONTRATO Nº. 318-2026 - VIDE CONSTRUÇÕES_assinado_assinado.pdf' na Biblioteca, pp. 10 e 12, apresenta assinatura digital da VIDE em 01/12; campos do Prefeito sem assinatura visível no texto recuperado. Não afirmar assinatura bilateral ou início físico da execução. Fonte: Gmail 'Re: EMISSÃO O.S. (ORDEM DE SERVIÇOS) DE 13-2026 - TROCA DE PISO - PIRAPOZINHO - SP.' e instrumento na Biblioteca.",
       "etapa": "Vencida"
     },
     {
