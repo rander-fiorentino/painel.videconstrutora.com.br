@@ -270,6 +270,18 @@ th[data-s]{cursor:pointer;user-select:none}th[data-s]:hover{color:var(--cream)}t
 .sp .ey span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sp .ey span:last-child{flex:none}
 #andamento .who>span.obs-curta{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;color:var(--mu);font-size:12px}
 @media(max-width:900px){.tvh{flex-wrap:wrap}.ind b{font-size:clamp(20px,4vw,30px)}.q.a .it{grid-template-columns:auto minmax(0,1fr) minmax(0,43%)}}
+/* Ajustes finais de encaixe no modo TV */
+.q.d .it{--c1:max-content;column-gap:12px}
+.q.d .it .c1{font-size:clamp(10px,1.35vh,16px)}
+.q.a .spot{height:clamp(165px,23vh,253px)}
+.q.a .sp{gap:clamp(2px,.4vh,4px);padding-block:clamp(7px,1vh,12px)}
+.q.a .sp .ct{font-size:clamp(22px,3.3vh,43px)}
+.q.a .sp .ms b{font-size:clamp(15px,2.2vh,28px)}
+.q.a .sp .ms .hi b{font-size:clamp(18px,2.7vh,34px)}
+.q .sp .ms b{overflow:hidden;text-overflow:ellipsis}
+.ind b{font-size:clamp(17px,1.9vw,27px);white-space:nowrap}
+@media(max-width:900px){.ind b{font-size:clamp(18px,3.8vw,27px)}}
+
 </style>
 <script>
 /* substitutos para navegadores de TV antigos (Samsung/LG) */
@@ -510,7 +522,7 @@ window.TV = (() => {
     const p = q.pages.findIndex(([a, b]) => q.i >= a && q.i < b);
     const marcar = () => q.ul.querySelectorAll('.it').forEach(li => li.classList.toggle('cur', +li.dataset.i === q.i));
     if (p !== q.p) { q.ul.classList.add('fade'); setTimeout(() => { desenharPagina(q, p); marcar(); q.ul.classList.remove('fade'); }, 450); } else marcar();
-    const sp = document.createElement('div'); sp.className = 'sp'; sp.innerHTML = q.spot(r, q.i, q.rows.length);
+    const sp = document.createElement('div'); sp.className = 'sp in'; sp.innerHTML = q.spot(r, q.i, q.rows.length);
     if (q.cur) { const o = q.cur; o.classList.remove('in'); o.classList.add('out'); setTimeout(() => o.remove(), 750); }
     q.spotEl.appendChild(sp); requestAnimationFrame(() => requestAnimationFrame(() => sp.classList.add('in'))); q.cur = sp;
     q.bar.classList.remove('run'); void q.bar.offsetWidth; q.bar.style.setProperty('--d', q.d + 'ms');
@@ -520,7 +532,7 @@ window.TV = (() => {
     Object.values(Q).forEach((q, n) => { clearTimeout(q.t); q.el.classList.remove('cmp'); q.p = -1;
       if (!q.rows.length) { q.ul.innerHTML = `<li class="it"><span class="c1"></span><span class="mu">${esc(q.vazio)}</span></li>`; q.spotEl.innerHTML = ''; q.pg.innerHTML = ''; return; }
       q.pages = paginar(q); if (q === Q.v && q.pages.length > 1) { q.el.classList.add('cmp'); q.pages = paginar(q); } q.p = -1; desenharPagina(q, 0);
-      setTimeout(() => mostrar(q, q.i >= 0 && q.i < q.rows.length ? q.i : 0), n * 1100); });
+      setTimeout(() => mostrar(q, q.i >= 0 && q.i < q.rows.length ? q.i : 0), 0); });
     girarResumo(true);
   }
   /* resumo: destaques que mudam + rolagem automática */
@@ -528,7 +540,7 @@ window.TV = (() => {
   function girarResumo(inicio) {
     clearTimeout(rT); if (!aberto || !rDados.length) return;
     rI = (rI + 1) % rDados.length; const [ey, val, txt] = rDados[rI];
-    const box = $('rSpot'); const sp = document.createElement('div'); sp.className = 'sp';
+    const box = $('rSpot'); const sp = document.createElement('div'); sp.className = 'sp in';
     sp.innerHTML = `<div class="ey"><span>${esc(ey)}</span><span>${rI + 1} de ${rDados.length}</span></div><div class="ins">${esc(val)}</div><div class="ob">${esc(txt)}</div>`;
     const old = box.querySelector('.sp.in'); if (old) { old.classList.remove('in'); old.classList.add('out'); setTimeout(() => old.remove(), 750); }
     box.appendChild(sp); requestAnimationFrame(() => requestAnimationFrame(() => sp.classList.add('in')));
@@ -567,7 +579,7 @@ window.TV = (() => {
       el.querySelector('.tot').innerHTML = `${esc(defs[k].tot)}<small>${esc(defs[k].sub)}</small>`;
       if (meta) { el.classList.remove('upd-flash'); void el.offsetWidth; el.classList.add('upd-flash'); } });
     const decid = V.length + N.length, frente = V.length;
-    $('tvInd').innerHTML = [['Total ganho', curto(sum(V, 'lance')), V.length + ' obras'], ['Em disputa', A.length, curto(sum(A, 'lance'))], ['Próximas', D.length, 'sessões marcadas'], ['Homologadas / resultados', (decid ? Math.round(frente / decid * 100) : 0) + '%', frente + ' de ' + decid]]
+    $('tvInd').innerHTML = [['Total ganho', curto(sum(V, 'lance')), V.length + ' obras'], ['Em disputa', A.length, curto(sum(A, 'lance'))], ['Próximas', D.length, 'sessões marcadas'], ['Homologadas', (decid ? Math.round(frente / decid * 100) : 0) + '%', frente + ' de ' + decid]]
       .map(([l, b, s]) => `<div><span>${esc(l)}</span><b>${esc(b)}</b><small>${esc(s)}</small></div>`).join('');
     const top = (arr, k) => arr.filter(r => r[k] != null).sort((a, b) => b[k] - a[k])[0];
     const mV = top(V, 'lance'), mA = top(A, 'lance'), mD = top(D, 'valor_estimado');
