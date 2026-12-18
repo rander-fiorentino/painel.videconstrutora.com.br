@@ -16,8 +16,8 @@
       "valor_estimado": 272203.97,
       "desconto_pct": 1.58,
       "lance": 267900,
-      "situacao": "Inabilitada; notificação recebida, reconsideração pendente",
-      "obs": "Processo 128/2026. 14/12/2026: decisão assinada às 19h15min53s; comunicação BNC de acolhimento do recurso e inabilitação da VIDE às 19h20min48s; convocação da concorrente às 19h22min27s, prazo até 15/12 às 12h. Fase exibida em adjudicação, sem homologação comprovada. Notificação administrativa preparada, protocolo não confirmado. Fontes: Cronologia Processual.pdf e Notificação Administrativa.pdf, fl. 4. 15/12/2026: recebimento da manifestação complementar e da notificação com pedido de suspensão informado em correspondência da Prefeitura, conforme histórico recuperado; sem decisão de reconsideração, suspensão efetiva ou protocolo formal comprovado.",
+      "situacao": "Inabilitada por decisão de 14/12/2026; Prefeitura confirmou recebimento da notificação em 15/12; reconsideração e suspensão não comprovadas",
+      "obs": "Processo 128/2026. 14/12/2026: decisão assinada às 19h15min53s; comunicação BNC de acolhimento do recurso e inabilitação da VIDE às 19h20min48s; convocação da concorrente às 19h22min27s, prazo até 15/12 às 12h. Fase exibida em adjudicação, sem homologação comprovada. Notificação administrativa preparada, protocolo não confirmado. Fontes: Cronologia Processual.pdf e Notificação Administrativa.pdf, fl. 4. 15/12/2026: recebimento da manifestação complementar e da notificação com pedido de suspensão informado em correspondência da Prefeitura, conforme histórico recuperado; sem decisão de reconsideração, suspensão efetiva ou protocolo formal comprovado. 18/12/2026: confronto direto do Gmail institucional, mensagem de 15/12 às 11h06 (Brasília) da agente Érica Rejane Ribeiro Abrahão, confirmando RECEBIMENTO da Notificação Administrativa e Pedido de Suspensão Cautelar enviados pela VIDE, e orientando acompanhar fase recursal pela plataforma BNC. Recebimento por e-mail NÃO é decisão de provimento, suspensão cautelar deferida ou reabilitação. Fonte: Gmail ID 1a27a06c6eb3a974.",
       "etapa": "Não vencida"
     },
     {
@@ -106,8 +106,8 @@
       "valor_estimado": 201315.09,
       "desconto_pct": 0.68,
       "lance": 199940,
-      "situacao": "Homologado",
-      "obs": "Contrato 082/2026 emitido em 01/12/2026; assinatura a confirmar. 02/12: histórico e resumo de correspondência registram contrato 082/2026 assinado pela VIDE; via assinada pelo órgão solicitada, ainda não confirmada. Ordem de Serviço 011/2026, emitida em 02/12/2026, autoriza início dos serviços de adequações civis para prevenção e combate a incêndio nos prédios da Educação; início físico não confirmado. 09/12/2026: controle interno contratos.pdf registra mobilização máxima em 09/12; início físico não confirmado. 15/12/2026: contato da fiscalização solicitado; Prefeitura orientou encaminhar dúvidas por e-mail, conforme correspondência recuperada. Início físico não confirmado.",
+      "situacao": "Homologado; contrato 082/2026 assinado pela VIDE; O.S. 011/2026 emitida; assinatura da Prefeitura e início físico não confirmados",
+      "obs": "Contrato 082/2026 emitido em 01/12/2026; assinatura a confirmar. 02/12: histórico e resumo de correspondência registram contrato 082/2026 assinado pela VIDE; via assinada pelo órgão solicitada, ainda não confirmada. Ordem de Serviço 011/2026, emitida em 02/12/2026, autoriza início dos serviços de adequações civis para prevenção e combate a incêndio nos prédios da Educação; início físico não confirmado. 09/12/2026: controle interno contratos.pdf registra mobilização máxima em 09/12; início físico não confirmado. 15/12/2026: contato da fiscalização solicitado; Prefeitura orientou encaminhar dúvidas por e-mail, conforme correspondência recuperada. Início físico não confirmado. 18/12/2026: documento 'CONTRATO Nº 082-2026_assinado_assinado.pdf' da Biblioteca, p. 7, contém assinatura digital da VIDE em 02/12; campo do Prefeito permanece sem assinatura aparente na versão consultada. E-mail institucional da Prefeitura de Manduri em 15/12, resposta da Lara, confirma canal de comunicação para alinhamento da fiscalização da O.S. 011/2026; não comprova início físico nem assinatura administrativa. Fonte: Gmail ID 1a27ae63a2ea8d7a.",
       "etapa": "Vencida"
     },
     {
@@ -1457,8 +1457,8 @@
       "modalidade": "Dispensa eletrônica",
       "objeto": "Cobertura da Escola Dona Miloca",
       "plataforma": "Fiorilli / SCPI",
-      "valor_estimado": null,
-      "obs": "Processo 195/2026; participação confirmada pela VIDE em 08/12; proposta R$ 716.637,57; disputa 09h–15h; envio não confirmado neste ciclo. 08/12: histórico da conversa de Rancharia registra confirmação da plataforma de alteração concluída com sucesso e anexação da proposta e habilitação. 09/12/2026, 17h56: horário previsto da sessão transcorrido; resultado ou eventual remarcação ainda não confirmado."
+      "valor_estimado": 716637.57,
+      "obs": "Processo 195/2026; participação confirmada pela VIDE em 08/12; proposta R$ 716.637,57; disputa 09h–15h; envio não confirmado neste ciclo. 08/12: histórico da conversa de Rancharia registra confirmação da plataforma de alteração concluída com sucesso e anexação da proposta e habilitação. 09/12/2026, 17h56: horário previsto da sessão transcorrido; resultado ou eventual remarcação ainda não confirmado. 18/12/2026: aviso oficial '13_-_Aviso_de_Contratacao_Direta_-_Com_anexo.pdf.pdf', Dispensa 79/2026, PA 195/2026, item 1.6 do Aviso (p. 1) e item 9.1 do TR (p. 54), confirma estimativa global de R$ 716.637,57, conferida contra planilha orçamentária e cronograma com BDI. Valor de referência coincide com proposta inicial preparada pela VIDE; não equivale a lance vencedor nem contratação. Fonte: Biblioteca VIDE."
     },
     {
       "n": "80",
@@ -1691,8 +1691,8 @@
       "modalidade": "Concorrência eletrônica",
       "objeto": "Construção de UBS Porte 1 no Jardim Esperança",
       "valor_estimado": 2881796.96,
-      "situacao": "Lote 01 em fase de habilitação; participação confirmada pela plataforma",
-      "obs": "Prefeitura Municipal; processo 120/2026; propostas até 10h. Fonte: 0z0qhqpb.pdf e auditoria VIDE de 11/12/2026 (valor recuperado do histórico); inclusão na agenda solicitada; envio não confirmado. 16/12/2026: edital 0z0qhqpb.pdf e Proposta Comercial Inicial.pdf confirmam execução integrada dos lotes 01 (UBS, R$ 2.343.738,98) e 02 (serviços complementares, R$ 538.057,98), total da proposta inicial preparada R$ 2.881.796,96. Histórico de 16/12 informa fase de julgamento e aceitação do lote 01 às 10h40; classificação e resultado da VIDE não confirmados. 17/12/2026, 14h14: aviso BBMNET de atualização de lote com participação da VIDE confirma que o lote 01 foi movimentado para Habilitação (edital 013/2026, Capela do Alto). Não comprova habilitação deferida, classificação, lance final ou resultado do lote 02."
+      "situacao": "Lote 01 movimentado à fase de adjudicação em 18/12/2026; ato de adjudicação, habilitação definitiva e vitória da VIDE não confirmados",
+      "obs": "Prefeitura Municipal; processo 120/2026; propostas até 10h. Fonte: 0z0qhqpb.pdf e auditoria VIDE de 11/12/2026 (valor recuperado do histórico); inclusão na agenda solicitada; envio não confirmado. 16/12/2026: edital 0z0qhqpb.pdf e Proposta Comercial Inicial.pdf confirmam execução integrada dos lotes 01 (UBS, R$ 2.343.738,98) e 02 (serviços complementares, R$ 538.057,98), total da proposta inicial preparada R$ 2.881.796,96. Histórico de 16/12 informa fase de julgamento e aceitação do lote 01 às 10h40; classificação e resultado da VIDE não confirmados. 17/12/2026, 14h14: aviso BBMNET de atualização de lote com participação da VIDE confirma que o lote 01 foi movimentado para Habilitação (edital 013/2026, Capela do Alto). Não comprova habilitação deferida, classificação, lance final ou resultado do lote 02. 18/12/2026 às 09h31 (Brasília): e-mail BBMNET 'Aviso de atualização de lote com sua participação no BBMNET' confirma participação da VIDE no órgão Capela do Alto, edital 013/2026, lote 1, e movimentação para a FASE 'Adjudicação'. Esse evento de fase não comprova decisão formal adjudicatória, homologação, classificação final nem objeto do lote 2. Mensagem Gmail ID 1a289227e4f3ad35."
     },
     {
       "garantia": "",
