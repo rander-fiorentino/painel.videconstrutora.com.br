@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-18T14:48:00-03:00",
+  "atualizado_em": "2026-12-18T14:55:00-03:00",
   "fonte": "PDF licitações_Vide de 30/11/2026",
   "licitacoes": [
     {
@@ -449,7 +449,7 @@
       "desconto_pct": 18.48,
       "lance": 7350,
       "situacao": "6º lugar",
-      "obs": "15/12/2026: correspondência de 14/12 da Unidade Regional de Ensino identifica DE 008/2026, processo 015.00729857/2026-84, e solicita dados bancários para empenho até 18/12. Divergência com classificação anterior; item, valor e emissão do empenho não confirmados.",
+      "obs": "15/12/2026: correspondência de 14/12 da Unidade Regional de Ensino identifica DE 008/2026, processo 015.00729857/2026-84, e solicita dados bancários para empenho até 18/12. Divergência com classificação anterior; item, valor e emissão do empenho não confirmados. 18/12/2026: correspondência da Unidade Regional de Ensino de Itapevi alerta que a ausência dos dados de conta no Banco do Brasil até 18/12 pode ensejar desclassificação da proposta; não há comprovação da desclassificação, emissão de empenho ou correção da classificação histórica de 6º lugar. Fonte: e-mail 'RE: Conta Corrente' recebido em 18/12/2026 às 11h19 Brasília. Prioridade para conciliação de classificação e contratação, sem declarar vitória.",
       "etapa": "Não vencida"
     },
     {
@@ -2188,15 +2188,15 @@
       "modalidade": "Concorrência eletrônica",
       "desconto_pct": null,
       "lance": null,
-      "etapa": "A disputar",
+      "etapa": "Suspensa",
       "n": "115",
       "cidade": "Tarumã",
       "edital": "016/2026",
       "plataforma": "Licitar Digital",
       "objeto": "Reforma do Velório Municipal",
       "valor_estimado": 295402.24,
-      "situacao": "Proposta preparada; envio não confirmado",
-      "obs": "Prefeitura Municipal; processo 118/2026, edital 090/2026. Edital, capa e preâmbulo, e Carta Proposta Identificada de 17/12/2026 confirmam sessão e proposta preparada de R$ 295.402,24; sem confirmação de submissão."
+      "situacao": "Revogada integralmente em 18/12/2026; não haverá disputa em 21/12 nas condições do edital 090/2026",
+      "obs": "Prefeitura Municipal; processo 118/2026, edital 090/2026. Edital, capa e preâmbulo, e Carta Proposta Identificada de 17/12/2026 confirmam sessão e proposta preparada de R$ 295.402,24; sem confirmação de submissão. 18/12/2026: aviso oficial da plataforma Licitar Digital, processo administrativo 118/2026, CE 016/2026, Edital 090/2026, reproduz despacho da Prefeitura de Tarumã revogando integralmente a licitação por necessidade de readequação do projeto e orçamento da reforma do Velório Municipal (Lei 14.133/2021, art. 71, II). Notificação recebida por e-mail às 14h13 Brasília, assunto 'Novo Aviso No Processo 118/2026'. Interposição de recurso e eventual futura republicação não verificadas. Etapa 'Suspensa' utilizada exclusivamente como agrupamento compatível com a interface, embora situação jurídica específica seja REVOGADA."
     },
     {
       "plataforma": "Portal de Compras Públicas",
