@@ -259,6 +259,17 @@ th[data-s]{cursor:pointer;user-select:none}th[data-s]:hover{color:var(--cream)}t
 @media (max-width:600px){.ring{grid-template-columns:1fr}.fig{max-width:300px;margin:0 auto}.ag{grid-template-columns:70px 1fr}.amt{grid-column:2;text-align:left}.clock{text-align:left}.ctl{justify-content:flex-start}.search{margin-left:0}
   table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--gold);font-size:12px}.stack td:empty{display:none}}
 @media (prefers-reduced-motion:no-preference){.arc{transition:opacity .2s}.kpi,.card{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(10px)}}}
+
+/* Legibilidade TV */
+.ind div{overflow:hidden}.ind b{font-size:clamp(17px,2.5vw,30px);line-height:1.08;white-space:normal}
+.q.a .it{grid-template-columns:auto minmax(0,1fr) minmax(0,48%)}.q.a .it .vl.tx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q.a .sp .fr{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}
+.q.a .sp .ms{gap:clamp(6px,1vw,16px)}.q.cmp .sp .ob{display:block}.q.cmp .spot{height:clamp(118px,18.5vh,210px)}
+.qfoot .pg{max-width:90px;overflow:hidden;flex-shrink:1;font-size:11px;white-space:nowrap;color:var(--mu)}
+.qfoot .bdg{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qtop h3{min-width:0}
+.sp .ey span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sp .ey span:last-child{flex:none}
+#andamento .who>span.obs-curta{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;color:var(--mu);font-size:12px}
+@media(max-width:900px){.tvh{flex-wrap:wrap}.ind b{font-size:clamp(20px,4vw,30px)}.q.a .it{grid-template-columns:auto minmax(0,1fr) minmax(0,43%)}}
 </style>
 <script>
 /* substitutos para navegadores de TV antigos (Samsung/LG) */
@@ -284,7 +295,15 @@ window.vdAlternarFs=function(){if(window.vdFs())window.vdSairFs();else window.vd
 <script>
 window.onerror=function(msg,src,lin){try{var d=document.getElementById('tvErro');if(!d){d=document.createElement('div');d.id='tvErro';d.style.cssText='position:fixed;left:10px;bottom:10px;z-index:99;background:#3a1510;color:#ffd9cf;font:14px sans-serif;padding:8px 12px;border-radius:8px;max-width:90%';document.body.appendChild(d);}d.textContent='Erro no painel: '+msg+' (linha '+lin+')';}catch(e){}};
 </script>
-</head>
+<script>
+window.VDView=(function(){
+function clock(now){return new Date((now||new Date()).getTime()-3*3600000).toISOString().slice(0,16);}
+function future(r,now){var t=clock(now);if(!r.data)return false;return r.data>t.slice(0,10)||(r.data===t.slice(0,10)&&(!r.hora||r.data+'T'+r.hora.slice(0,5)>=t));}
+function agenda(r,now){return (r.etapa==='A disputar'||(r.etapa==='Em andamento'&&/retomada|reabertura|reabert[ao]/i.test(r.situacao||'')))&&future(r,now);}
+function phase(s){s=(s||'').toLowerCase();if(/^homologad[oa]/.test(s))return 4;if(/^adjudicad[oa]/.test(s))return 3;if(/recurso|contrarraz|habilita[dç]|dilig[êe]ncia|arrematad/.test(s)&&!/não confirmad[ao]|não iniciad[ao]|proposta preparada|proposta cadastrada/.test(s))return 2;return 0;}
+return {clock:clock,future:future,agenda:agenda,phase:phase};
+})();
+</script></head>
 <body>
 <div class="wrap" id="topo">
   <header class="hd">
@@ -340,8 +359,8 @@ window.onerror=function(msg,src,lin){try{var d=document.getElementById('tvErro')
       <ul class="agenda" id="agenda"></ul>
     </div>
     <div class="card">
-      <h2>Em andamento — onde estamos na frente</h2>
-      <p class="sub">A barra mostra em que fase do processo cada uma está. Valor = nosso lance.</p>
+      <h2>Em andamento — acompanhamento</h2>
+      <p class="sub">Fase informada quando comprovada. Resultado e lance podem estar pendentes.</p>
       <ul class="agenda" id="andamento"></ul>
     </div>
   </section>
@@ -394,7 +413,7 @@ window.onerror=function(msg,src,lin){try{var d=document.getElementById('tvErro')
   <header class="tvh"><img src="logo.png" alt="VIDE Construtora"><div class="lab"><b>Painel de Licitações</b><span id="tvUpd">VIDE Construtora</span></div><button type="button" id="tvFull">⛶ Tela cheia</button><button type="button" id="tvExit">Painel completo</button><div class="ck"><b id="tvHora">—</b><span id="tvDia">—</span></div></header>
   <div class="quad">
     <article class="q v" id="qv"><div class="qtop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span class="lb">GANHAMOS</span><h3><span>Obras vencidas</span></h3><span class="tot"></span></div><div class="spot"></div><div class="qb"><ul></ul></div><div class="qfoot"><span class="bdg">MUNICÍPIO · VALOR CONQUISTADO</span><span class="pg"></span><span class="qbar"><span></span></span></div></article>
-    <article class="q a" id="qa"><div class="qtop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg><span class="lb">EM DISPUTA</span><h3><span>Disputas ativas</span></h3><span class="tot"></span></div><div class="spot"></div><div class="qb"><ul></ul></div><div class="qfoot"><span class="bdg">MUNICÍPIO · LANCE · SITUAÇÃO</span><span class="pg"></span><span class="qbar"><span></span></span></div></article>
+    <article class="q a" id="qa"><div class="qtop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg><span class="lb">EM DISPUTA</span><h3><span>Em acompanhamento</span></h3><span class="tot"></span></div><div class="spot"></div><div class="qb"><ul></ul></div><div class="qfoot"><span class="bdg">MUNICÍPIO · SITUAÇÃO</span><span class="pg"></span><span class="qbar"><span></span></span></div></article>
     <article class="q d" id="qd"><div class="qtop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span class="lb">PRÓXIMAS</span><h3><span>Agenda de sessões</span></h3><span class="tot"></span></div><div class="spot"></div><div class="qb"><ul></ul></div><div class="qfoot"><span class="bdg">DATA · HORÁRIO · MUNICÍPIO</span><span class="pg"></span><span class="qbar"><span></span></span></div></article>
     <article class="q r" id="qr"><div class="qtop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg><span class="lb">RESUMO GERAL</span><h3><span>Resultados</span></h3></div><div class="ind" id="tvInd"></div><div class="spot" id="rSpot"></div><div class="rsc" id="tvRsc"></div></article>
   </div>
@@ -468,12 +487,12 @@ window.TV = (() => {
   const curto = v => { if (v == null || !v) return '—'; if (v >= 1e6) return 'R$ ' + (v / 1e6).toLocaleString('pt-BR', {maximumFractionDigits: 2}) + ' mi'; if (v >= 1e3) return 'R$ ' + Math.round(v / 1e3).toLocaleString('pt-BR') + ' mil'; return brl(v); };
   const pct = v => v == null ? '—' : Number(v).toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + '%';
   const sum = (rs, k) => rs.reduce((a, r) => a + (Number(r[k]) || 0), 0);
-  const hoje = () => { const t = new Date(); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); };
+  const hoje = () => window.VDView.clock().slice(0,10);
   const dias = s => Math.round((Date.parse(s) - Date.parse(hoje())) / 864e5);
   const dm = s => s.slice(8, 10) + '/' + s.slice(5, 7);
   const quando = s => { const d = dias(s); return d === 0 ? 'Hoje' : d === 1 ? 'Amanhã' : d < 0 ? 'há ' + (-d) + ' dias' : 'em ' + d + ' dias'; };
   const curtoDia = s => { const d = dias(s); if (d === 0) return 'Hoje'; if (d === 1) return 'Amanhã'; return new Date(s + 'T12:00:00').toLocaleDateString('pt-BR', {weekday: 'short'}).replace('.', '') + ' ' + dm(s); };
-  const fase = s => { s = (s || '').toLowerCase(); if (s.includes('recurso')) return [2, 1, 'Concorrente recorreu — VIDE apresentando contrarrazões']; if (s.includes('adjudic')) return [3, 0, 'Prefeitura vai declarar a VIDE vencedora']; return [2, 0, 'Prefeitura conferindo os documentos da VIDE']; };
+  const fase = s => [window.VDView.phase(s), /recurso|contrarraz/i.test(s||'') ? 1 : 0, s || 'Situação a confirmar'];
   const tv = $('tv'); const Q = {}; let aberto = false, dados = [], meta0 = null;
 
   function paginar(q) {
@@ -484,7 +503,7 @@ window.TV = (() => {
     return pages;
   }
   function desenharPagina(q, p) { const [a, b] = q.pages[p]; let h = ''; for (let i = a; i < b; i++) h += q.li(q.rows[i], i); q.ul.innerHTML = h; q.p = p;
-    q.pg.innerHTML = q.pages.length > 1 ? q.pages.map((_, j) => `<i class="${j === p ? 'on' : ''}"></i>`).join('') : ''; }
+    q.pg.innerHTML = q.pages.length > 8 ? (p+1)+'/'+q.pages.length : q.pages.length > 1 ? q.pages.map((_, j) => `<i class="${j === p ? 'on' : ''}"></i>`).join('') : ''; }
   function mostrar(q, i) {
     if (!q.rows.length) return;
     q.i = (i + q.rows.length) % q.rows.length; const r = q.rows[q.i];
@@ -525,20 +544,20 @@ window.TV = (() => {
     dados = rows; if (meta) meta0 = meta;
     const V = rows.filter(r => r.etapa === 'Vencida').sort((a, b) => (b.lance || 0) - (a.lance || 0));
     const A = rows.filter(r => r.etapa === 'Em andamento').sort((a, b) => b.data.localeCompare(a.data));
-    const D = rows.filter(r => r.etapa === 'A disputar' && r.data >= hoje()).sort((a, b) => (a.data + (a.hora || '99')).localeCompare(b.data + (b.hora || '99')));
+    const D = rows.filter(r => window.VDView.agenda(r)).sort((a, b) => (a.data + (a.hora || '99')).localeCompare(b.data + (b.hora || '99')));
     const N = rows.filter(r => r.etapa === 'Não vencida'), S = rows.filter(r => r.etapa === 'Suspensa');
     const muH = r => `<span class="mu">${esc(r.cidade)}<small>${esc(r.uf)}</small></span>`;
     const ms = arr => `<div class="ms">${arr.map(([l, v, hi]) => `<div class="${hi ? 'hi' : ''}"><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join('')}</div>`;
     const defs = {
       v: {rows: V, d: 7000, tot: curto(sum(V, 'lance')), sub: V.length + ' obras', vazio: 'Nenhuma obra homologada ainda.',
           li: (r, i) => `<li class="it" data-i="${i}"><span class="c1">✓</span>${muH(r)}<span class="vl">${esc(curto(r.lance))}</span></li>`,
-          spot: (r, i, n) => `<div class="ey"><span>Obra ganha · homologada</span><span>${i + 1} de ${n}</span></div><div class="ct">${esc(r.cidade)}<small>${esc(r.uf)}</small></div><div class="ob">${esc(r.objeto)}</div>` + ms([['Valor conquistado', brl(r.lance), 1], ['Desconto', pct(r.desconto_pct)], ['Plataforma', r.plataforma], ['Sessão', dm(r.data)]])},
+          spot: (r, i, n) => `<div class="ey"><span>${esc(r.situacao || 'Homologada')}</span><span>${i + 1} de ${n}</span></div><div class="ct">${esc(r.cidade)}<small>${esc(r.uf)}</small></div><div class="ob">${esc(r.objeto)}</div>` + ms([['Valor conquistado', brl(r.lance), 1], ['Desconto', pct(r.desconto_pct)], ['Plataforma', r.plataforma], ['Sessão', dm(r.data)]])},
       a: {rows: A, d: 7000, tot: curto(sum(A, 'lance')), sub: A.length + ' disputas', vazio: 'Nenhuma disputa em andamento.',
           li: (r, i) => `<li class="it" data-i="${i}"><span class="c1">${esc(dm(r.data))}</span>${muH(r)}<span class="vl tx">${esc(r.situacao)}</span></li>`,
           spot: (r, i, n) => { const [p, rec, frase] = fase(r.situacao);
-            return `<div class="ey"><span>Disputa ativa · VIDE na frente</span><span>${i + 1} de ${n}</span></div><div class="ct">${esc(r.cidade)}<small>${esc(r.uf)}</small></div><div class="ob">${esc(r.objeto)}</div>`
+            return `<div class="ey"><span>Processo em acompanhamento</span><span>${i + 1} de ${n}</span></div><div class="ct">${esc(r.cidade)}<small>${esc(r.uf)}</small></div><div class="ob">${esc(r.objeto)}</div>`
               + `<div class="stp">${['Sessão', rec ? 'Recurso' : 'Documentos', 'Adjudicação', 'Homologação'].map((x, k) => `<div class="${k + 1 < p ? 'on' : k + 1 === p ? (rec ? 'rec now' : 'on now') : ''}">${x}</div>`).join('')}</div>`
-              + `<div class="fr ${rec ? 'rec' : ''}">${esc(frase)}${r.obs ? ' · ⚠ ' + esc(r.obs) : ''}</div>` + ms([['Nosso lance', brl(r.lance), 1], ['Desconto', pct(r.desconto_pct)], ['Plataforma', r.plataforma]]); }},
+              + `<div class="fr ${rec ? 'rec' : ''}">${esc(frase)}</div>` + ms([['Nosso lance', brl(r.lance), 1], ['Desconto', pct(r.desconto_pct)], ['Plataforma', r.plataforma]]); }},
       d: {rows: D, d: 6000, tot: D.length, sub: 'sessões', vazio: 'Nenhuma sessão marcada.',
           li: (r, i) => `<li class="it" data-i="${i}"><span class="c1">${esc(curtoDia(r.data))}${r.hora ? ' · ' + esc(r.hora) : ''}</span>${muH(r)}<span class="vl">${esc(curto(r.valor_estimado))}</span></li>`,
           spot: (r, i, n) => `<div class="cdn"><b>${esc(quando(r.data))}</b><span>${esc(dm(r.data))}${r.hora ? ' às ' + esc(r.hora) : ''}</span></div><div class="ey"><span>Próxima sessão</span><span></span></div><div class="ct" style="padding-right:clamp(120px,12vw,240px)">${esc(r.cidade)}<small>${esc(r.uf)}</small></div><div class="ob" style="padding-right:clamp(120px,12vw,240px)">${esc(r.objeto || 'Objeto ainda não informado')}</div>` + ms([['Valor estimado', r.valor_estimado == null ? 'a informar' : brl(r.valor_estimado), 1], ['Plataforma', r.plataforma], ['Modalidade', r.modalidade || '—']])}
@@ -547,8 +566,8 @@ window.TV = (() => {
       Object.assign(q, defs[k], {el, ul: el.querySelector('.qb ul'), body: el.querySelector('.qb'), spotEl: el.querySelector('.spot'), pg: el.querySelector('.pg'), bar: el.querySelector('.qbar span')});
       el.querySelector('.tot').innerHTML = `${esc(defs[k].tot)}<small>${esc(defs[k].sub)}</small>`;
       if (meta) { el.classList.remove('upd-flash'); void el.offsetWidth; el.classList.add('upd-flash'); } });
-    const decid = V.length + A.length + N.length, frente = V.length + A.length;
-    $('tvInd').innerHTML = [['Total ganho', curto(sum(V, 'lance')), V.length + ' obras'], ['Em disputa', A.length, curto(sum(A, 'lance'))], ['Próximas', D.length, 'sessões marcadas'], ['Taxa de sucesso', (decid ? Math.round(frente / decid * 100) : 0) + '%', frente + ' de ' + decid]]
+    const decid = V.length + N.length, frente = V.length;
+    $('tvInd').innerHTML = [['Total ganho', curto(sum(V, 'lance')), V.length + ' obras'], ['Em disputa', A.length, curto(sum(A, 'lance'))], ['Próximas', D.length, 'sessões marcadas'], ['Homologadas / resultados', (decid ? Math.round(frente / decid * 100) : 0) + '%', frente + ' de ' + decid]]
       .map(([l, b, s]) => `<div><span>${esc(l)}</span><b>${esc(b)}</b><small>${esc(s)}</small></div>`).join('');
     const top = (arr, k) => arr.filter(r => r[k] != null).sort((a, b) => b[k] - a[k])[0];
     const mV = top(V, 'lance'), mA = top(A, 'lance'), mD = top(D, 'valor_estimado');
@@ -559,13 +578,13 @@ window.TV = (() => {
       mA && ['Maior disputa em andamento', curto(mA.lance), mA.cidade + '/' + mA.uf + ' — ' + mA.situacao],
       D[0] && ['Próxima sessão', quando(D[0].data) + (D[0].hora ? ' · ' + D[0].hora : ''), D[0].cidade + '/' + D[0].uf + ' — ' + (D[0].objeto || D[0].plataforma)],
       mD && ['Maior oportunidade à frente', curto(mD.valor_estimado), mD.cidade + '/' + mD.uf + ' — ' + quando(mD.data)],
-      ['Valor total disputado', curto(sum(rows, 'valor_estimado')), rows.length + ' licitações na carteira'],
+      ['Valor estimado da carteira', curto(sum(rows, 'valor_estimado')), rows.length + ' licitações na carteira'],
       uf[0] && ['Estado com mais disputas', uf[0][0], uf[0][1].length + ' licitações · ' + curto(sum(uf[0][1], 'valor_estimado'))],
       plat[0] && ['Plataforma mais usada', plat[0][0], plat[0][1].length + ' licitações'],
       ['Suspensas', S.length, curto(sum(S, 'valor_estimado')) + ' parados pelos órgãos']
     ].filter(Boolean);
     const ln = (a, b) => `<div class="ln"><span>${esc(a)}</span><b>${esc(b)}</b></div>`;
-    $('tvRsc').innerHTML = '<h4>Carteira</h4>' + ln('Licitações acompanhadas', rows.length) + ln('Valor total disputado', curto(sum(rows, 'valor_estimado'))) + ln('Obras ganhas', V.length + ' · ' + curto(sum(V, 'lance'))) + ln('Em disputa (na frente)', A.length + ' · ' + curto(sum(A, 'lance'))) + ln('Próximas sessões', D.length) + ln('Não vencidas', N.length) + ln('Suspensas', S.length + ' · ' + curto(sum(S, 'valor_estimado')))
+    $('tvRsc').innerHTML = '<h4>Carteira</h4>' + ln('Licitações acompanhadas', rows.length) + ln('Valor estimado da carteira', curto(sum(rows, 'valor_estimado'))) + ln('Obras ganhas', V.length + ' · ' + curto(sum(V, 'lance'))) + ln('Em acompanhamento', A.length + ' · ' + curto(sum(A, 'lance'))) + ln('Próximas sessões', D.length) + ln('Não vencidas', N.length) + ln('Suspensas', S.length + ' · ' + curto(sum(S, 'valor_estimado')))
       + '<h4>Por estado</h4>' + uf.map(([k, rs]) => ln(k, rs.length + ' · ' + curto(sum(rs, 'valor_estimado')))).join('')
       + '<h4>Por plataforma</h4>' + plat.map(([k, rs]) => ln(k, rs.length)).join('')
       + '<h4>Obras ganhas</h4>' + V.map(r => ln(r.cidade + '/' + r.uf, brl(r.lance))).join('');
@@ -607,8 +626,8 @@ setInterval(() => { load().then(j => { if (!versao || j.atualizado_em === versao
 function iniciar(DATA, META) {
 const ET = [
   {k:'Vencida',c:'var(--venc)',hex:'#86c38a',t:'Vencidas',d:'Homologadas para a VIDE'},
-  {k:'Em andamento',c:'var(--and)',hex:'#D2B27A',t:'Em andamento',d:'Na frente: habilitação, adjudicação ou recurso'},
-  {k:'A disputar',c:'var(--disp)',hex:'#E8D8D0',t:'A disputar',d:'Sessão ainda vai acontecer'},
+  {k:'Em andamento',c:'var(--and)',hex:'#D2B27A',t:'Em andamento',d:'Em acompanhamento; resultado ou fase pendente'},
+  {k:'A disputar',c:'var(--disp)',hex:'#E8D8D0',t:'A disputar',d:'Sessões previstas; horário sujeito a atualização'},
   {k:'Não vencida',c:'var(--nao)',hex:'#6f665d',t:'Não vencidas',d:'Outra empresa à frente, inabilitação ou desistência'},
   {k:'Suspensa',c:'var(--susp)',hex:'#d0705c',t:'Suspensas',d:'Paradas pelo órgão'}
 ];
@@ -619,7 +638,7 @@ const curto = v => { if(v==null||!v) return '—'; if(v>=1e6) return 'R$ '+(v/1e
 const pct = v => v==null ? '—' : v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
 const sum = (rs,k) => rs.reduce((a,r)=>a+(Number(r[k])||0),0);
 const dia = s => s.slice(8,10)+'/'+s.slice(5,7);
-const hojeISO = () => { const t=new Date(); return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0'); };
+const hojeISO = () => window.VDView.clock().slice(0,10);
 const diasAte = s => Math.round((Date.parse(s)-Date.parse(hojeISO()))/864e5);
 const quando = s => { const d=diasAte(s); return d===0?'Hoje':d===1?'Amanhã':d<0?'há '+(-d)+' dias':'em '+d+' dias'; };
 const by = k => ET.map(e=>({...e,rows:DATA.filter(r=>r.etapa===e.k)}));
@@ -633,11 +652,11 @@ const tick=()=>{const n=new Date();hEl.textContent=n.toLocaleTimeString('pt-BR',
 tick(); setInterval(tick,15000);
 
 /* frase principal */
-const prox = DATA.filter(r=>r.etapa==='A disputar'&&r.data>=hojeISO()).sort((a,b)=>(a.data+(a.hora||'99')).localeCompare(b.data+(b.hora||'99')));
+const prox = DATA.filter(r=>window.VDView.agenda(r)).sort((a,b)=>(a.data+(a.hora||'99')).localeCompare(b.data+(b.hora||'99')));
 const gV=G[0].rows, gA=G[1].rows, gD=G[2].rows;
 const p0=prox[0];
 document.getElementById('lead').innerHTML =
-  `A VIDE já venceu <strong>${gV.length} licitações</strong> (${esc(curto(sum(gV,'lance')))} em lances vencedores), está na frente em <strong>${gA.length}</strong> (${esc(curto(sum(gA,'lance')))}) e tem <strong>${prox.length} disputas</strong> pela frente.` +
+  `A VIDE já venceu <strong>${gV.length} licitações</strong> (${esc(curto(sum(gV,'lance')))} homologados), acompanha <strong>${gA.length}</strong> (${esc(curto(sum(gA,'lance')))}) e tem <strong>${prox.length} disputas</strong> pela frente.` +
   (p0 ? ` A próxima é <strong>${esc(quando(p0.data).toLowerCase())}</strong>, em ${esc(p0.cidade)}/${esc(p0.uf)}${p0.hora?' às '+esc(p0.hora):''}.` : '');
 
 /* anel */
@@ -675,7 +694,7 @@ legend.addEventListener('click',e=>{const li=e.target.closest('li'); if(li) setF
 const kp=[
   {k:'',t:'Total na carteira',n:DATA.length,v:curto(sum(DATA,'valor_estimado')),p:'Valor estimado somado de todas as licitações.',c:'var(--cream)'},
   {k:'Vencida',t:'Vencidas',n:gV.length,v:curto(sum(gV,'lance')),p:'Homologadas. Valor = nossos lances vencedores.',c:'var(--venc)'},
-  {k:'Em andamento',t:'Em andamento',n:gA.length,v:curto(sum(gA,'lance')),p:'Estamos na frente; falta documento, adjudicação ou recurso.',c:'var(--and)'},
+  {k:'Em andamento',t:'Em andamento',n:gA.length,v:curto(sum(gA,'lance')),p:'Processos em acompanhamento; não implica liderança.',c:'var(--and)'},
   {k:'A disputar',t:'A disputar',n:gD.length,v:curto(sum(gD,'valor_estimado')),p:'Sessões marcadas (valor onde já informado).',c:'var(--disp)'},
   {k:'Não vencida',t:'Não vencidas',n:G[3].rows.length,v:curto(sum(G[3].rows,'valor_estimado')),p:'2º lugar ou abaixo, inabilitação ou desistência.',c:'var(--nao)'},
   {k:'Suspensa',t:'Suspensas',n:G[4].rows.length,v:curto(sum(G[4].rows,'valor_estimado')),p:'Paradas pelo órgão; podem voltar.',c:'var(--susp)'}
@@ -683,21 +702,21 @@ const kp=[
 document.getElementById('kpis').innerHTML=kp.map(k=>`<div class="kpi" data-k="${esc(k.k)}" tabindex="0" role="button" aria-label="Filtrar lista: ${esc(k.t)}" style="--c:${k.c}"><h3>${esc(k.t)}</h3><div class="n">${k.n}</div><div class="v">${esc(k.v)}</div><p>${esc(k.p)}</p></div>`).join('');
 
 /* taxa */
-const decid=gV.length+gA.length+G[3].rows.length;
-const frente=gV.length+gA.length;
+const decid=gV.length+G[3].rows.length;
+const frente=gV.length;
 document.getElementById('ratePct').textContent=decid?Math.round(frente/decid*100)+'%':'—';
-document.getElementById('rateBar').innerHTML=`<span style="width:${gV.length/decid*100}%;background:var(--venc)"></span><span style="width:${gA.length/decid*100}%;background:var(--and)"></span><span style="width:${G[3].rows.length/decid*100}%;background:var(--nao)"></span>`;
-document.getElementById('rateTxt').textContent=`Das ${decid} disputas que já tiveram sessão, a VIDE venceu ou está na frente em ${frente}. Não contam as suspensas nem as que ainda vão acontecer.`;
+document.getElementById('rateBar').innerHTML = '<span style="width:'+ (gV.length/(decid||1)*100) +'%;background:var(--venc)"></span><span style="width:'+ (G[3].rows.length/(decid||1)*100) +'%;background:var(--nao)"></span>';
+document.getElementById('rateTxt').textContent = frente + ' homologadas entre ' + decid + ' registros vencidos ou não vencidos. Processos em acompanhamento não entram no indicador.';
 
 /* agenda e andamento */
-const passo = s => { s=(s||'').toLowerCase(); if(s.startsWith('homolog')) return 4; if(s.includes('adjudic')) return 3; return 2; };
+const passo = s => window.VDView.phase(s);
 function item(r, tipo){
   const hoje = r.data===hojeISO();
   const val = tipo==='a' ? r.valor_estimado : r.lance;
   let extra='';
   if(tipo==='b'){ const p=passo(r.situacao), rec=/recurso/i.test(r.situacao);
     extra=`<div class="steps">${[1,2,3,4].map(i=>`<i class="${i<=p?(rec&&i===p?'rec':'on'):''}"></i>`).join('')}</div><div class="stepl"><span>Sessão</span><span>${rec?'Recurso':'Habilitação'}</span><span>Adjudicação</span><span>Homologação</span></div>`;
-    if(r.obs) extra+=`<span style="color:var(--susp);font-size:12px">${esc(r.obs)}</span>`; }
+    if(r.obs) extra+=`<span class="obs-curta">${esc(r.obs)}</span>`; }
   return `<li class="ag ${hoje&&tipo==='a'?'today':''}" data-n="${esc(r.n)}" tabindex="0"><div class="dt"><b>${esc(dia(r.data))}</b><span>${esc(tipo==='a'?quando(r.data)+(r.hora?' · '+r.hora:''):r.situacao)}</span></div>
     <div class="who"><b>${esc(r.cidade)} / ${esc(r.uf)}</b><span title="${esc(r.objeto)}">${esc(r.objeto||'Objeto ainda não cadastrado')}</span>${extra}</div>
     <div class="amt">${esc(curto(val))}<small>${esc(r.plataforma)}</small></div></li>`;
