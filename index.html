@@ -1698,6 +1698,17 @@ th[data-s]{cursor:pointer;user-select:none}th[data-s]:hover{color:#E8D8D0;color:
 @media (max-width:600px){.ring{grid-template-columns:1fr}.fig{max-width:300px;margin:0 auto}.ag{grid-template-columns:70px 1fr}.amt{grid-column:2;text-align:left}.clock{text-align:left}.ctl{justify-content:flex-start}.search{margin-left:0}
   table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #332c24;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:#D2B27A;color:var(--gold);font-size:12px}.stack td:empty{display:none}}
 @media (prefers-reduced-motion:no-preference){.arc{transition:opacity .2s}.kpi,.card{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(10px)}}}
+
+/* Legibilidade TV */
+.ind div{overflow:hidden}.ind b{font-size:clamp(17px,2.5vw,30px);line-height:1.08;white-space:normal}
+.q.a .it{grid-template-columns:auto minmax(0,1fr) minmax(0,48%)}.q.a .it .vl.tx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q.a .sp .fr{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}
+.q.a .sp .ms{gap:clamp(6px,1vw,16px)}.q.cmp .sp .ob{display:block}.q.cmp .spot{height:clamp(118px,18.5vh,210px)}
+.qfoot .pg{max-width:90px;overflow:hidden;flex-shrink:1;font-size:11px;white-space:nowrap;color:var(--mu)}
+.qfoot .bdg{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qtop h3{min-width:0}
+.sp .ey span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sp .ey span:last-child{flex:none}
+#andamento .who>span.obs-curta{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;color:var(--mu);font-size:12px}
+@media(max-width:900px){.tvh{flex-wrap:wrap}.ind b{font-size:clamp(20px,4vw,30px)}.q.a .it{grid-template-columns:auto minmax(0,1fr) minmax(0,43%)}}
 </style>
 <script>function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 /* substitutos para navegadores de TV antigos (Samsung/LG) */
@@ -1835,7 +1846,15 @@ window.vdAlternarFs = function () {
     d.textContent = 'Erro no painel: ' + msg + ' (linha ' + lin + ')';
   } catch (e) {}
 };</script>
-</head>
+<script>
+window.VDView=(function(){
+function clock(now){return new Date((now||new Date()).getTime()-3*3600000).toISOString().slice(0,16);}
+function future(r,now){var t=clock(now);if(!r.data)return false;return r.data>t.slice(0,10)||(r.data===t.slice(0,10)&&(!r.hora||r.data+'T'+r.hora.slice(0,5)>=t));}
+function agenda(r,now){return (r.etapa==='A disputar'||(r.etapa==='Em andamento'&&/retomada|reabertura|reabert[ao]/i.test(r.situacao||'')))&&future(r,now);}
+function phase(s){s=(s||'').toLowerCase();if(/^homologad[oa]/.test(s))return 4;if(/^adjudicad[oa]/.test(s))return 3;if(/recurso|contrarraz|habilita[dç]|dilig[êe]ncia|arrematad/.test(s)&&!/não confirmad[ao]|não iniciad[ao]|proposta preparada|proposta cadastrada/.test(s))return 2;return 0;}
+return {clock:clock,future:future,agenda:agenda,phase:phase};
+})();
+</script></head>
 <body>
 <div class="wrap" id="topo">
   <header class="hd">
@@ -1891,8 +1910,8 @@ window.vdAlternarFs = function () {
       <ul class="agenda" id="agenda"></ul>
     </div>
     <div class="card">
-      <h2>Em andamento — onde estamos na frente</h2>
-      <p class="sub">A barra mostra em que fase do processo cada uma está. Valor = nosso lance.</p>
+      <h2>Em andamento — acompanhamento</h2>
+      <p class="sub">Fase informada quando comprovada. Resultado e lance podem estar pendentes.</p>
       <ul class="agenda" id="andamento"></ul>
     </div>
   </section>
@@ -1945,7 +1964,7 @@ window.vdAlternarFs = function () {
   <header class="tvh"><img src="logo.png" alt="VIDE Construtora"><div class="lab"><b>Painel de Licitações</b><span id="tvUpd">VIDE Construtora</span></div><button type="button" id="tvFull">⛶ Tela cheia</button><button type="button" id="tvExit">Painel completo</button><div class="ck"><b id="tvHora">—</b><span id="tvDia">—</span></div></header>
   <div class="quad">
     <article class="q v" id="qv"><div class="qtop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span class="lb">GANHAMOS</span><h3><span>Obras vencidas</span></h3><span class="tot"></span></div><div class="spot"></div><div class="qb"><ul></ul></div><div class="qfoot"><span class="bdg">MUNICÍPIO · VALOR CONQUISTADO</span><span class="pg"></span><span class="qbar"><span></span></span></div></article>
-    <article class="q a" id="qa"><div class="qtop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg><span class="lb">EM DISPUTA</span><h3><span>Disputas ativas</span></h3><span class="tot"></span></div><div class="spot"></div><div class="qb"><ul></ul></div><div class="qfoot"><span class="bdg">MUNICÍPIO · LANCE · SITUAÇÃO</span><span class="pg"></span><span class="qbar"><span></span></span></div></article>
+    <article class="q a" id="qa"><div class="qtop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg><span class="lb">EM DISPUTA</span><h3><span>Em acompanhamento</span></h3><span class="tot"></span></div><div class="spot"></div><div class="qb"><ul></ul></div><div class="qfoot"><span class="bdg">MUNICÍPIO · SITUAÇÃO</span><span class="pg"></span><span class="qbar"><span></span></span></div></article>
     <article class="q d" id="qd"><div class="qtop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span class="lb">PRÓXIMAS</span><h3><span>Agenda de sessões</span></h3><span class="tot"></span></div><div class="spot"></div><div class="qb"><ul></ul></div><div class="qfoot"><span class="bdg">DATA · HORÁRIO · MUNICÍPIO</span><span class="pg"></span><span class="qbar"><span></span></span></div></article>
     <article class="q r" id="qr"><div class="qtop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg><span class="lb">RESUMO GERAL</span><h3><span>Resultados</span></h3></div><div class="ind" id="tvInd"></div><div class="spot" id="rSpot"></div><div class="rsc" id="tvRsc"></div></article>
   </div>
@@ -2185,10 +2204,7 @@ window.TV = function () {
       return a + (Number(r[k]) || 0);
     }, 0);
   };
-  var hoje = function hoje() {
-    var t = new Date();
-    return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
-  };
+  var hoje = function hoje() { return window.VDView.clock().slice(0,10); };
   var dias = function dias(s) {
     return Math.round((Date.parse(s) - Date.parse(hoje())) / 864e5);
   };
@@ -2207,12 +2223,7 @@ window.TV = function () {
       weekday: 'short'
     }).replace('.', '') + ' ' + dm(s);
   };
-  var fase = function fase(s) {
-    s = (s || '').toLowerCase();
-    if (s.includes('recurso')) return [2, 1, 'Concorrente recorreu — VIDE apresentando contrarrazões'];
-    if (s.includes('adjudic')) return [3, 0, 'Prefeitura vai declarar a VIDE vencedora'];
-    return [2, 0, 'Prefeitura conferindo os documentos da VIDE'];
-  };
+  var fase = function fase(s) { return [window.VDView.phase(s), /recurso|contrarraz/i.test(s||'') ? 1 : 0, s || 'Situação a confirmar']; };
   var tv = $('tv');
   var Q = {};
   var _aberto = false,
@@ -2247,7 +2258,7 @@ window.TV = function () {
     for (var i = a; i < b; i++) h += q.li(q.rows[i], i);
     q.ul.innerHTML = h;
     q.p = p;
-    q.pg.innerHTML = q.pages.length > 1 ? q.pages.map(function (_, j) {
+    q.pg.innerHTML = q.pages.length > 8 ? (p+1)+'/'+q.pages.length : q.pages.length > 1 ? q.pages.map(function (_, j) {
       return "<i class=\"".concat(j === p ? 'on' : '', "\"></i>");
     }).join('') : '';
   }
@@ -2397,7 +2408,7 @@ window.TV = function () {
       return b.data.localeCompare(a.data);
     });
     var D = rows.filter(function (r) {
-      return r.etapa === 'A disputar' && r.data >= hoje();
+      return window.VDView.agenda(r);
     }).sort(function (a, b) {
       return (a.data + (a.hora || '99')).localeCompare(b.data + (b.hora || '99'));
     });
@@ -2430,7 +2441,7 @@ window.TV = function () {
           return "<li class=\"it\" data-i=\"".concat(i, "\"><span class=\"c1\">\u2713</span>").concat(muH(r), "<span class=\"vl\">").concat(esc(curto(r.lance)), "</span></li>");
         },
         spot: function spot(r, i, n) {
-          return "<div class=\"ey\"><span>Obra ganha \xB7 homologada</span><span>".concat(i + 1, " de ").concat(n, "</span></div><div class=\"ct\">").concat(esc(r.cidade), "<small>").concat(esc(r.uf), "</small></div><div class=\"ob\">").concat(esc(r.objeto), "</div>") + ms([['Valor conquistado', brl(r.lance), 1], ['Desconto', pct(r.desconto_pct)], ['Plataforma', r.plataforma], ['Sessão', dm(r.data)]]);
+          return "<div class=\"ey\"><span>".concat(esc(r.situacao || "Homologada"), "</span><span>").concat(i + 1, " de ").concat(n, "</span></div><div class=\"ct\">").concat(esc(r.cidade), "<small>").concat(esc(r.uf), "</small></div><div class=\"ob\">").concat(esc(r.objeto), "</div>") + ms([['Valor conquistado', brl(r.lance), 1], ['Desconto', pct(r.desconto_pct)], ['Plataforma', r.plataforma], ['Sessão', dm(r.data)]]);
         }
       },
       a: {
@@ -2448,9 +2459,9 @@ window.TV = function () {
             p = _fase2[0],
             rec = _fase2[1],
             frase = _fase2[2];
-          return "<div class=\"ey\"><span>Disputa ativa \xB7 VIDE na frente</span><span>".concat(i + 1, " de ").concat(n, "</span></div><div class=\"ct\">").concat(esc(r.cidade), "<small>").concat(esc(r.uf), "</small></div><div class=\"ob\">").concat(esc(r.objeto), "</div>") + "<div class=\"stp\">".concat(['Sessão', rec ? 'Recurso' : 'Documentos', 'Adjudicação', 'Homologação'].map(function (x, k) {
+          return "<div class=\"ey\"><span>Processo em acompanhamento</span><span>".concat(i + 1, " de ").concat(n, "</span></div><div class=\"ct\">").concat(esc(r.cidade), "<small>").concat(esc(r.uf), "</small></div><div class=\"ob\">").concat(esc(r.objeto), "</div>") + "<div class=\"stp\">".concat(['Sessão', rec ? 'Recurso' : 'Documentos', 'Adjudicação', 'Homologação'].map(function (x, k) {
             return "<div class=\"".concat(k + 1 < p ? 'on' : k + 1 === p ? rec ? 'rec now' : 'on now' : '', "\">").concat(x, "</div>");
-          }).join(''), "</div>") + "<div class=\"fr ".concat(rec ? 'rec' : '', "\">").concat(esc(frase)).concat(r.obs ? ' · ⚠ ' + esc(r.obs) : '', "</div>") + ms([['Nosso lance', brl(r.lance), 1], ['Desconto', pct(r.desconto_pct)], ['Plataforma', r.plataforma]]);
+          }).join(''), "</div>") + "<div class=\"fr ".concat(rec ? 'rec' : '', "\">").concat(esc(frase)).concat('', "</div>") + ms([['Nosso lance', brl(r.lance), 1], ['Desconto', pct(r.desconto_pct)], ['Plataforma', r.plataforma]]);
         }
       },
       d: {
@@ -2487,9 +2498,9 @@ window.TV = function () {
         el.classList.add('upd-flash');
       }
     });
-    var decid = V.length + A.length + N.length,
-      frente = V.length + A.length;
-    $('tvInd').innerHTML = [['Total ganho', curto(sum(V, 'lance')), V.length + ' obras'], ['Em disputa', A.length, curto(sum(A, 'lance'))], ['Próximas', D.length, 'sessões marcadas'], ['Taxa de sucesso', (decid ? Math.round(frente / decid * 100) : 0) + '%', frente + ' de ' + decid]].map(function (_ref5) {
+    var decid = V.length + N.length,
+      frente = V.length;
+    $('tvInd').innerHTML = [['Total ganho', curto(sum(V, 'lance')), V.length + ' obras'], ['Em disputa', A.length, curto(sum(A, 'lance'))], ['Próximas', D.length, 'sessões marcadas'], ['Homologadas / resultados', (decid ? Math.round(frente / decid * 100) : 0) + '%', frente + ' de ' + decid]].map(function (_ref5) {
       var _ref6 = _slicedToArray(_ref5, 3),
         l = _ref6[0],
         b = _ref6[1],
@@ -2518,11 +2529,11 @@ window.TV = function () {
     }, {})).sort(function (a, b) {
       return b[1].length - a[1].length;
     });
-    rDados = [mV && ['Maior obra ganha', curto(mV.lance), mV.cidade + '/' + mV.uf + ' — ' + mV.objeto], mA && ['Maior disputa em andamento', curto(mA.lance), mA.cidade + '/' + mA.uf + ' — ' + mA.situacao], D[0] && ['Próxima sessão', quando(D[0].data) + (D[0].hora ? ' · ' + D[0].hora : ''), D[0].cidade + '/' + D[0].uf + ' — ' + (D[0].objeto || D[0].plataforma)], mD && ['Maior oportunidade à frente', curto(mD.valor_estimado), mD.cidade + '/' + mD.uf + ' — ' + quando(mD.data)], ['Valor total disputado', curto(sum(rows, 'valor_estimado')), rows.length + ' licitações na carteira'], uf[0] && ['Estado com mais disputas', uf[0][0], uf[0][1].length + ' licitações · ' + curto(sum(uf[0][1], 'valor_estimado'))], plat[0] && ['Plataforma mais usada', plat[0][0], plat[0][1].length + ' licitações'], ['Suspensas', S.length, curto(sum(S, 'valor_estimado')) + ' parados pelos órgãos']].filter(Boolean);
+    rDados = [mV && ['Maior obra ganha', curto(mV.lance), mV.cidade + '/' + mV.uf + ' — ' + mV.objeto], mA && ['Maior disputa em andamento', curto(mA.lance), mA.cidade + '/' + mA.uf + ' — ' + mA.situacao], D[0] && ['Próxima sessão', quando(D[0].data) + (D[0].hora ? ' · ' + D[0].hora : ''), D[0].cidade + '/' + D[0].uf + ' — ' + (D[0].objeto || D[0].plataforma)], mD && ['Maior oportunidade à frente', curto(mD.valor_estimado), mD.cidade + '/' + mD.uf + ' — ' + quando(mD.data)], ['Valor estimado da carteira', curto(sum(rows, 'valor_estimado')), rows.length + ' licitações na carteira'], uf[0] && ['Estado com mais disputas', uf[0][0], uf[0][1].length + ' licitações · ' + curto(sum(uf[0][1], 'valor_estimado'))], plat[0] && ['Plataforma mais usada', plat[0][0], plat[0][1].length + ' licitações'], ['Suspensas', S.length, curto(sum(S, 'valor_estimado')) + ' parados pelos órgãos']].filter(Boolean);
     var ln = function ln(a, b) {
       return "<div class=\"ln\"><span>".concat(esc(a), "</span><b>").concat(esc(b), "</b></div>");
     };
-    $('tvRsc').innerHTML = '<h4>Carteira</h4>' + ln('Licitações acompanhadas', rows.length) + ln('Valor total disputado', curto(sum(rows, 'valor_estimado'))) + ln('Obras ganhas', V.length + ' · ' + curto(sum(V, 'lance'))) + ln('Em disputa (na frente)', A.length + ' · ' + curto(sum(A, 'lance'))) + ln('Próximas sessões', D.length) + ln('Não vencidas', N.length) + ln('Suspensas', S.length + ' · ' + curto(sum(S, 'valor_estimado'))) + '<h4>Por estado</h4>' + uf.map(function (_ref7) {
+    $('tvRsc').innerHTML = '<h4>Carteira</h4>' + ln('Licitações acompanhadas', rows.length) + ln('Valor estimado da carteira', curto(sum(rows, 'valor_estimado'))) + ln('Obras ganhas', V.length + ' · ' + curto(sum(V, 'lance'))) + ln('Em acompanhamento', A.length + ' · ' + curto(sum(A, 'lance'))) + ln('Próximas sessões', D.length) + ln('Não vencidas', N.length) + ln('Suspensas', S.length + ' · ' + curto(sum(S, 'valor_estimado'))) + '<h4>Por estado</h4>' + uf.map(function (_ref7) {
       var _ref8 = _slicedToArray(_ref7, 2),
         k = _ref8[0],
         rs = _ref8[1];
@@ -2676,13 +2687,13 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
       c: 'var(--and)',
       hex: '#D2B27A',
       t: 'Em andamento',
-      d: 'Na frente: habilitação, adjudicação ou recurso'
+      d: 'Em acompanhamento; resultado ou fase pendente'
     }, {
       k: 'A disputar',
       c: 'var(--disp)',
       hex: '#E8D8D0',
       t: 'A disputar',
-      d: 'Sessão ainda vai acontecer'
+      d: 'Sessões previstas; horário sujeito a atualização'
     }, {
       k: 'Não vencida',
       c: 'var(--nao)',
@@ -2738,10 +2749,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
     var dia = function dia(s) {
       return s.slice(8, 10) + '/' + s.slice(5, 7);
     };
-    var hojeISO = function hojeISO() {
-      var t = new Date();
-      return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
-    };
+    var hojeISO = function hojeISO() { return window.VDView.clock().slice(0,10); };
     var diasAte = function diasAte(s) {
       return Math.round((Date.parse(s) - Date.parse(hojeISO())) / 864e5);
     };
@@ -2793,7 +2801,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
 
     /* frase principal */
     var prox = DATA.filter(function (r) {
-      return r.etapa === 'A disputar' && r.data >= hojeISO();
+      return window.VDView.agenda(r);
     }).sort(function (a, b) {
       return (a.data + (a.hora || '99')).localeCompare(b.data + (b.hora || '99'));
     });
@@ -2801,7 +2809,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
       gA = G[1].rows,
       gD = G[2].rows;
     var p0 = prox[0];
-    document.getElementById('lead').innerHTML = "A VIDE j\xE1 venceu <strong>".concat(gV.length, " licita\xE7\xF5es</strong> (").concat(esc(curto(sum(gV, 'lance'))), " em lances vencedores), est\xE1 na frente em <strong>").concat(gA.length, "</strong> (").concat(esc(curto(sum(gA, 'lance'))), ") e tem <strong>").concat(prox.length, " disputas</strong> pela frente.") + (p0 ? " A pr\xF3xima \xE9 <strong>".concat(esc(quando(p0.data).toLowerCase()), "</strong>, em ").concat(esc(p0.cidade), "/").concat(esc(p0.uf)).concat(p0.hora ? ' às ' + esc(p0.hora) : '', ".") : '');
+    document.getElementById('lead').innerHTML = "A VIDE j\xE1 venceu <strong>".concat(gV.length, " licita\xE7\xF5es</strong> (").concat(esc(curto(sum(gV, 'lance'))), " homologados), acompanha <strong>").concat(gA.length, "</strong> (").concat(esc(curto(sum(gA, 'lance'))), ") e tem <strong>").concat(prox.length, " disputas</strong> pela frente.") + (p0 ? " A pr\xF3xima \xE9 <strong>".concat(esc(quando(p0.data).toLowerCase()), "</strong>, em ").concat(esc(p0.cidade), "/").concat(esc(p0.uf)).concat(p0.hora ? ' às ' + esc(p0.hora) : '', ".") : '');
 
     /* anel */
     var ring = document.getElementById('ring'),
@@ -2907,7 +2915,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
       t: 'Em andamento',
       n: gA.length,
       v: curto(sum(gA, 'lance')),
-      p: 'Estamos na frente; falta documento, adjudicação ou recurso.',
+      p: 'Processos em acompanhamento; não implica liderança.',
       c: 'var(--and)'
     }, {
       k: 'A disputar',
@@ -2936,19 +2944,14 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
     }).join('');
 
     /* taxa */
-    var decid = gV.length + gA.length + G[3].rows.length;
-    var frente = gV.length + gA.length;
+    var decid = gV.length + G[3].rows.length;
+    var frente = gV.length;
     document.getElementById('ratePct').textContent = decid ? Math.round(frente / decid * 100) + '%' : '—';
-    document.getElementById('rateBar').innerHTML = "<span style=\"width:".concat(gV.length / decid * 100, "%;background:var(--venc)\"></span><span style=\"width:").concat(gA.length / decid * 100, "%;background:var(--and)\"></span><span style=\"width:").concat(G[3].rows.length / decid * 100, "%;background:var(--nao)\"></span>");
-    document.getElementById('rateTxt').textContent = "Das ".concat(decid, " disputas que j\xE1 tiveram sess\xE3o, a VIDE venceu ou est\xE1 na frente em ").concat(frente, ". N\xE3o contam as suspensas nem as que ainda v\xE3o acontecer.");
+    document.getElementById('rateBar').innerHTML = '<span style="width:'+ (gV.length/(decid||1)*100) +'%;background:var(--venc)"></span><span style="width:'+ (G[3].rows.length/(decid||1)*100) +'%;background:var(--nao)"></span>';
+    document.getElementById('rateTxt').textContent = frente + ' homologadas entre ' + decid + ' registros vencidos ou não vencidos. Processos em acompanhamento não entram no indicador.';
 
     /* agenda e andamento */
-    var passo = function passo(s) {
-      s = (s || '').toLowerCase();
-      if (s.startsWith('homolog')) return 4;
-      if (s.includes('adjudic')) return 3;
-      return 2;
-    };
+    var passo = function passo(s) { return window.VDView.phase(s); };
     function item(r, tipo) {
       var hoje = r.data === hojeISO();
       var val = tipo === 'a' ? r.valor_estimado : r.lance;
@@ -2959,7 +2962,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
         extra = "<div class=\"steps\">".concat([1, 2, 3, 4].map(function (i) {
           return "<i class=\"".concat(i <= p ? rec && i === p ? 'rec' : 'on' : '', "\"></i>");
         }).join(''), "</div><div class=\"stepl\"><span>Sess\xE3o</span><span>").concat(rec ? 'Recurso' : 'Habilitação', "</span><span>Adjudica\xE7\xE3o</span><span>Homologa\xE7\xE3o</span></div>");
-        if (r.obs) extra += "<span style=\"color:var(--susp);font-size:12px\">".concat(esc(r.obs), "</span>");
+        if (r.obs) extra += "<span class=\"obs-curta\">".concat(esc(r.obs), "</span>");
       }
       return "<li class=\"ag ".concat(hoje && tipo === 'a' ? 'today' : '', "\" data-n=\"").concat(esc(r.n), "\" tabindex=\"0\"><div class=\"dt\"><b>").concat(esc(dia(r.data)), "</b><span>").concat(esc(tipo === 'a' ? quando(r.data) + (r.hora ? ' · ' + r.hora : '') : r.situacao), "</span></div>\n    <div class=\"who\"><b>").concat(esc(r.cidade), " / ").concat(esc(r.uf), "</b><span title=\"").concat(esc(r.objeto), "\">").concat(esc(r.objeto || 'Objeto ainda não cadastrado'), "</span>").concat(extra, "</div>\n    <div class=\"amt\">").concat(esc(curto(val)), "<small>").concat(esc(r.plataforma), "</small></div></li>");
     }
