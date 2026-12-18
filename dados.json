@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-18T15:05:00-03:00",
+  "atualizado_em": "2026-12-18T18:36:00-03:00",
   "fonte": "PDF licitações_Vide de 30/11/2026",
   "licitacoes": [
     {
@@ -335,13 +335,13 @@
       "edital": "106/2026",
       "plataforma": "Compras.gov",
       "garantia": "Sim",
-      "modalidade": "",
+      "modalidade": "Pregão eletrônico",
       "objeto": "Reforma da Praça Dr. João Neves Camargo",
       "valor_estimado": 703737.78,
       "desconto_pct": 0.5,
       "lance": 700219.09,
-      "situacao": "Proposta aceita; habilitação enviada, análise pendente",
-      "obs": "09/12/2026: VIDE informou envio da habilitação pelo Compras.gov antes das 12h, cinco ZIPs registrados; aceitação não comprovada. Fonte: relato da VIDE na conversa de Marília.",
+      "situacao": "Contrato encaminhado pela Prefeitura em 18/12/2026 para assinatura da VIDE; devolução assinada ainda não confirmada",
+      "obs": "09/12/2026: VIDE informou envio da habilitação pelo Compras.gov antes das 12h, cinco ZIPs registrados; aceitação não comprovada. Fonte: relato da VIDE na conversa de Marília. 18/12/2026 às 16h28 (Brasília): Divisão de Contratos da Prefeitura Municipal de Marília encaminhou por e-mail termo contratual referente ao Pregão Eletrônico 106/2026, processo administrativo 32938/2026, reforma da Praça Dr. João Neves Camargo, instruindo assinatura digital ICP Brasil e envio de declaração CadTCESP. Anexo nomeado 'CST-..._26 - PE-106_26 - PA-32938_26 - reforma Praça Dr João Neves Camargo - STTDE - VIDE CONSTRUTORA.pdf'. Evidência confirma envio de minuta/instrumento para assinatura, NÃO contrato bilateralmente assinado, ordem de serviço ou execução. Fonte: Gmail institucional, assunto 'Contrato para assinaturas – Ref. Pregão Eletrônico n.º 106/26 – Prefeitura de Marília/SP', mensagem de 18/12.",
       "etapa": "Em andamento"
     },
     {
@@ -724,7 +724,7 @@
     },
     {
       "n": "41",
-      "data": "2026-12-08",
+      "data": "2026-10-01",
       "hora": "10:00",
       "cidade": "Bertioga",
       "uf": "SP",
@@ -732,12 +732,12 @@
       "plataforma": "BLL",
       "garantia": "",
       "modalidade": "Concorrência eletrônica",
-      "objeto": "",
+      "objeto": "Reforma do Portal Dezenove de Maio",
       "valor_estimado": null,
       "desconto_pct": null,
       "lance": null,
-      "situacao": "",
-      "obs": " Sessão prevista já transcorrida; resultado e eventual participação aguardam confirmação.",
+      "situacao": "Sessão oficial de 01/10/2026 transcorrida; participação e resultado da VIDE não confirmados",
+      "obs": "Sessão prevista já transcorrida; resultado e eventual participação aguardam confirmação. 18/12/2026: Prefeitura de Bertioga, portal oficial de licitações, identifica CE 20/2026, processo 12.595/2025, objeto reforma do Portal Dezenove de Maio e abertura agendada em 01/10/2026 às 10h, na BLL. Banco anteriormente indicava 08/12/2026; alteração para data publicada oficialmente, não identificada remarcação da CE 20/2026. Os certames CE 26/2026 e CE 30/2026 também possuíam sessão em 08/12 às 10h e NÃO devem ser fundidos a este processo. Resultado e participação VIDE não verificados. Fonte: https://bertioga.sp.gov.br/licitacao?page=2 .",
       "etapa": "Em andamento"
     },
     {
@@ -804,12 +804,12 @@
       "plataforma": "BLL",
       "garantia": "",
       "modalidade": "Pregão eletrônico",
-      "objeto": "",
+      "objeto": "Aquisição e implantação de sistema de digitalização de raio-X por radiologia direta (DR), em três aparelhos móveis",
       "valor_estimado": null,
       "desconto_pct": null,
       "lance": null,
-      "situacao": "Sessão prevista transcorrida; resultado a confirmar",
-      "obs": "09/12/2026, 17h56: horário previsto da sessão transcorrido; resultado ou eventual remarcação ainda não confirmado.",
+      "situacao": "Sessão de 09/12/2026 transcorrida; participação e resultado da VIDE não confirmados",
+      "obs": "09/12/2026, 17h56: horário previsto da sessão transcorrido; resultado ou eventual remarcação ainda não confirmado. 18/12/2026: Diário Oficial de Santos de 26/11/2026, p. 52, e tramitação oficial do processo 037826/2026-37 identificam Pregão Eletrônico 15177/2026, aquisição e implantação de sistema integrado de digitalização de raio-X por radiologia direta (DR) em três aparelhos analógicos móveis no Complexo Hospitalar da Zona Noroeste; sessão em 09/12 às 10h pela BLL. Não confundir com outros objetos atribuídos equivocadamente ao mesmo número em agregadores. Participação e resultado da VIDE não confirmados. Fonte: https://diariooficial.santos.sp.gov.br/edicoes/inicio/download/2026-11-26 e https://egov.santos.sp.gov.br/cpnet/consulta/tramite/externo/037826/2026/37 .",
       "etapa": "Em andamento"
     },
     {
@@ -1128,12 +1128,12 @@
       "plataforma": "Compras.gov",
       "garantia": "",
       "modalidade": "Dispensa eletrônica",
-      "objeto": "",
-      "valor_estimado": null,
+      "objeto": "Execução de projeto arquitetônico para revitalização da pista de skate na Av. Miguel Conejo, Vila Albertina",
+      "valor_estimado": 29887.74,
       "desconto_pct": null,
       "lance": null,
-      "situacao": "Aberta para participação",
-      "obs": "Subprefeitura Freguesia/Brasilândia; UASG 925073; prazo de participação 2026-12-03 às 07:59 (captura da plataforma enviada em 02/12/2026). Horário da sessão não confirmado. Possível correspondência com aviso 90067/SUB-FB/2026 (projeto de revitalização de pista de skate, lances 03/12 08h–14h, mesma UASG), recuperado do histórico; identidade não confirmada, sem fusão nem novo cadastro. 10/12/2026: horário originalmente previsto transcorrido; resultado, participação efetiva ou eventual remarcação não confirmados.",
+      "situacao": "Prazo de propostas encerrado em 03/12/2026; participação, seleção e resultado da VIDE não confirmados",
+      "obs": "Subprefeitura Freguesia/Brasilândia; UASG 925073; prazo de participação 2026-12-03 às 07:59 (captura da plataforma enviada em 02/12/2026). Horário da sessão não confirmado. Possível correspondência com aviso 90067/SUB-FB/2026 (projeto de revitalização de pista de skate, lances 03/12 08h–14h, mesma UASG), recuperado do histórico; identidade não confirmada, sem fusão nem novo cadastro. 10/12/2026: horário originalmente previsto transcorrido; resultado, participação efetiva ou eventual remarcação não confirmados. 18/12/2026: PNCP contratação 06108854000172-1-000064/2026 identifica Aviso de Contratação Direta 54/2026, Subprefeitura Freguesia/Brasilândia, UASG 925073, objeto execução de projeto arquitetônico para revitalização de pista de skate na Av. Miguel Conejo ao lado do nº 100, Vila Albertina; valor estimado R$29.887,74; propostas até 03/12/2026 às 08h. Aviso administrativo 90067/SUB-FB/2026 corresponde ao mesmo objeto e contratação, não é segundo registro. Não preencher 'hora' como horário de disputa sem confirmação específica; 08h consta como encerramento das propostas. Fonte: https://pncp.gov.br/app/editais/06108854000172/2026/64 .",
       "etapa": "Em andamento"
     },
     {
