@@ -416,7 +416,7 @@ return {clock:clock,future:future,agenda:agenda,phase:phase};
       <div><dt>Adjudicação</dt><dd>O órgão declara oficialmente quem venceu.</dd></div>
       <div><dt>Homologação</dt><dd>Aprovação final do processo; depois vem o contrato.</dd></div>
       <div><dt>Recurso</dt><dd>Outra empresa contesta o resultado; a VIDE responde com contrarrazões.</dd></div>
-      <div><dt>Suspensa</dt><dd>O órgão parou a licitação (ajuste de edital, impugnação ou decisão interna).</dd></div>
+      <div><dt>Suspensa / revogada</dt><dd>Suspensão é temporária; revogação encerra o certame. Consulte a situação específica da licitação.</dd></div>
       <div><dt>Inabilitado</dt><dd>Preço bom, mas algum documento não foi aceito.</dd></div>
     </dl>
   </details>
@@ -593,10 +593,10 @@ window.TV = (() => {
       ['Valor estimado da carteira', curto(sum(rows, 'valor_estimado')), rows.length + ' licitações na carteira'],
       uf[0] && ['Estado com mais disputas', uf[0][0], uf[0][1].length + ' licitações · ' + curto(sum(uf[0][1], 'valor_estimado'))],
       plat[0] && ['Plataforma mais usada', plat[0][0], plat[0][1].length + ' licitações'],
-      ['Suspensas', S.length, curto(sum(S, 'valor_estimado')) + ' parados pelos órgãos']
+      ['Suspensas / revogadas', S.length, curto(sum(S, 'valor_estimado')) + ' suspensos ou revogados pelos órgãos']
     ].filter(Boolean);
     const ln = (a, b) => `<div class="ln"><span>${esc(a)}</span><b>${esc(b)}</b></div>`;
-    $('tvRsc').innerHTML = '<h4>Carteira</h4>' + ln('Licitações acompanhadas', rows.length) + ln('Valor estimado da carteira', curto(sum(rows, 'valor_estimado'))) + ln('Obras ganhas', V.length + ' · ' + curto(sum(V, 'lance'))) + ln('Em acompanhamento', A.length + ' · ' + curto(sum(A, 'lance'))) + ln('Próximas sessões', D.length) + ln('Não vencidas', N.length) + ln('Suspensas', S.length + ' · ' + curto(sum(S, 'valor_estimado')))
+    $('tvRsc').innerHTML = '<h4>Carteira</h4>' + ln('Licitações acompanhadas', rows.length) + ln('Valor estimado da carteira', curto(sum(rows, 'valor_estimado'))) + ln('Obras ganhas', V.length + ' · ' + curto(sum(V, 'lance'))) + ln('Em acompanhamento', A.length + ' · ' + curto(sum(A, 'lance'))) + ln('Próximas sessões', D.length) + ln('Não vencidas', N.length) + ln('Suspensas / revogadas', S.length + ' · ' + curto(sum(S, 'valor_estimado')))
       + '<h4>Por estado</h4>' + uf.map(([k, rs]) => ln(k, rs.length + ' · ' + curto(sum(rs, 'valor_estimado')))).join('')
       + '<h4>Por plataforma</h4>' + plat.map(([k, rs]) => ln(k, rs.length)).join('')
       + '<h4>Obras ganhas</h4>' + V.map(r => ln(r.cidade + '/' + r.uf, brl(r.lance))).join('');
@@ -641,7 +641,7 @@ const ET = [
   {k:'Em andamento',c:'var(--and)',hex:'#D2B27A',t:'Em andamento',d:'Em acompanhamento; resultado ou fase pendente'},
   {k:'A disputar',c:'var(--disp)',hex:'#E8D8D0',t:'A disputar',d:'Sessões previstas; horário sujeito a atualização'},
   {k:'Não vencida',c:'var(--nao)',hex:'#6f665d',t:'Não vencidas',d:'Outra empresa à frente, inabilitação ou desistência'},
-  {k:'Suspensa',c:'var(--susp)',hex:'#d0705c',t:'Suspensas',d:'Paradas pelo órgão'}
+  {k:'Suspensa',c:'var(--susp)',hex:'#d0705c',t:'Suspensas / revogadas',d:'Suspensas / revogadas ou revogadas pelo órgão'}
 ];
 const EC = Object.fromEntries(ET.map(e=>[e.k,e]));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -709,7 +709,7 @@ const kp=[
   {k:'Em andamento',t:'Em andamento',n:gA.length,v:curto(sum(gA,'lance')),p:'Processos em acompanhamento; não implica liderança.',c:'var(--and)'},
   {k:'A disputar',t:'A disputar',n:gD.length,v:curto(sum(gD,'valor_estimado')),p:'Sessões marcadas (valor onde já informado).',c:'var(--disp)'},
   {k:'Não vencida',t:'Não vencidas',n:G[3].rows.length,v:curto(sum(G[3].rows,'valor_estimado')),p:'2º lugar ou abaixo, inabilitação ou desistência.',c:'var(--nao)'},
-  {k:'Suspensa',t:'Suspensas',n:G[4].rows.length,v:curto(sum(G[4].rows,'valor_estimado')),p:'Paradas pelo órgão; podem voltar.',c:'var(--susp)'}
+  {k:'Suspensa',t:'Suspensas / revogadas',n:G[4].rows.length,v:curto(sum(G[4].rows,'valor_estimado')),p:'Suspensas / revogadas podem voltar; revogadas exigem novo ato ou publicação.',c:'var(--susp)'}
 ];
 document.getElementById('kpis').innerHTML=kp.map(k=>`<div class="kpi" data-k="${esc(k.k)}" tabindex="0" role="button" aria-label="Filtrar lista: ${esc(k.t)}" style="--c:${k.c}"><h3>${esc(k.t)}</h3><div class="n">${k.n}</div><div class="v">${esc(k.v)}</div><p>${esc(k.p)}</p></div>`).join('');
 
