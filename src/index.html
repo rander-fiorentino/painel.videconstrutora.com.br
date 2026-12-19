@@ -641,7 +641,7 @@ const ET = [
   {k:'Em andamento',c:'var(--and)',hex:'#D2B27A',t:'Em andamento',d:'Em acompanhamento; resultado ou fase pendente'},
   {k:'A disputar',c:'var(--disp)',hex:'#E8D8D0',t:'A disputar',d:'Sessões previstas; horário sujeito a atualização'},
   {k:'Não vencida',c:'var(--nao)',hex:'#6f665d',t:'Não vencidas',d:'Outra empresa à frente, inabilitação ou desistência'},
-  {k:'Suspensa',c:'var(--susp)',hex:'#d0705c',t:'Suspensas / revogadas',d:'Suspensas / revogadas ou revogadas pelo órgão'}
+  {k:'Suspensa',c:'var(--susp)',hex:'#d0705c',t:'Suspensas / revogadas',d:'Processos suspensos ou revogados pelo órgão'}
 ];
 const EC = Object.fromEntries(ET.map(e=>[e.k,e]));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -709,7 +709,7 @@ const kp=[
   {k:'Em andamento',t:'Em andamento',n:gA.length,v:curto(sum(gA,'lance')),p:'Processos em acompanhamento; não implica liderança.',c:'var(--and)'},
   {k:'A disputar',t:'A disputar',n:gD.length,v:curto(sum(gD,'valor_estimado')),p:'Sessões marcadas (valor onde já informado).',c:'var(--disp)'},
   {k:'Não vencida',t:'Não vencidas',n:G[3].rows.length,v:curto(sum(G[3].rows,'valor_estimado')),p:'2º lugar ou abaixo, inabilitação ou desistência.',c:'var(--nao)'},
-  {k:'Suspensa',t:'Suspensas / revogadas',n:G[4].rows.length,v:curto(sum(G[4].rows,'valor_estimado')),p:'Suspensas / revogadas podem voltar; revogadas exigem novo ato ou publicação.',c:'var(--susp)'}
+  {k:'Suspensa',t:'Suspensas / revogadas',n:G[4].rows.length,v:curto(sum(G[4].rows,'valor_estimado')),p:'Suspensões podem ser retomadas; revogações encerram o certame.',c:'var(--susp)'}
 ];
 document.getElementById('kpis').innerHTML=kp.map(k=>`<div class="kpi" data-k="${esc(k.k)}" tabindex="0" role="button" aria-label="Filtrar lista: ${esc(k.t)}" style="--c:${k.c}"><h3>${esc(k.t)}</h3><div class="n">${k.n}</div><div class="v">${esc(k.v)}</div><p>${esc(k.p)}</p></div>`).join('');
 
