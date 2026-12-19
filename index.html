@@ -1967,7 +1967,7 @@ return {clock:clock,future:future,agenda:agenda,phase:phase};
       <div><dt>Adjudicação</dt><dd>O órgão declara oficialmente quem venceu.</dd></div>
       <div><dt>Homologação</dt><dd>Aprovação final do processo; depois vem o contrato.</dd></div>
       <div><dt>Recurso</dt><dd>Outra empresa contesta o resultado; a VIDE responde com contrarrazões.</dd></div>
-      <div><dt>Suspensa</dt><dd>O órgão parou a licitação (ajuste de edital, impugnação ou decisão interna).</dd></div>
+      <div><dt>Suspensa / revogada</dt><dd>Suspensão é temporária; revogação encerra o certame. Consulte a situação específica da licitação.</dd></div>
       <div><dt>Inabilitado</dt><dd>Preço bom, mas algum documento não foi aceito.</dd></div>
     </dl>
   </details>
@@ -2541,11 +2541,11 @@ window.TV = function () {
     }, {})).sort(function (a, b) {
       return b[1].length - a[1].length;
     });
-    rDados = [mV && ['Maior obra ganha', curto(mV.lance), mV.cidade + '/' + mV.uf + ' — ' + mV.objeto], mA && ['Maior disputa em andamento', curto(mA.lance), mA.cidade + '/' + mA.uf + ' — ' + mA.situacao], D[0] && ['Próxima sessão', quando(D[0].data) + (D[0].hora ? ' · ' + D[0].hora : ''), D[0].cidade + '/' + D[0].uf + ' — ' + (D[0].objeto || D[0].plataforma)], mD && ['Maior oportunidade à frente', curto(mD.valor_estimado), mD.cidade + '/' + mD.uf + ' — ' + quando(mD.data)], ['Valor estimado da carteira', curto(sum(rows, 'valor_estimado')), rows.length + ' licitações na carteira'], uf[0] && ['Estado com mais disputas', uf[0][0], uf[0][1].length + ' licitações · ' + curto(sum(uf[0][1], 'valor_estimado'))], plat[0] && ['Plataforma mais usada', plat[0][0], plat[0][1].length + ' licitações'], ['Suspensas', S.length, curto(sum(S, 'valor_estimado')) + ' parados pelos órgãos']].filter(Boolean);
+    rDados = [mV && ['Maior obra ganha', curto(mV.lance), mV.cidade + '/' + mV.uf + ' — ' + mV.objeto], mA && ['Maior disputa em andamento', curto(mA.lance), mA.cidade + '/' + mA.uf + ' — ' + mA.situacao], D[0] && ['Próxima sessão', quando(D[0].data) + (D[0].hora ? ' · ' + D[0].hora : ''), D[0].cidade + '/' + D[0].uf + ' — ' + (D[0].objeto || D[0].plataforma)], mD && ['Maior oportunidade à frente', curto(mD.valor_estimado), mD.cidade + '/' + mD.uf + ' — ' + quando(mD.data)], ['Valor estimado da carteira', curto(sum(rows, 'valor_estimado')), rows.length + ' licitações na carteira'], uf[0] && ['Estado com mais disputas', uf[0][0], uf[0][1].length + ' licitações · ' + curto(sum(uf[0][1], 'valor_estimado'))], plat[0] && ['Plataforma mais usada', plat[0][0], plat[0][1].length + ' licitações'], ['Suspensas / revogadas', S.length, curto(sum(S, 'valor_estimado')) + ' suspensos ou revogados pelos órgãos']].filter(Boolean);
     var ln = function ln(a, b) {
       return "<div class=\"ln\"><span>".concat(esc(a), "</span><b>").concat(esc(b), "</b></div>");
     };
-    $('tvRsc').innerHTML = '<h4>Carteira</h4>' + ln('Licitações acompanhadas', rows.length) + ln('Valor estimado da carteira', curto(sum(rows, 'valor_estimado'))) + ln('Obras ganhas', V.length + ' · ' + curto(sum(V, 'lance'))) + ln('Em acompanhamento', A.length + ' · ' + curto(sum(A, 'lance'))) + ln('Próximas sessões', D.length) + ln('Não vencidas', N.length) + ln('Suspensas', S.length + ' · ' + curto(sum(S, 'valor_estimado'))) + '<h4>Por estado</h4>' + uf.map(function (_ref7) {
+    $('tvRsc').innerHTML = '<h4>Carteira</h4>' + ln('Licitações acompanhadas', rows.length) + ln('Valor estimado da carteira', curto(sum(rows, 'valor_estimado'))) + ln('Obras ganhas', V.length + ' · ' + curto(sum(V, 'lance'))) + ln('Em acompanhamento', A.length + ' · ' + curto(sum(A, 'lance'))) + ln('Próximas sessões', D.length) + ln('Não vencidas', N.length) + ln('Suspensas / revogadas', S.length + ' · ' + curto(sum(S, 'valor_estimado'))) + '<h4>Por estado</h4>' + uf.map(function (_ref7) {
       var _ref8 = _slicedToArray(_ref7, 2),
         k = _ref8[0],
         rs = _ref8[1];
@@ -2716,8 +2716,8 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
       k: 'Suspensa',
       c: 'var(--susp)',
       hex: '#d0705c',
-      t: 'Suspensas',
-      d: 'Paradas pelo órgão'
+      t: 'Suspensas / revogadas',
+      d: 'Suspensas / revogadas ou revogadas pelo órgão'
     }];
     var EC = Object.fromEntries(ET.map(function (e) {
       return [e.k, e];
@@ -2945,10 +2945,10 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
       c: 'var(--nao)'
     }, {
       k: 'Suspensa',
-      t: 'Suspensas',
+      t: 'Suspensas / revogadas',
       n: G[4].rows.length,
       v: curto(sum(G[4].rows, 'valor_estimado')),
-      p: 'Paradas pelo órgão; podem voltar.',
+      p: 'Suspensas / revogadas podem voltar; revogadas exigem novo ato ou publicação.',
       c: 'var(--susp)'
     }];
     document.getElementById('kpis').innerHTML = kp.map(function (k) {
