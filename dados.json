@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-18T18:24:00-03:00",
+  "atualizado_em": "2026-12-18T22:01:00-03:00",
   "fonte": "PDF licitações_Vide de 30/11/2026",
   "licitacoes": [
     {
@@ -733,11 +733,11 @@
       "garantia": "",
       "modalidade": "Concorrência eletrônica",
       "objeto": "Reforma do Portal Dezenove de Maio",
-      "valor_estimado": null,
+      "valor_estimado": 376238.37,
       "desconto_pct": null,
       "lance": null,
       "situacao": "Sessão oficial de 01/10/2026 transcorrida; participação e resultado da VIDE não confirmados",
-      "obs": "Sessão prevista já transcorrida; resultado e eventual participação aguardam confirmação. 18/12/2026: Prefeitura de Bertioga, portal oficial de licitações, identifica CE 20/2026, processo 12.595/2025, objeto reforma do Portal Dezenove de Maio e abertura agendada em 01/10/2026 às 10h, na BLL. Banco anteriormente indicava 08/12/2026; alteração para data publicada oficialmente, não identificada remarcação da CE 20/2026. Os certames CE 26/2026 e CE 30/2026 também possuíam sessão em 08/12 às 10h e NÃO devem ser fundidos a este processo. Resultado e participação VIDE não verificados. Fonte: https://bertioga.sp.gov.br/licitacao?page=2 .",
+      "obs": "Sessão prevista já transcorrida; resultado e eventual participação aguardam confirmação. 18/12/2026: Prefeitura de Bertioga, portal oficial de licitações, identifica CE 20/2026, processo 12.595/2025, objeto reforma do Portal Dezenove de Maio e abertura agendada em 01/10/2026 às 10h, na BLL. Banco anteriormente indicava 08/12/2026; alteração para data publicada oficialmente, não identificada remarcação da CE 20/2026. Os certames CE 26/2026 e CE 30/2026 também possuíam sessão em 08/12 às 10h e NÃO devem ser fundidos a este processo. Resultado e participação VIDE não verificados. Fonte: https://bertioga.sp.gov.br/licitacao?page=2 . 18/12/2026, Rodada 7: valor estimado de R$ 376.238,37 para o item único da CE 20/2026, processo municipal 12.595/2025, Prefeitura de Bertioga, confirmado em espelho do PNCP (ID 68020916000147-1-000171/2026). Fonte de dados: https://www.todaslicitacoes.com.br/licitacao/contratacao-de-empresa-especializada-para-prestacao-de-bertioga-sp-68020916000147-2026-171 ; objeto e sessão municipal em https://www.bertioga.sp.gov.br/concorrencia-eletronica-no-20-2026-processo-no-12-595-2025-objeto-contratacao-de-empresa-especializada-para-prestacao-de-servicos-tecnicos-de-engenharia-para-reforma-do-portal-dezenove-de-maio-com-f ; nenhum lance/resultado da VIDE confirmado.",
       "etapa": "Em andamento"
     },
     {
@@ -805,11 +805,11 @@
       "garantia": "",
       "modalidade": "Pregão eletrônico",
       "objeto": "Aquisição e implantação de sistema de digitalização de raio-X por radiologia direta (DR), em três aparelhos móveis",
-      "valor_estimado": null,
+      "valor_estimado": 390750,
       "desconto_pct": null,
       "lance": null,
       "situacao": "Sessão de 09/12/2026 transcorrida; participação e resultado da VIDE não confirmados",
-      "obs": "09/12/2026, 17h56: horário previsto da sessão transcorrido; resultado ou eventual remarcação ainda não confirmado. 18/12/2026: Diário Oficial de Santos de 26/11/2026, p. 52, e tramitação oficial do processo 037826/2026-37 identificam Pregão Eletrônico 15177/2026, aquisição e implantação de sistema integrado de digitalização de raio-X por radiologia direta (DR) em três aparelhos analógicos móveis no Complexo Hospitalar da Zona Noroeste; sessão em 09/12 às 10h pela BLL. Não confundir com outros objetos atribuídos equivocadamente ao mesmo número em agregadores. Participação e resultado da VIDE não confirmados. Fonte: https://diariooficial.santos.sp.gov.br/edicoes/inicio/download/2026-11-26 e https://egov.santos.sp.gov.br/cpnet/consulta/tramite/externo/037826/2026/37 .",
+      "obs": "09/12/2026, 17h56: horário previsto da sessão transcorrido; resultado ou eventual remarcação ainda não confirmado. 18/12/2026: Diário Oficial de Santos de 26/11/2026, p. 52, e tramitação oficial do processo 037826/2026-37 identificam Pregão Eletrônico 15177/2026, aquisição e implantação de sistema integrado de digitalização de raio-X por radiologia direta (DR) em três aparelhos analógicos móveis no Complexo Hospitalar da Zona Noroeste; sessão em 09/12 às 10h pela BLL. Não confundir com outros objetos atribuídos equivocadamente ao mesmo número em agregadores. Participação e resultado da VIDE não confirmados. Fonte: https://diariooficial.santos.sp.gov.br/edicoes/inicio/download/2026-11-26 e https://egov.santos.sp.gov.br/cpnet/consulta/tramite/externo/037826/2026/37 . 18/12/2026, Rodada 7: valor estimado de R$ 390.750,00 da PE 15177/2026, contratação PNCP 58200015000183-1-000660/2026, objeto radiologia direta DR, processo 037826/2026-37, informado no espelho do PNCP https://toapto.com.br/edital/aquisicao-de-equipamentos-e-implantacao-de-um-sistema-58200015000183-2026-660/ ; objeto conferido com portal oficial Licita Santos. Sessão prevista transcorrida, participação ou adjudicação da VIDE não comprovadas.",
       "etapa": "Em andamento"
     },
     {
@@ -1650,13 +1650,13 @@
       "plataforma": "Compras.gov",
       "modalidade": "Concorrência eletrônica",
       "objeto": "Construção do Restaurante Popular Municipal – Zona Norte",
-      "valor_estimado": null,
-      "obs": "Prefeitura Municipal; processo 219/2026; contratação 988461-60/2026; UASG 988461; execução 240 dias. Divergência de orçamento: capa/TR R$ 4.478.559,59 e item 1.1.1 R$ 4.118.084,42; valor estimado não consolidado. Fonte: edital CE25_2026-Restaurante_Popular_+Norte+-+988461_60_2026.pdf e histórico da auditoria VIDE de 10/12/2026. Conferência 11/12/2026; envio não confirmado. 18/12/2026: horário previsto transcorrido; sem resultado ou remarcação confirmados nesta revisão.",
+      "valor_estimado": 4478559.59,
+      "obs": "Prefeitura Municipal; processo 219/2026; contratação 988461-60/2026; UASG 988461; execução 240 dias. Divergência de orçamento: capa/TR R$ 4.478.559,59 e item 1.1.1 R$ 4.118.084,42; valor estimado não consolidado. Fonte: edital CE25_2026-Restaurante_Popular_+Norte+-+988461_60_2026.pdf e histórico da auditoria VIDE de 10/12/2026. Conferência 11/12/2026; envio não confirmado. 18/12/2026: horário previsto transcorrido; sem resultado ou remarcação confirmados nesta revisão. 18/12/2026, Rodada 7: aviso oficial de suspensão da CE 025/2026-PMS, UASG 988461, contratação 60/2026, datado de 08/12/2026, determina suspensão temporária para análise técnica e eventual alteração. Fonte: Diário Oficial dos Municípios PR https://www.diariomunicipal.com.br/amp/materia/48D44489 . Valor referencial no PNCP 78200482000110-1-000322/2026 de R$ 4.478.559,59, também repetido na capa, TR item 10.1 e quadro financeiro do edital, conforme https://ia.mabus.com.br/licitacao/9645080/concorrencia-eletronica-municipio-de-sarandi-sarandi-pr . DIVERGÊNCIA MATERIAL: cláusula 1.1.1 do mesmo edital cita R$ 4.118.084,42 (valor do plano de trabalho referido em publicação municipal). Adota-se somente como estimativa PUBLICADA na ficha da contratação o valor R$ 4.478.559,59, sem afirmar que a divergência foi oficialmente sanada. Retomada, retificação e adjudicação não confirmadas.",
       "garantia": "",
       "desconto_pct": null,
       "lance": null,
-      "situacao": "Em análise; envio não confirmado; horário previsto transcorrido, resultado a confirmar",
-      "etapa": "Em andamento"
+      "situacao": "Suspensa temporariamente por ato oficial da Prefeitura de Sarandi em 08/12/2026; retomada e participação da VIDE não confirmadas",
+      "etapa": "Suspensa"
     },
     {
       "n": "91",
@@ -2213,8 +2213,8 @@
       "uf": "SP",
       "edital": "07/2026",
       "objeto": "Reforma da Unidade Básica de Saúde",
-      "valor_estimado": null,
-      "obs": "Prefeitura Municipal; PA 39/2026; julgamento global. Edital pp. 1, 4, 7 e 21: propostas até 06/01/2027 às 08h30, abertura 09h, disputa 09h30; execução 6 meses. Garantia exigida, divergência de R$8.567,03 e R$8.867,03 entre itens 6.1.4 e 7.11.1; recursos próprios de R$856.703,03 não tratados como valor estimado sem planilha confirmada. Impugnacoes_531705.pdf: indeferimento de impugnação de terceiro em 15/12; sem atribuição à VIDE. Auditoria de 18/12."
+      "valor_estimado": 856703.03,
+      "obs": "Prefeitura Municipal; PA 39/2026; julgamento global. Edital pp. 1, 4, 7 e 21: propostas até 06/01/2027 às 08h30, abertura 09h, disputa 09h30; execução 6 meses. Garantia exigida, divergência de R$8.567,03 e R$8.867,03 entre itens 6.1.4 e 7.11.1; recursos próprios de R$856.703,03 não tratados como valor estimado sem planilha confirmada. Impugnacoes_531705.pdf: indeferimento de impugnação de terceiro em 15/12; sem atribuição à VIDE. Auditoria de 18/12. 18/12/2026, Rodada 7: valor estimado do objeto no espelho do PNCP ID 44872778000166-1-000043/2026 de R$ 856.703,03, correspondendo ao montante dos recursos municipais registrado no item 23.2.1 do edital (p. 21), https://www.brlicitar.com.br/editais/sp/construcao-civil-e-alvenaria?pagina=5 . Divergência nos valores da GARANTIA DE PROPOSTA no mesmo edital (R$ 8.567,03 e R$ 8.867,03), ainda não esclarecida; não presumir que o valor da garantia é igual a 1% de orçamento retificado sem correção do órgão. Sessão 06/01/2027 permanece, participação não confirmada."
     },
     {
       "plataforma": "Portal de Compras Públicas",
