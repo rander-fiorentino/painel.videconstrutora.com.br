@@ -2717,7 +2717,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
       c: 'var(--susp)',
       hex: '#d0705c',
       t: 'Suspensas / revogadas',
-      d: 'Suspensas / revogadas ou revogadas pelo órgão'
+      d: 'Processos suspensos ou revogados pelo órgão'
     }];
     var EC = Object.fromEntries(ET.map(function (e) {
       return [e.k, e];
@@ -2948,7 +2948,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
       t: 'Suspensas / revogadas',
       n: G[4].rows.length,
       v: curto(sum(G[4].rows, 'valor_estimado')),
-      p: 'Suspensas / revogadas podem voltar; revogadas exigem novo ato ou publicação.',
+      p: 'Suspensões podem ser retomadas; revogações encerram o certame.',
       c: 'var(--susp)'
     }];
     document.getElementById('kpis').innerHTML = kp.map(function (k) {
