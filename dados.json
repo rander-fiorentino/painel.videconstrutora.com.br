@@ -2359,6 +2359,24 @@
       "lance": null,
       "situacao": "Em preparação; envio de proposta não confirmado",
       "etapa": "A disputar"
+    },
+    {
+      "n": "NaN",
+      "cidade": "Ourinhos",
+      "uf": "SP",
+      "edital": "38/2026",
+      "data": "2027-01-15",
+      "hora": "09:00",
+      "plataforma": "Portal de Compras Municipal",
+      "objeto": "Reforma e adequação do Barracão Espaço do Agronegócio",
+      "valor_estimado": 49999.55,
+      "obs": "Prefeitura Municipal; PA 4-000197/2026. Edital retificado, quadro resumo e item 1.1, consultado em 26/12/2026. Exclusivo ME/EPP; vigência 12 meses; modo aberto. Análise solicitada pela VIDE em 24/12; envio não confirmado.",
+      "garantia": "Sim",
+      "modalidade": "Pregão eletrônico",
+      "desconto_pct": null,
+      "lance": null,
+      "situacao": "Em preparação; envio de proposta não confirmado",
+      "etapa": "A disputar"
     }
   ]
 }
