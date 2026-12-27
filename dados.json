@@ -2377,6 +2377,24 @@
       "lance": null,
       "situacao": "Em preparação; envio de proposta não confirmado",
       "etapa": "A disputar"
+    },
+    {
+      "n": "125",
+      "data": "2026-12-29",
+      "hora": null,
+      "cidade": "São Pedro do Turvo",
+      "uf": "SP",
+      "edital": "111/2026",
+      "plataforma": null,
+      "garantia": null,
+      "modalidade": "Dispensa de licitação",
+      "objeto": "Remoção e substituição de pisos da Creche Escola Municipal Sonho Meu",
+      "valor_estimado": null,
+      "desconto_pct": null,
+      "lance": null,
+      "situacao": "Em preparação; envio de proposta não confirmado",
+      "obs": "Processo 2261/2026. Edital São Pedro do Turvo.pdf, Anexo I, confirma objeto e identificação. Data 29/12/2026 indicada no histórico da VIDE; horário e natureza do prazo pendentes de confirmação documental. Valor definido para preparação da proposta R$ 127.773,82, sem comprovação de envio; orçamento oficial pendente.",
+      "etapa": "A disputar"
     }
   ]
 }
