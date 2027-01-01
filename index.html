@@ -66,18 +66,19 @@
 </div>
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Detalhes da licitação" hidden><div class="drawerpanel"><div class="drawerhead"><span class="eyebrow">DETALHE DO PROCESSO</span><button type="button" id="drawerClose" class="close" aria-label="Fechar detalhes">×</button></div><div id="drawerContent"></div></div></div>
 <section class="tv" id="tv" aria-label="Apresentação executiva automática" hidden>
- <header class="tvhead"><div class="tvbrand"><img src="logo.png" alt="VIDE Construtora"><div><b>Licitações e Contratos</b><small>VIDE CONSTRUTORA · APRESENTAÇÃO EXECUTIVA</small></div></div><div class="tvclock"><span id="tvClock">—</span><small id="tvDate">—</small></div></header>
+ <header class="tvhead"><div class="tvbrand"><img src="logo.png" alt="VIDE Construtora"><div><b>Licitações e Contratos</b><small>VIDE CONSTRUTORA · APRESENTAÇÃO EXECUTIVA</small></div></div><div class="tvclock"><span id="tvClock">—</span><small id="tvDate">—</small><small id="tvDataSync" style="display:block;color:var(--gold);font-size:11px"></small></div></header>
  <div class="tvbody">
   <article class="slide active" id="slide0"><div class="tvlabel">01 / RESUMO EXECUTIVO</div><h2 class="tvtitle">Carteira comercial monitorada</h2><div class="tvmoney" id="tvTotal">—</div><div class="tvgrid"><div class="tvstat"><div class="small">Resultados e contratações documentadas</div><strong id="tvWon">—</strong></div><div class="tvstat"><div class="small">Instrumentos em formalização</div><strong id="tvFormal">—</strong></div></div><div class="tvdisclaimer">Indicador comercial, não homologação integral nem valor recebido. Processos arquivados excluídos.</div></article>
-  <article class="slide" id="slide1"><div class="tvlabel">02 / SITUAÇÃO CONTRATUAL</div><h2 class="tvtitle">Contratos que estamos acompanhando</h2><div id="tvContractRows"></div><div class="tvdisclaimer">Cada linha informa um estágio documentado; contratos em formalização ainda podem depender de assinaturas.</div></article>
-  <article class="slide" id="slide2"><div class="tvlabel">03 / AGENDA DE LICITAÇÕES</div><h2 class="tvtitle">Próximas sessões programadas</h2><div id="tvAgendaRows"></div><div class="tvdisclaimer">Datas sujeitas a retificações oficiais. Horário mostrado somente quando registrado para a sessão.</div></article>
+  <article class="slide" id="slide1"><div class="tvlabel">02 / SITUAÇÃO CONTRATUAL</div><h2 class="tvtitle">Contratos que estamos acompanhando</h2><div id="tvContractRows"></div><div class="tvdisclaimer" id="tvContractPage" style="color:var(--gold)"></div><div class="tvdisclaimer">Cada linha informa um estágio documentado; contratos em formalização ainda podem depender de assinaturas.</div></article>
+  <article class="slide" id="slide2"><div class="tvlabel">03 / AGENDA DE LICITAÇÕES</div><h2 class="tvtitle">Próximas sessões programadas</h2><div id="tvAgendaRows"></div><div class="tvdisclaimer" id="tvAgendaPage" style="color:var(--gold)"></div><div class="tvdisclaimer">Datas sujeitas a retificações oficiais. Horário mostrado somente quando registrado para a sessão.</div></article>
+  <article class="slide" id="slide3"><div class="tvlabel">04 / CARTEIRA ATIVA COMPLETA</div><h2 class="tvtitle">Todos os processos acompanhados</h2><div id="tvProcessRows"></div><div class="tvdisclaimer" id="tvProcessPage" style="color:var(--gold)"></div></article>
  </div>
- <footer class="tvfoot"><div class="progress" id="tvProgress" aria-label="Progresso da apresentação"><span class="current"></span><span></span><span></span></div><span class="tvmeta" id="tvFooter">Apresentação automática · 12 segundos por tela</span><div class="tvcontrols"><button type="button" id="tvPrev" aria-label="Tela anterior">Anterior</button><button type="button" id="tvPause" aria-label="Pausar apresentação">Pausar</button><button type="button" id="tvNext" aria-label="Próxima tela">Próxima</button><button type="button" id="tvExit">Sair</button></div></footer>
+ <footer class="tvfoot"><div class="progress" id="tvProgress" aria-live="off" style="color:var(--gold);font-weight:700;letter-spacing:.05em">TELA 1 / 1</div><span class="tvmeta" id="tvFooter">Apresentação contínua · páginas automáticas a cada 12 segundos</span><div class="tvcontrols"><button type="button" id="tvPrev" aria-label="Tela anterior">Anterior</button><button type="button" id="tvPause" aria-label="Pausar apresentação">Pausar</button><button type="button" id="tvNext" aria-label="Próxima tela">Próxima</button><button type="button" id="tvExit">Sair</button></div></footer>
 </section>
 <script>
 (function(){
 "use strict";
-var RAW=[],ACTIVE=[],VIEW="overview",TV=false,paused=false,slide=0,lastFocus=null,interval=null,version="",today="";
+var RAW=[],ACTIVE=[],VIEW="overview",TV=false,paused=false,slide=0,lastFocus=null,interval=null,version="",today="",tvFlow=[],tvLists={contracts:[],future:[],all:[]},lastDataSignature="";
 var $=function(id){return document.getElementById(id)};
 function e(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function money(n){return n==null||!isFinite(Number(n))?"—":Number(n).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
@@ -131,18 +132,57 @@ function detail(id){
 }
 function closeDetail(){$("drawer").hidden=true;document.body.style.overflow="";if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 function tvRow(r,isAgenda){return '<div class="tvrow"><div><b>'+e(r.cidade)+' / '+e(r.uf)+'</b><div class="small">Edital '+e(r.edital)+'</div></div><div class="small">'+e(isAgenda?r.objeto:statusLine(r.situacao))+'</div><strong>'+(isAgenda?e(shortday(r.data)+(r.hora?" · "+r.hora:"")):compact(r.lance))+'</strong></div>'}
-function renderTV(){
- var w=won(),f=formal(),all=commercial(),u=upcoming();
- $("tvTotal").textContent=money(sum(w,"lance")+sum(f,"lance"));$("tvWon").textContent=money(sum(w,"lance"));$("tvFormal").textContent=money(sum(f,"lance"));
- all.sort(function(a,b){return (Number(b.lance)||0)-(Number(a.lance)||0)});
- $("tvContractRows").innerHTML=all.slice(0,5).map(function(r){return tvRow(r,false)}).join("")||'<p class="empty">Nenhum resultado documentado.</p>';
- $("tvAgendaRows").innerHTML=u.slice(0,5).map(function(r){return tvRow(r,true)}).join("")||'<p class="empty">Nenhuma sessão futura confirmada.</p>';
- $("tvDate").textContent=new Date().toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"long",year:"numeric"});
+function tvProcessRow(r){return '<div class="tvrow"><div><b>'+e(r.cidade)+' / '+e(r.uf)+'</b><div class="small">Edital '+e(r.edital)+' · '+e(r.etapa)+'</div></div><div class="small">'+e(r.objeto)+'</div><strong>'+compact(r.lance!=null?r.lance:r.valor_estimado)+'</strong></div>'}
+function tvPageRows(list,page,size,renderer,empty){
+ var start=page*size;
+ return list.slice(start,start+size).map(renderer).join("")||'<p class="empty">'+e(empty)+'</p>';
 }
-function setSlide(n){slide=(n+3)%3;for(var i=0;i<3;i++)$("slide"+i).className="slide"+(i===slide?" active":"");var p=$("tvProgress").children;for(var k=0;k<p.length;k++)p[k].className=k===slide?"current":"";$("tvFooter").textContent="Tela "+(slide+1)+" de 3 · "+(paused?"apresentação pausada":"troca automática a cada 12 segundos")}
+function buildTVFlow(){
+ var contracts=commercial().sort(function(a,b){return (Number(b.lance)||0)-(Number(a.lance)||0)});
+ var future=upcoming();
+ var all=ACTIVE.slice().sort(function(a,b){
+  var order={"Vencida":0,"Em andamento":1,"A disputar":2,"Suspensa":3,"Não vencida":4};
+  var da=order[a.etapa]===undefined?5:order[a.etapa],db=order[b.etapa]===undefined?5:order[b.etapa];
+  return da-db||String(a.cidade||"").localeCompare(String(b.cidade||""),"pt-BR")||String(a.n).localeCompare(String(b.n));
+ });
+ tvLists={contracts:contracts,future:future,all:all};
+ tvFlow=[{kind:"summary",page:0}];
+ [["contracts",4],["future",5],["all",5]].forEach(function(def){
+  var count=Math.max(1,Math.ceil(tvLists[def[0]].length/def[1]));
+  for(var i=0;i<count;i++)tvFlow.push({kind:def[0],page:i});
+ });
+}
+function renderTV(){
+ var w=won(),f=formal();
+ $("tvTotal").textContent=money(sum(w,"lance")+sum(f,"lance"));
+ $("tvWon").textContent=money(sum(w,"lance"));
+ $("tvFormal").textContent=money(sum(f,"lance"));
+ buildTVFlow();
+ $("tvDate").textContent=new Date().toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"long",year:"numeric"});
+ $("tvDataSync").textContent=version?"Banco atualizado em "+new Date(version).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"Data do banco não informada";
+ setSlide(slide);
+}
+function setSlide(n){
+ if(!tvFlow.length)buildTVFlow();
+ slide=((n%tvFlow.length)+tvFlow.length)%tvFlow.length;
+ var item=tvFlow[slide],view=item.kind==="summary"?0:item.kind==="contracts"?1:item.kind==="future"?2:3;
+ for(var i=0;i<4;i++)$("slide"+i).className="slide"+(i===view?" active":"");
+ if(view===1){
+  $("tvContractRows").innerHTML=tvPageRows(tvLists.contracts,item.page,4,function(r){return tvRow(r,false)},"Nenhum contrato documentado.");
+  $("tvContractPage").textContent="Contratos · página "+(item.page+1)+" de "+Math.max(1,Math.ceil(tvLists.contracts.length/4))+" · "+tvLists.contracts.length+" processos";
+ }else if(view===2){
+  $("tvAgendaRows").innerHTML=tvPageRows(tvLists.future,item.page,5,function(r){return tvRow(r,true)},"Nenhuma sessão futura confirmada.");
+  $("tvAgendaPage").textContent="Agenda · página "+(item.page+1)+" de "+Math.max(1,Math.ceil(tvLists.future.length/5))+" · "+tvLists.future.length+" sessões";
+ }else if(view===3){
+  $("tvProcessRows").innerHTML=tvPageRows(tvLists.all,item.page,5,tvProcessRow,"Nenhum processo ativo.");
+  $("tvProcessPage").textContent="Carteira ativa · página "+(item.page+1)+" de "+Math.max(1,Math.ceil(tvLists.all.length/5))+" · "+tvLists.all.length+" processos";
+ }
+ $("tvProgress").textContent="TELA "+(slide+1)+" / "+tvFlow.length+"  ·  "+(paused?"PAUSADO":"AUTOMÁTICO");
+ $("tvFooter").textContent="Exibição contínua · "+(paused?"pausada":"avança a cada 12 s")+" · banco consultado a cada 2 min";
+}
 function tvTime(){$("tvClock").textContent=new Date().toLocaleTimeString("pt-BR",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit"})}
 function startTimer(){if(interval)clearInterval(interval);interval=setInterval(function(){if(TV&&!paused)setSlide(slide+1)},12000)}
-function showTV(){TV=true;paused=false;$("tvPause").textContent="Pausar";renderTV();setSlide(0);tvTime();$("tv").hidden=false;document.body.style.overflow="hidden";startTimer();if($("tv").requestFullscreen){try{var p=$("tv").requestFullscreen();if(p&&p.catch)p.catch(function(){})}catch(ex){}}}
+function showTV(){TV=true;paused=false;slide=0;$("tvPause").textContent="Pausar";$("tv").hidden=false;document.body.style.overflow="hidden";renderTV();tvTime();startTimer();if($("tv").requestFullscreen){try{var p=$("tv").requestFullscreen();if(p&&p.catch)p.catch(function(){})}catch(ex){}}}
 function exitTV(){TV=false;$("tv").hidden=true;document.body.style.overflow="";if(interval){clearInterval(interval);interval=null}if(document.fullscreenElement&&document.exitFullscreen){var p=document.exitFullscreen();if(p&&p.catch)p.catch(function(){})}}
 function render(){renderOverview();if(VIEW==="contracts")renderContracts();if(VIEW==="processes")renderProcesses();if(TV)renderTV()}
 function load(initial){
@@ -150,11 +190,24 @@ function load(initial){
  fetch("dados.json?t="+Date.now(),{cache:"no-store"}).then(function(res){if(!res.ok)throw new Error("HTTP "+res.status);return res.json()}).then(function(data){
   if(!data||!Array.isArray(data.licitacoes))throw new Error("Formato do banco inválido");
   var seen={};data.licitacoes.forEach(function(r){if(!r.n||seen[r.n])throw new Error("Identificador duplicado ou ausente");seen[r.n]=true});
+  var nextSignature=JSON.stringify(data.licitacoes);
+  var changed=nextSignature!==lastDataSignature;
+  var currentItem=tvFlow[slide]||null;
   RAW=data.licitacoes;ACTIVE=RAW.filter(function(r){return r.excluido_painel!==true});version=data.atualizado_em||"";
+  lastDataSignature=nextSignature;
   $("updated").textContent=version?new Date(version).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}):"Data não informada";
   $("syncBadge").innerHTML='<span class="statusdot"></span> Dados carregados';$("state").hidden=true;
-  render();
- }).catch(function(err){$("syncBadge").textContent="Falha de atualização";$("state").textContent="Não foi possível carregar o banco de dados: "+String(err.message||err)+". Os números anteriores, quando existentes, permanecem apenas para consulta."; $("state").hidden=false;});
+  if(changed||initial){
+    render();
+    if(TV&&currentItem){
+      var equivalent=tvFlow.findIndex(function(x){return x.kind===currentItem.kind&&x.page===currentItem.page});
+      if(equivalent>=0)setSlide(equivalent);
+    }
+  }else if(TV){
+    $("tvDataSync").textContent="Banco conferido às "+new Date().toLocaleTimeString("pt-BR",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit"})+" · sem mudanças";
+  }
+ }).catch(function(err){
+  if(TV){$("tvDataSync").textContent="Sem conexão · exibindo última versão conferida";}$("syncBadge").textContent="Falha de atualização";$("state").textContent="Não foi possível carregar o banco de dados: "+String(err.message||err)+". Os números anteriores, quando existentes, permanecem apenas para consulta."; $("state").hidden=false;});
 }
 Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(b){b.addEventListener("click",function(){setView(b.getAttribute("data-view"))})});
 document.addEventListener("click",function(ev){
