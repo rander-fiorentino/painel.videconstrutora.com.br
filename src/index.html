@@ -364,6 +364,16 @@ return {clock:clock,future:future,agenda:agenda,phase:phase};
     </div>
   </section>
 
+    <section class="card" id="carteiraComercial" style="margin:clamp(14px,1.4vw,26px) 0">
+    <h2>Carteira comercial da VIDE</h2>
+    <p class="sub">Valores dos lances da VIDE. Separa as contratações comprovadas das propostas com instrumento em formalização; estes valores não são sinônimo de receita recebida ou homologação integral.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:clamp(20px,3vw,58px);margin-top:16px">
+      <div><p class="sub">Vencidas e contratação documentada</p><strong id="valorVencidasContratos" style="font:600 clamp(27px,3vw,48px)/1.2 var(--serif);color:var(--venc)">—</strong></div>
+      <div><p class="sub">Instrumentos encaminhados, formalização pendente</p><strong id="valorFormalizacao" style="font:600 clamp(27px,3vw,48px)/1.2 var(--serif);color:var(--gold)">—</strong></div>
+      <div><p class="sub">Total em contratação e formalização</p><strong id="valorCarteiraComercial" style="font:600 clamp(30px,3.3vw,54px)/1.2 var(--serif);color:var(--cream)">—</strong></div>
+    </div>
+    <p class="sub" style="margin-top:12px">Atenção: lotes 06 e 07 de Taciba (R$ 2.122.000,00) não estão incluídos: pedido de liberação consensual pendente de decisão.</p>
+  </section>
   <section class="row2">
     <div class="card">
       <h2>Próximas disputas</h2>
@@ -712,6 +722,15 @@ const kp=[
   {k:'Suspensa',t:'Suspensas / revogadas',n:G[4].rows.length,v:curto(sum(G[4].rows,'valor_estimado')),p:'Suspensões podem ser retomadas; revogações encerram o certame.',c:'var(--susp)'}
 ];
 document.getElementById('kpis').innerHTML=kp.map(k=>`<div class="kpi" data-k="${esc(k.k)}" tabindex="0" role="button" aria-label="Filtrar lista: ${esc(k.t)}" style="--c:${k.c}"><h3>${esc(k.t)}</h3><div class="n">${k.n}</div><div class="v">${esc(k.v)}</div><p>${esc(k.p)}</p></div>`).join('');
+
+/* Conciliação financeira: IDs com instrumento encaminhado, ainda não classificados como Vencida. Sem dupla contagem. */
+var carteiraFormalizacaoIds = ['19', '75', '84', '108'];
+var carteiraFormalizacao = DATA.filter(function(r){ return carteiraFormalizacaoIds.indexOf(String(r.n)) !== -1 && r.etapa === 'Em andamento'; });
+var totalVencidasContratos = sum(DATA.filter(function(r){return r.etapa === 'Vencida';}), 'lance');
+var totalFormalizacao = sum(carteiraFormalizacao, 'lance');
+document.getElementById('valorVencidasContratos').textContent = brl(totalVencidasContratos);
+document.getElementById('valorFormalizacao').textContent = brl(totalFormalizacao);
+document.getElementById('valorCarteiraComercial').textContent = brl(totalVencidasContratos + totalFormalizacao);
 
 /* taxa */
 const decid=gV.length+G[3].rows.length;
