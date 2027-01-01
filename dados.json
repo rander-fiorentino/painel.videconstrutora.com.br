@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-25T17:00:00-03:00",
+  "atualizado_em": "2027-01-01T12:15:00-03:00",
   "fonte": "PDF licitações_Vide de 30/11/2026",
   "licitacoes": [
     {
@@ -916,9 +916,9 @@
       "valor_estimado": 284707.3,
       "desconto_pct": null,
       "lance": null,
-      "situacao": "Proposta registrada conforme histórico BLL; sessão prevista em 28/12/2026 às 09h30; resultado não ocorrido",
-      "obs": "Processo 310/2026; lote 1; proposta registrada R$ 284.707,00 (resumo BLL de 26/11/2026); resultado não confirmado. 18/12/2026: painel registra histórico de proposta no resumo BLL, mas comprovação independente de envio pela VIDE permanece pendente; não confundir valor de proposta de R$284.707,00 com lance vencedor.",
-      "etapa": "A disputar"
+      "situacao": "Sessão de 28/12 transcorrida; plataforma BLL abriu manifestação de recursos em 30/12/2026; resultado e classificação da VIDE não confirmados",
+      "obs": "Processo 310/2026; lote 1; proposta registrada R$ 284.707,00 (resumo BLL de 26/11/2026); resultado não confirmado. 18/12/2026: painel registra histórico de proposta no resumo BLL, mas comprovação independente de envio pela VIDE permanece pendente; não confundir valor de proposta de R$284.707,00 com lance vencedor. 01/01/2027: e-mail original da plataforma BLL em 30/12/2026 08h39 (-03:00) informa abertura da manifestação de recursos de um ou mais lotes do processo 08/2026 do Município Iporanga. Comprova avanço posterior à sessão, SEM informar empresa vencedora, recurso protocolado pela VIDE ou decisão. Fonte Gmail ID 1a2c6bfe95385c8b.",
+      "etapa": "Em andamento"
     },
     {
       "n": "50",
@@ -1348,8 +1348,8 @@
       "valor_estimado": 1816400,
       "desconto_pct": 38.53,
       "lance": 1116500,
-      "situacao": "Habilitada; lance aceito, homologação pendente",
-      "obs": "Prefeitura Municipal; processo 118/2026; lote 06; proposta comercial datada de 04/12/2026 no valor de R$ 1.116.500,00. Fonte: Proposta Comercial Lote 06.pdf; histórico da sessão de 04/12. Conferência 05/12/2026. Chat oficial da sala de disputa, exportado em 04/12/2026: início da fase de lances do lote às 10h04min01s (não corresponde ao horário de abertura da sessão). Fonte: chat-118_2026 (1).docx; conferência 06/12/2026. 08/12/2026: VIDE informou vitória e negociação finalizada; homologação não confirmada. 11/12/2026: edital original (Edital_completo.pdf, abertura) confirma sessão de 04/12 às 08h30; orçamento sigiloso. Apresentação Taciba.pdf confirma lances aceitos, sem homologação ou contratação confirmadas. 14/12/2026: valor de referência recuperado de Dossiê Probatório Taciba.pdf, fl. 23, mensagem do sistema de 04/12/2026. Não corresponde a valor homologado. 14/12/2026: conferência do Dossiê Probatório Taciba, transcrição do sistema Licitar Digital de 10/12/2026 às 14:07:14, confirma habilitação da VIDE nos lotes 06 e 07. Homologação não comprovada.",
+      "situacao": "Ata de Registro de Preços 35.3/2026 encaminhada para assinatura; VIDE pediu liberação consensual dos lotes 06/07 em 30/12; deferimento e penalidades ainda não decididos",
+      "obs": "Prefeitura Municipal; processo 118/2026; lote 06; proposta comercial datada de 04/12/2026 no valor de R$ 1.116.500,00. Fonte: Proposta Comercial Lote 06.pdf; histórico da sessão de 04/12. Conferência 05/12/2026. Chat oficial da sala de disputa, exportado em 04/12/2026: início da fase de lances do lote às 10h04min01s (não corresponde ao horário de abertura da sessão). Fonte: chat-118_2026 (1).docx; conferência 06/12/2026. 08/12/2026: VIDE informou vitória e negociação finalizada; homologação não confirmada. 11/12/2026: edital original (Edital_completo.pdf, abertura) confirma sessão de 04/12 às 08h30; orçamento sigiloso. Apresentação Taciba.pdf confirma lances aceitos, sem homologação ou contratação confirmadas. 14/12/2026: valor de referência recuperado de Dossiê Probatório Taciba.pdf, fl. 23, mensagem do sistema de 04/12/2026. Não corresponde a valor homologado. 14/12/2026: conferência do Dossiê Probatório Taciba, transcrição do sistema Licitar Digital de 10/12/2026 às 14:07:14, confirma habilitação da VIDE nos lotes 06 e 07. Homologação não comprovada. 01/01/2027: Município de Taciba solicitou assinatura do documento 60.237/2026 em 29/12/2026 (comunicação 1Doc), vinculado à Ata de Registro de Preços 35.3/2026, PE 50/2026. VIDE respondeu em 30/12 solicitando expressamente liberação consensual dos lotes 06 e 07 sem penalidades, alegando inviabilidade comercial; pedido NÃO equivale à aceitação da desistência pela Administração. Fontes: Gmail IDs 1a2c769e5a1da1ac e 1a2c69c5bc6d3846. Sem assinatura bilateral da ARP comprovada.",
       "etapa": "Em andamento"
     },
     {
@@ -1366,8 +1366,8 @@
       "valor_estimado": 1588000,
       "desconto_pct": 36.68,
       "lance": 1005500,
-      "situacao": "Habilitada; lance aceito, homologação pendente",
-      "obs": "Prefeitura Municipal; processo 118/2026; lote 07; planilha de preços de 04/12/2026 registra valor inicial de R$ 1.735.500,00 e final de R$ 1.005.500,00. Fonte: Planilha de Preços Taciba.xlsx. Conferência 05/12/2026. Chat oficial da sala de disputa, exportado em 04/12/2026: início da fase de lances do lote às 10h07min29s (não corresponde ao horário de abertura da sessão). Fonte: chat-118_2026 (1).docx; conferência 06/12/2026. 08/12/2026: VIDE informou vitória e negociação finalizada; homologação não confirmada. 11/12/2026: edital original (Edital_completo.pdf, abertura) confirma sessão de 04/12 às 08h30; orçamento sigiloso. Apresentação Taciba.pdf confirma lances aceitos, sem homologação ou contratação confirmadas. 14/12/2026: valor de referência recuperado de Dossiê Probatório Taciba.pdf, fl. 23, mensagem do sistema de 04/12/2026. Não corresponde a valor homologado. 14/12/2026: conferência do Dossiê Probatório Taciba, transcrição do sistema Licitar Digital de 10/12/2026 às 14:07:14, confirma habilitação da VIDE nos lotes 06 e 07. Homologação não comprovada.",
+      "situacao": "Ata de Registro de Preços 35.3/2026 encaminhada para assinatura; VIDE pediu liberação consensual dos lotes 06/07 em 30/12; deferimento e penalidades ainda não decididos",
+      "obs": "Prefeitura Municipal; processo 118/2026; lote 07; planilha de preços de 04/12/2026 registra valor inicial de R$ 1.735.500,00 e final de R$ 1.005.500,00. Fonte: Planilha de Preços Taciba.xlsx. Conferência 05/12/2026. Chat oficial da sala de disputa, exportado em 04/12/2026: início da fase de lances do lote às 10h07min29s (não corresponde ao horário de abertura da sessão). Fonte: chat-118_2026 (1).docx; conferência 06/12/2026. 08/12/2026: VIDE informou vitória e negociação finalizada; homologação não confirmada. 11/12/2026: edital original (Edital_completo.pdf, abertura) confirma sessão de 04/12 às 08h30; orçamento sigiloso. Apresentação Taciba.pdf confirma lances aceitos, sem homologação ou contratação confirmadas. 14/12/2026: valor de referência recuperado de Dossiê Probatório Taciba.pdf, fl. 23, mensagem do sistema de 04/12/2026. Não corresponde a valor homologado. 14/12/2026: conferência do Dossiê Probatório Taciba, transcrição do sistema Licitar Digital de 10/12/2026 às 14:07:14, confirma habilitação da VIDE nos lotes 06 e 07. Homologação não comprovada. 01/01/2027: Município de Taciba solicitou assinatura do documento 60.237/2026 em 29/12/2026 (comunicação 1Doc), vinculado à Ata de Registro de Preços 35.3/2026, PE 50/2026. VIDE respondeu em 30/12 solicitando expressamente liberação consensual dos lotes 06 e 07 sem penalidades, alegando inviabilidade comercial; pedido NÃO equivale à aceitação da desistência pela Administração. Fontes: Gmail IDs 1a2c769e5a1da1ac e 1a2c69c5bc6d3846. Sem assinatura bilateral da ARP comprovada.",
       "etapa": "Em andamento"
     },
     {
@@ -1798,8 +1798,8 @@
       "valor_estimado": 596575,
       "desconto_pct": null,
       "lance": null,
-      "situacao": "Fase recursal; contrarrazões da concorrente apresentadas; decisão pendente",
-      "obs": "Processo 118/2026. Dossiê Probatório Taciba.pdf, fl. 28, registra intenção da VIDE em 11/12/2026. Minutas recursais de 12/12 indicam prazo de razões 16/12/2026 às 23h59 e contrarrazões 21/12/2026 às 23h59. Protocolo das razões não comprovado. Conferência 13/12/2026. 14/12/2026: valor de referência recuperado de Recurso Administrativo Norte.pdf, fl. 4 (orçamento divulgado, fonte secundária). Não corresponde a valor homologado. 17/12/2026: Edital_completo.pdf, pp. 16, 69, identifica o grupo 1 do PE 50/2026, PA 118/2026. Notificação original Licitar Digital de 15/12/2026 às 19h54 confirma razões recursais apresentadas pela VIDE no processo 118/2026; a notificação não individualiza os lotes ou comprova decisão. Mantida pendência de protocolo individual. 21/12/2026 às 15h32: Licitar Digital comunicou contrarrazões da concorrente referentes aos lotes 01 a 04 do PE 50/2026, processo 118/2026, e manifestação referente aos lotes 09 a 16. Julgamento pendente.",
+      "situacao": "Fase recursal; contrarrazões da concorrente registradas em 29/12; julgamento definitivo não verificado",
+      "obs": "Processo 118/2026. Dossiê Probatório Taciba.pdf, fl. 28, registra intenção da VIDE em 11/12/2026. Minutas recursais de 12/12 indicam prazo de razões 16/12/2026 às 23h59 e contrarrazões 21/12/2026 às 23h59. Protocolo das razões não comprovado. Conferência 13/12/2026. 14/12/2026: valor de referência recuperado de Recurso Administrativo Norte.pdf, fl. 4 (orçamento divulgado, fonte secundária). Não corresponde a valor homologado. 17/12/2026: Edital_completo.pdf, pp. 16, 69, identifica o grupo 1 do PE 50/2026, PA 118/2026. Notificação original Licitar Digital de 15/12/2026 às 19h54 confirma razões recursais apresentadas pela VIDE no processo 118/2026; a notificação não individualiza os lotes ou comprova decisão. Mantida pendência de protocolo individual. 21/12/2026 às 15h32: Licitar Digital comunicou contrarrazões da concorrente referentes aos lotes 01 a 04 do PE 50/2026, processo 118/2026, e manifestação referente aos lotes 09 a 16. Julgamento pendente. 01/01/2027: alerta Licitar Digital enviado em 29/12/2026 às 10h30 (-03:00) confirma manifestações de contrarrazões da empresa NORTE MATERIAIS PARA CONSTRUCAO LTDA relativas aos lotes 01 a 04 e à autotutela dos lotes 09 a 16 no PE 50/2026, processo 118/2026 Taciba. Notificação contém respostas e anexos, mas eventual decisão no corpo do histórico não foi conferida em seu inteiro teor, de modo que NÃO se afirma provimento ou indeferimento. Gmail ID 1a2c1fe5c4fa7980.",
       "etapa": "Em andamento"
     },
     {
@@ -1816,8 +1816,8 @@
       "valor_estimado": 166821,
       "desconto_pct": null,
       "lance": null,
-      "situacao": "Fase recursal; contrarrazões da concorrente apresentadas; decisão pendente",
-      "obs": "Processo 118/2026. Dossiê Probatório Taciba.pdf, fl. 28, registra intenção da VIDE em 11/12/2026. Minutas recursais de 12/12 indicam prazo de razões 16/12/2026 às 23h59 e contrarrazões 21/12/2026 às 23h59. Protocolo das razões não comprovado. Conferência 13/12/2026. 13/12/2026: valor de referência divulgado pelo sistema Licitar Digital em 04/12/2026, Dossiê Probatório Taciba.pdf, fl. 23; não corresponde a lance da VIDE. 17/12/2026: Edital_completo.pdf, pp. 16, 70, identifica o grupo 2 do PE 50/2026, PA 118/2026. Notificação original Licitar Digital de 15/12/2026 às 19h54 confirma razões recursais apresentadas pela VIDE no processo 118/2026; a notificação não individualiza os lotes ou comprova decisão. Mantida pendência de protocolo individual. 21/12/2026 às 15h32: Licitar Digital comunicou contrarrazões da concorrente referentes aos lotes 01 a 04 do PE 50/2026, processo 118/2026, e manifestação referente aos lotes 09 a 16. Julgamento pendente.",
+      "situacao": "Fase recursal; contrarrazões da concorrente registradas em 29/12; julgamento definitivo não verificado",
+      "obs": "Processo 118/2026. Dossiê Probatório Taciba.pdf, fl. 28, registra intenção da VIDE em 11/12/2026. Minutas recursais de 12/12 indicam prazo de razões 16/12/2026 às 23h59 e contrarrazões 21/12/2026 às 23h59. Protocolo das razões não comprovado. Conferência 13/12/2026. 13/12/2026: valor de referência divulgado pelo sistema Licitar Digital em 04/12/2026, Dossiê Probatório Taciba.pdf, fl. 23; não corresponde a lance da VIDE. 17/12/2026: Edital_completo.pdf, pp. 16, 70, identifica o grupo 2 do PE 50/2026, PA 118/2026. Notificação original Licitar Digital de 15/12/2026 às 19h54 confirma razões recursais apresentadas pela VIDE no processo 118/2026; a notificação não individualiza os lotes ou comprova decisão. Mantida pendência de protocolo individual. 21/12/2026 às 15h32: Licitar Digital comunicou contrarrazões da concorrente referentes aos lotes 01 a 04 do PE 50/2026, processo 118/2026, e manifestação referente aos lotes 09 a 16. Julgamento pendente. 01/01/2027: alerta Licitar Digital enviado em 29/12/2026 às 10h30 (-03:00) confirma manifestações de contrarrazões da empresa NORTE MATERIAIS PARA CONSTRUCAO LTDA relativas aos lotes 01 a 04 e à autotutela dos lotes 09 a 16 no PE 50/2026, processo 118/2026 Taciba. Notificação contém respostas e anexos, mas eventual decisão no corpo do histórico não foi conferida em seu inteiro teor, de modo que NÃO se afirma provimento ou indeferimento. Gmail ID 1a2c1fe5c4fa7980.",
       "etapa": "Em andamento"
     },
     {
@@ -1834,8 +1834,8 @@
       "valor_estimado": 99517,
       "desconto_pct": null,
       "lance": null,
-      "situacao": "Fase recursal; contrarrazões da concorrente apresentadas; decisão pendente",
-      "obs": "Processo 118/2026. Dossiê Probatório Taciba.pdf, fl. 28, registra intenção da VIDE em 11/12/2026. Minutas recursais de 12/12 indicam prazo de razões 16/12/2026 às 23h59 e contrarrazões 21/12/2026 às 23h59. Protocolo das razões não comprovado. Conferência 13/12/2026. 13/12/2026: valor de referência divulgado pelo sistema Licitar Digital em 04/12/2026, Dossiê Probatório Taciba.pdf, fl. 23; não corresponde a lance da VIDE. 17/12/2026: Edital_completo.pdf, pp. 17, 71, identifica o grupo 3 do PE 50/2026, PA 118/2026. Notificação original Licitar Digital de 15/12/2026 às 19h54 confirma razões recursais apresentadas pela VIDE no processo 118/2026; a notificação não individualiza os lotes ou comprova decisão. Mantida pendência de protocolo individual. 21/12/2026 às 15h32: Licitar Digital comunicou contrarrazões da concorrente referentes aos lotes 01 a 04 do PE 50/2026, processo 118/2026, e manifestação referente aos lotes 09 a 16. Julgamento pendente.",
+      "situacao": "Fase recursal; contrarrazões da concorrente registradas em 29/12; julgamento definitivo não verificado",
+      "obs": "Processo 118/2026. Dossiê Probatório Taciba.pdf, fl. 28, registra intenção da VIDE em 11/12/2026. Minutas recursais de 12/12 indicam prazo de razões 16/12/2026 às 23h59 e contrarrazões 21/12/2026 às 23h59. Protocolo das razões não comprovado. Conferência 13/12/2026. 13/12/2026: valor de referência divulgado pelo sistema Licitar Digital em 04/12/2026, Dossiê Probatório Taciba.pdf, fl. 23; não corresponde a lance da VIDE. 17/12/2026: Edital_completo.pdf, pp. 17, 71, identifica o grupo 3 do PE 50/2026, PA 118/2026. Notificação original Licitar Digital de 15/12/2026 às 19h54 confirma razões recursais apresentadas pela VIDE no processo 118/2026; a notificação não individualiza os lotes ou comprova decisão. Mantida pendência de protocolo individual. 21/12/2026 às 15h32: Licitar Digital comunicou contrarrazões da concorrente referentes aos lotes 01 a 04 do PE 50/2026, processo 118/2026, e manifestação referente aos lotes 09 a 16. Julgamento pendente. 01/01/2027: alerta Licitar Digital enviado em 29/12/2026 às 10h30 (-03:00) confirma manifestações de contrarrazões da empresa NORTE MATERIAIS PARA CONSTRUCAO LTDA relativas aos lotes 01 a 04 e à autotutela dos lotes 09 a 16 no PE 50/2026, processo 118/2026 Taciba. Notificação contém respostas e anexos, mas eventual decisão no corpo do histórico não foi conferida em seu inteiro teor, de modo que NÃO se afirma provimento ou indeferimento. Gmail ID 1a2c1fe5c4fa7980.",
       "etapa": "Em andamento"
     },
     {
@@ -1852,8 +1852,8 @@
       "valor_estimado": 231861.4,
       "desconto_pct": null,
       "lance": null,
-      "situacao": "Fase recursal; contrarrazões da concorrente apresentadas; decisão pendente",
-      "obs": "Processo 118/2026. Dossiê Probatório Taciba.pdf, fl. 28, registra intenção da VIDE em 11/12/2026. Minutas recursais de 12/12 indicam prazo de razões 16/12/2026 às 23h59 e contrarrazões 21/12/2026 às 23h59. Protocolo das razões não comprovado. Conferência 13/12/2026. 13/12/2026: valor de referência divulgado pelo sistema Licitar Digital em 04/12/2026, Dossiê Probatório Taciba.pdf, fl. 23; não corresponde a lance da VIDE. 17/12/2026: Edital_completo.pdf, pp. 18, 72, identifica o grupo 4 do PE 50/2026, PA 118/2026. Notificação original Licitar Digital de 15/12/2026 às 19h54 confirma razões recursais apresentadas pela VIDE no processo 118/2026; a notificação não individualiza os lotes ou comprova decisão. Mantida pendência de protocolo individual. 21/12/2026 às 15h32: Licitar Digital comunicou contrarrazões da concorrente referentes aos lotes 01 a 04 do PE 50/2026, processo 118/2026, e manifestação referente aos lotes 09 a 16. Julgamento pendente.",
+      "situacao": "Fase recursal; contrarrazões da concorrente registradas em 29/12; julgamento definitivo não verificado",
+      "obs": "Processo 118/2026. Dossiê Probatório Taciba.pdf, fl. 28, registra intenção da VIDE em 11/12/2026. Minutas recursais de 12/12 indicam prazo de razões 16/12/2026 às 23h59 e contrarrazões 21/12/2026 às 23h59. Protocolo das razões não comprovado. Conferência 13/12/2026. 13/12/2026: valor de referência divulgado pelo sistema Licitar Digital em 04/12/2026, Dossiê Probatório Taciba.pdf, fl. 23; não corresponde a lance da VIDE. 17/12/2026: Edital_completo.pdf, pp. 18, 72, identifica o grupo 4 do PE 50/2026, PA 118/2026. Notificação original Licitar Digital de 15/12/2026 às 19h54 confirma razões recursais apresentadas pela VIDE no processo 118/2026; a notificação não individualiza os lotes ou comprova decisão. Mantida pendência de protocolo individual. 21/12/2026 às 15h32: Licitar Digital comunicou contrarrazões da concorrente referentes aos lotes 01 a 04 do PE 50/2026, processo 118/2026, e manifestação referente aos lotes 09 a 16. Julgamento pendente. 01/01/2027: alerta Licitar Digital enviado em 29/12/2026 às 10h30 (-03:00) confirma manifestações de contrarrazões da empresa NORTE MATERIAIS PARA CONSTRUCAO LTDA relativas aos lotes 01 a 04 e à autotutela dos lotes 09 a 16 no PE 50/2026, processo 118/2026 Taciba. Notificação contém respostas e anexos, mas eventual decisão no corpo do histórico não foi conferida em seu inteiro teor, de modo que NÃO se afirma provimento ou indeferimento. Gmail ID 1a2c1fe5c4fa7980.",
       "etapa": "Em andamento"
     },
     {
@@ -2065,8 +2065,8 @@
       "modalidade": "Pregão eletrônico",
       "objeto": "Instalação de duas coberturas metálicas para pedestres no IFSP",
       "valor_estimado": 316262.44,
-      "situacao": "Primeiro lugar relatado pela VIDE; diligência de exequibilidade; julgamento pendente",
-      "obs": "IFSP Campus Presidente Epitácio; UASG 158584; processo 23440.002096.2026-12; item único. Fontes: Edital(20261217-164711).pdf e Anexos do TR. Auditoria solicitada pela VIDE em 17/12/2026. 23/12/2026: proposta readequada e memorial de exequibilidade da VIDE registram lance final de R$ 247.000,00, desconto de 21,90%, primeiro lugar e diligência. Envio, aceitação, habilitação e homologação não confirmados. Fonte: Proposta Comercial Readequada e Memorial de Exequibilidade de 23/12.",
+      "situacao": "Contrato 33584/2026 encaminhado pelo IFSP e devolvido assinado pela VIDE em 30/12/2026; assinatura do órgão, O.S. e início físico não confirmados",
+      "obs": "IFSP Campus Presidente Epitácio; UASG 158584; processo 23440.002096.2026-12; item único. Fontes: Edital(20261217-164711).pdf e Anexos do TR. Auditoria solicitada pela VIDE em 17/12/2026. 23/12/2026: proposta readequada e memorial de exequibilidade da VIDE registram lance final de R$ 247.000,00, desconto de 21,90%, primeiro lugar e diligência. Envio, aceitação, habilitação e homologação não confirmados. Fonte: Proposta Comercial Readequada e Memorial de Exequibilidade de 23/12. 01/01/2027: e-mail IFSP de 30/12/2026 06h13 (Brasília) enviou contrato 33584/2026 de coberturas; VIDE respondeu em 30/12 às 14h21 confirmando 'segue contrato assinado', com anexo Contrato_PE38-2026_VIDE_assin_assinado_assinado_assinado.pdf. Fontes Gmail IDs 1a2c63a663089ebd e 1a2c7f8aa09c60ce. Não afirmar assinatura do IFSP nem Ordem de Serviço apenas com o retorno da via pela VIDE; lance R$247.000 e homologação formal pendentes de ato independente.",
       "garantia": "",
       "desconto_pct": 21.9,
       "lance": 247000,
@@ -2329,17 +2329,17 @@
       "cidade": "Águas de Santa Bárbara",
       "uf": "SP",
       "edital": "06/2026",
-      "data": "2026-12-28",
-      "hora": "09:30",
+      "data": "2027-01-04",
+      "hora": "10:00",
       "plataforma": "BLL",
       "objeto": "Reforma da quadra poliesportiva da EMEF Paulo Aparecido Silvério",
       "valor_estimado": 209196.28,
-      "obs": "Prefeitura Municipal; edital 82/2026, PA 98/2026, capa e Anexo XVII. Habilitação prévia; documentos e propostas até 09h00. Proposta comercial preparada em 24/12; envio não comprovado.",
+      "obs": "Prefeitura Municipal; edital 82/2026, PA 98/2026, capa e Anexo XVII. Habilitação prévia; documentos e propostas até 09h00. Proposta comercial preparada em 24/12; envio não comprovado. 01/01/2027: notificações originais BLL 'Definição de datas' de 30/12/2026 10h13 e 11h03 BRT, processo 82/2026, Município Águas de Santa Bárbara, confirmam início da disputa REMARCADO para 04/01/2027 10h00 (-03:00); fim da habilitação prévia em 28/12/2026 às 09h00. Notificação anterior de 29/12 anunciara 30/12 09h30, posteriormente substituída. Fonte: Gmail IDs 1a2c71538c85b91d, 1a2c7435b6cfa914. Habilitação da VIDE e eventual intenção recursal individual não confirmadas.",
       "garantia": "",
       "modalidade": "Concorrência eletrônica",
       "desconto_pct": null,
       "lance": null,
-      "situacao": "Em preparação; envio de proposta não confirmado",
+      "situacao": "Disputa remarcada pela BLL para 04/01/2027 às 10h; habilitação prévia encerrada e resultado ainda não confirmado",
       "etapa": "A disputar"
     },
     {
@@ -2351,8 +2351,8 @@
       "hora": "08:30",
       "plataforma": "Portal próprio",
       "objeto": "Reforma da praça no Conjunto Habitacional Nossa Senhora da Vitória",
-      "valor_estimado": null,
-      "obs": "Prefeitura Municipal; PA 89/2026, edital CE 08/2026, capa e item 1.1. Análise solicitada em 24/12; valor estimado e envio não confirmados.",
+      "valor_estimado": 486953.03,
+      "obs": "Prefeitura Municipal; PA 89/2026, edital CE 08/2026, capa e item 1.1. Análise solicitada em 24/12; valor estimado e envio não confirmados. 01/01/2027: orçamento oficial publicado no cadastro PNCP 46211694000107-1-000004/2026, item único R$ 486.953,03, CE 08/2026 Ibirarema/SP. Espelhos PNCP: https://brlicitar.com.br/editais/7c77cfd2-971c-4359-8069-c8bf75139b7c e https://olhonalicitacao.com.br/licitacao/46211694000107-2026-4 . Propostas até 08/01/2027 às 09h, que não deve ser confundido com início de disputa; hora 08h30 existente continua sujeita a conferência do edital e da plataforma. Envio pela VIDE não confirmado.",
       "garantia": "",
       "modalidade": "Concorrência eletrônica",
       "desconto_pct": null,
@@ -2381,7 +2381,7 @@
     {
       "n": "125",
       "data": "2026-12-29",
-      "hora": null,
+      "hora": "23:59",
       "cidade": "São Pedro do Turvo",
       "uf": "SP",
       "edital": "111/2026",
@@ -2389,12 +2389,12 @@
       "garantia": null,
       "modalidade": "Dispensa de licitação",
       "objeto": "Remoção e substituição de pisos da Creche Escola Municipal Sonho Meu",
-      "valor_estimado": null,
+      "valor_estimado": 127773.82,
       "desconto_pct": null,
       "lance": null,
-      "situacao": "Em preparação; envio de proposta não confirmado",
-      "obs": "Processo 2261/2026. Edital São Pedro do Turvo.pdf, Anexo I, confirma objeto e identificação. Data 29/12/2026 indicada no histórico da VIDE; horário e natureza do prazo pendentes de confirmação documental. Valor definido para preparação da proposta R$ 127.773,82, sem comprovação de envio; orçamento oficial pendente.",
-      "etapa": "A disputar"
+      "situacao": "Prazo para propostas adicionais encerrado em 29/12/2026 às 23h59; seleção, resultado e envio pela VIDE não confirmados",
+      "obs": "Processo 2261/2026. Edital São Pedro do Turvo.pdf, Anexo I, confirma objeto e identificação. Data 29/12/2026 indicada no histórico da VIDE; horário e natureza do prazo pendentes de confirmação documental. Valor definido para preparação da proposta R$ 127.773,82, sem comprovação de envio; orçamento oficial pendente. 01/01/2027: Município de São Pedro do Turvo, Dispensa 111/2026, página oficial https://www.saopedrodoturvo.sp.gov.br/portal/editais/0/1/10530/ : 29/12/2026 23h59 é DATA/HORA-LIMITE DE RECEBIMENTO DE PROPOSTAS ADICIONAIS, NÃO INÍCIO DA DISPUTA. Propostas exclusivamente via Google Forms indicado pela Prefeitura. Portal oficial ainda sem itens/resultados ou contratos cadastrados na última consulta. Valor estimado oficial da contratação PNCP 44567014000167-1-000112/2026 R$ 127.773,82, item único, espelho: https://www.todaslicitacoes.com.br/licitacao/contratacao-de-emrpesa-especializada-para-a-realizacao-de-sao-pedro-do-turvo-sp-44567014000167-2026-112 . Campo 'hora' 23:59 refere-se somente a prazo final para propostas, não a sessão.",
+      "etapa": "Em andamento"
     }
   ]
 }
