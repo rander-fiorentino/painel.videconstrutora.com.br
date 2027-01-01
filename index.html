@@ -1923,7 +1923,7 @@ return {clock:clock,future:future,agenda:agenda,phase:phase};
       <div><p class="sub">Instrumentos encaminhados, formalização pendente</p><strong id="valorFormalizacao" style="font:600 clamp(27px,3vw,48px)/1.2 var(--serif);color:var(--gold)">—</strong></div>
       <div><p class="sub">Total em contratação e formalização</p><strong id="valorCarteiraComercial" style="font:600 clamp(30px,3.3vw,54px)/1.2 var(--serif);color:var(--cream)">—</strong></div>
     </div>
-    <p class="sub" style="margin-top:12px">Atenção: lotes 06 e 07 de Taciba (R$ 2.122.000,00) não estão incluídos: pedido de liberação consensual pendente de decisão.</p>
+    <p class="sub" style="margin-top:12px">Processos arquivados por decisão da VIDE não integram os indicadores ativos; o histórico permanece preservado no banco de dados.</p>
   </section>
   <section class="row2">
     <div class="card">
@@ -2698,12 +2698,14 @@ function _toPropertyKey(r) { var o = _toPrimitive(r, "string"); return "symbol" 
 function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r; if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) { var i = r.call(t, e || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === e ? String : Number)(t); }
 {
   var iniciar = function iniciar(DATA, META) {
+    /* Exclusão lógica, reversível e auditável. */
+    DATA = DATA.filter(function(r){ return r.excluido_painel !== true; });
     var ET = [{
       k: 'Vencida',
       c: 'var(--venc)',
       hex: '#86c38a',
       t: 'Vencidas',
-      d: 'Homologadas para a VIDE'
+      d: 'Resultados da VIDE; conferir o ato de cada processo'
     }, {
       k: 'Em andamento',
       c: 'var(--and)',
@@ -2930,7 +2932,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
       t: 'Vencidas',
       n: gV.length,
       v: curto(sum(gV, 'lance')),
-      p: 'Homologadas. Valor = nossos lances vencedores.',
+      p: 'Resultados e contratações documentados; conferir homologação por processo.',
       c: 'var(--venc)'
     }, {
       k: 'Em andamento',
@@ -2966,8 +2968,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
     }).join('');
 
     /* Conciliação financeira: IDs com instrumento encaminhado, ainda não classificados como Vencida. Sem dupla contagem. */
-var carteiraFormalizacaoIds = ['19', '75', '84', '108'];
-var carteiraFormalizacao = DATA.filter(function(r){ return carteiraFormalizacaoIds.indexOf(String(r.n)) !== -1 && r.etapa === 'Em andamento'; });
+var carteiraFormalizacao = DATA.filter(function(r){ return r.carteira_formalizacao === true && r.etapa === 'Em andamento'; });
 var totalVencidasContratos = sum(DATA.filter(function(r){return r.etapa === 'Vencida';}), 'lance');
 var totalFormalizacao = sum(carteiraFormalizacao, 'lance');
 document.getElementById('valorVencidasContratos').textContent = brl(totalVencidasContratos);
@@ -3298,7 +3299,7 @@ document.getElementById('valorCarteiraComercial').textContent = brl(totalVencida
       if (!versao || j.atualizado_em === versao) return;
       versao = j.atualizado_em;
       if (window.TV && window.TV.aberto() || window.Radio && window.Radio.tocando()) {
-        window.TV.render(j.licitacoes, j);
+        window.TV.render(j.licitacoes.filter(function(r){ return r.excluido_painel !== true; }), j);
         window.__recarregar = true;
       } else location.reload();
     }).catch(function () {});
