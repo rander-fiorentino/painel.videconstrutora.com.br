@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2027-01-01T12:16:00-03:00",
+  "atualizado_em": "2027-01-01T12:18:00-03:00",
   "fonte": "PDF licitações_Vide de 30/11/2026",
   "licitacoes": [
     {
@@ -2395,6 +2395,60 @@
       "situacao": "Prazo para propostas adicionais encerrado em 29/12/2026 às 23h59; seleção, resultado e envio pela VIDE não confirmados",
       "obs": "Processo 2261/2026. Edital São Pedro do Turvo.pdf, Anexo I, confirma objeto e identificação. Data 29/12/2026 indicada no histórico da VIDE; horário e natureza do prazo pendentes de confirmação documental. Valor definido para preparação da proposta R$ 127.773,82, sem comprovação de envio; orçamento oficial pendente. 01/01/2027: Município de São Pedro do Turvo, Dispensa 111/2026, página oficial https://www.saopedrodoturvo.sp.gov.br/portal/editais/0/1/10530/ : 29/12/2026 23h59 é DATA/HORA-LIMITE DE RECEBIMENTO DE PROPOSTAS ADICIONAIS, NÃO INÍCIO DA DISPUTA. Propostas exclusivamente via Google Forms indicado pela Prefeitura. Portal oficial ainda sem itens/resultados ou contratos cadastrados na última consulta. Valor estimado oficial da contratação PNCP 44567014000167-1-000112/2026 R$ 127.773,82, item único, espelho: https://www.todaslicitacoes.com.br/licitacao/contratacao-de-emrpesa-especializada-para-a-realizacao-de-sao-pedro-do-turvo-sp-44567014000167-2026-112 . Campo 'hora' 23:59 refere-se somente a prazo final para propostas, não a sessão. 01/01/2027: correção semântica do campo 'hora' feita na auditoria complementar: 23h59 é o limite de RECEBIMENTO DE PROPOSTAS do aviso da dispensa, NÃO uma sessão de disputa. Por isso, manter 'hora' nulo e a informação do prazo de propostas na situação e observações, evitando agendamento falso.",
       "etapa": "Em andamento"
+    },
+    {
+      "garantia": "",
+      "desconto_pct": null,
+      "lance": null,
+      "etapa": "A disputar",
+      "n": "126",
+      "cidade": "Bataguassu",
+      "uf": "MS",
+      "edital": "019/2026",
+      "data": "2027-01-05",
+      "hora": "09:00",
+      "plataforma": "Licitanet",
+      "modalidade": "Concorrência eletrônica",
+      "objeto": "Reforma e ampliação da Escola Municipal do Campo Prof.ª Maria da Conceição, no Assentamento Santa Clara",
+      "valor_estimado": 1397836.85,
+      "situacao": "Edital publicado; proposta e participação da VIDE não confirmadas",
+      "obs": "Radar PNCP verificado em 01/01/2027 (ciclo 07h15 Brasília); processo 223/2026, ID PNCP 33889587000190-1-000003/2026, modalidade concorrência eletrônica (modo aberto), orçamento publicado R$ 1397836.85; referência https://pncp.gov.br/app/editais/33889587000190/2026/3; plataforma https://licitanet.com.br/sessao/208433. Data/hora às 09:00 indicada como encerramento/abertura no PNCP; início efetivo da disputa deve ser conferido no edital/plataforma. Sem proposta, vitória ou documentação de participação da VIDE comprovadas."
+    },
+    {
+      "garantia": "",
+      "desconto_pct": null,
+      "lance": null,
+      "etapa": "A disputar",
+      "n": "127",
+      "cidade": "Bataguassu",
+      "uf": "MS",
+      "edital": "022/2026",
+      "data": "2027-01-07",
+      "hora": "09:00",
+      "plataforma": "Licitanet",
+      "modalidade": "Concorrência eletrônica",
+      "objeto": "Estruturas e fechamentos metálicos no Paço Municipal, Almoxarifado Central e Centro de Eventos da Reta A1",
+      "valor_estimado": 79291.49,
+      "situacao": "Edital publicado; proposta e participação da VIDE não confirmadas",
+      "obs": "Radar PNCP verificado em 01/01/2027 (ciclo 07h15 Brasília); processo 235/2026, ID PNCP 03576220000156-1-000162/2026, modalidade concorrência eletrônica (modo aberto), orçamento publicado R$ 79291.49; referência https://pncp.gov.br/app/editais/03576220000156/2026/162; plataforma https://licitanet.com.br/sessao/211350. Data/hora às 09:00 indicada como encerramento/abertura no PNCP; início efetivo da disputa deve ser conferido no edital/plataforma. Sem proposta, vitória ou documentação de participação da VIDE comprovadas."
+    },
+    {
+      "garantia": "",
+      "desconto_pct": null,
+      "lance": null,
+      "etapa": "A disputar",
+      "n": "128",
+      "cidade": "Carapicuíba",
+      "uf": "SP",
+      "edital": "052/2026",
+      "data": "2027-01-05",
+      "hora": "09:00",
+      "plataforma": "Sisvetor",
+      "modalidade": "Concorrência eletrônica",
+      "objeto": "Reforma da quadra poliesportiva na Av. Brasil, 450, Conjunto Habitacional Presidente Castelo Branco",
+      "valor_estimado": 3496066.34,
+      "situacao": "Edital publicado; proposta e participação da VIDE não confirmadas",
+      "obs": "Radar PNCP verificado em 01/01/2027 (ciclo 07h15 Brasília); processo 39572/2026, ID PNCP 44892693000140-1-000327/2026, modalidade concorrência eletrônica (modo aberto), orçamento publicado R$ 3496066.34; referência https://pncp.gov.br/app/editais/44892693000140/2026/327; plataforma indicada Sisvetor; link de sessão não recuperado. Data/hora às 09:00 indicada como encerramento/abertura no PNCP; início efetivo da disputa deve ser conferido no edital/plataforma. Sem proposta, vitória ou documentação de participação da VIDE comprovadas. Atenção: a lista do PNCP contém vários anexos nomeados EMEI Mundo Mágico, potencial inconsistência de anexos a esclarecer antes de participar."
     }
   ]
 }
