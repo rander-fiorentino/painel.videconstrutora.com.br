@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2027-01-01T12:21:00-03:00",
+  "atualizado_em": "2027-01-01T12:24:00-03:00",
   "fonte": "PDF licitações_Vide de 30/11/2026",
   "licitacoes": [
     {
@@ -1525,12 +1525,12 @@
       "modalidade": "Concorrência eletrônica",
       "objeto": "Adequação elétrica e instalação de climatização em quatro escolas municipais",
       "valor_estimado": 1024714.39,
-      "obs": "Edital 17/2026 recuperado da biblioteca indica sessão 21/12 às 09h, divergente da referência anterior de 18/12; confirmar eventual retificação. TR prevê quatro lotes, edital menciona menor preço global; esclarecer divergência. Habilitação deve acompanhar proposta. VIDE confirmou intenção de participar em 08/12; envio não comprovado. 15/12/2026: histórico da conversa registra processo 000157/26, proposta cadastrada nos quatro lotes, total R$ 1.024.714,39, habilitação anexada; alterações até 18/12 às 17h e disputa 21/12 às 09h. Comprovante original não recuperado nesta rodada.",
+      "obs": "Edital 17/2026 recuperado da biblioteca indica sessão 21/12 às 09h, divergente da referência anterior de 18/12; confirmar eventual retificação. TR prevê quatro lotes, edital menciona menor preço global; esclarecer divergência. Habilitação deve acompanhar proposta. VIDE confirmou intenção de participar em 08/12; envio não comprovado. 15/12/2026: histórico da conversa registra processo 000157/26, proposta cadastrada nos quatro lotes, total R$ 1.024.714,39, habilitação anexada; alterações até 18/12 às 17h e disputa 21/12 às 09h. Comprovante original não recuperado nesta rodada. 01/01/2027: Prefeitura de Rancharia informa sessão CE 17/2026 (processo 000157/26) em 21/12/2026 09h, conforme https://www.rancharia.sp.gov.br/portal/editais/0/1/1711/ . Não há resultado/homologação identificados no material consultado; proposta preparada e habilitação cadastrada constam apenas do histórico. Retirada da classe 'A disputar' por decurso da data, sem inferência de derrota ou vitória.",
       "garantia": "",
       "desconto_pct": null,
       "lance": null,
-      "situacao": "Proposta cadastrada e habilitação anexada, conforme histórico",
-      "etapa": "A disputar"
+      "situacao": "Prazo de disputa previsto em 21/12/2026 transcorrido; resultado, participação e homologação da VIDE não confirmados",
+      "etapa": "Em andamento"
     },
     {
       "n": "84",
@@ -1975,12 +1975,12 @@
       "modalidade": "Concorrência eletrônica",
       "objeto": "Instalação/ampliação de sistema fotovoltaico na Escola Prof. Wagner Campato",
       "valor_estimado": 180980.61,
-      "situacao": "Em análise; participação e envio não confirmados",
-      "obs": "Prefeitura Municipal; processo 84/2026; propostas até 08h40 conforme histórico. Edital 04_EDITAL_e_minuta_fotovoltaico_educacao_modelo_Fi.pdf recuperado em 16/12/2026. Auditoria solicitada pela VIDE; qualificação técnica pendente.",
+      "situacao": "Sessão prevista para 30/12/2026 transcorrida; situação e resultado ainda não confirmados",
+      "obs": "Prefeitura Municipal; processo 84/2026; propostas até 08h40 conforme histórico. Edital 04_EDITAL_e_minuta_fotovoltaico_educacao_modelo_Fi.pdf recuperado em 16/12/2026. Auditoria solicitada pela VIDE; qualificação técnica pendente. 01/01/2027: CE 16/2026, processo 84/2026 Inúbia Paulista, edital e solicitação de esclarecimentos oficiais identificam sessão prevista em 30/12/2026 09h (propostas até 08h40), com divergência histórica da ficha municipal. Fonte https://inubiapaulista.sp.gov.br/public/admin/globalarq/licitacao/arquivo/7e0a4bb180ce9f1f8881fba96b2c2847.pdf . Não comprovada realização efetiva, participação ou resultado; classe 'A disputar' não representa oportunidade futura após 30/12.",
       "garantia": "",
       "desconto_pct": null,
       "lance": null,
-      "etapa": "A disputar"
+      "etapa": "Em andamento"
     },
     {
       "n": "104",
@@ -2170,15 +2170,15 @@
       "modalidade": "Concorrência eletrônica",
       "desconto_pct": null,
       "lance": null,
-      "etapa": "A disputar",
+      "etapa": "Em andamento",
       "n": "114",
       "cidade": "Jacupiranga",
       "edital": "008/2026",
       "plataforma": "BLL",
       "objeto": "Reforma e ampliação da Unidade de Saúde do Bairro Pindaúba",
       "valor_estimado": 273276.19,
-      "situacao": "Sessão agendada; envio de proposta não confirmado",
-      "obs": "Prefeitura Municipal; processo 249/2026. Edital 008/2026, folhas 1 e 5, conferido em 17/12/2026: propostas até 21/12 às 08h30, abertura 08h31, disputa 09h."
+      "situacao": "Sessão prevista em 21/12/2026 transcorrida; resultado e participação da VIDE não confirmados",
+      "obs": "Prefeitura Municipal; processo 249/2026. Edital 008/2026, folhas 1 e 5, conferido em 17/12/2026: propostas até 21/12 às 08h30, abertura 08h31, disputa 09h. 01/01/2027: portal oficial da Prefeitura Jacupiranga https://www.jacupiranga.sp.gov.br/licitacao/lista/2026/categoria/26/concorrencia-eletronica/page/1 registra CE 08/2026, PA 249/2026, reforma UBS Pindaúba, como 'ATIVO' com sessão em 21/12 09h; 'ativo' no cadastro municipal não é homologação nem prova da disputa efetiva. Retirado 'A disputar' pelo transcurso da data."
     },
     {
       "data": "2026-12-21",
@@ -2298,13 +2298,13 @@
       "plataforma": "BLL",
       "objeto": "Infraestrutura habitacional e demolição e construção de quadra poliesportiva",
       "valor_estimado": 1186643.61,
-      "obs": "Prefeitura Municipal; edital 67/2026 retificado, PA 1279/2026, pp. 1–2 e 161. Propostas até 08h00; sessão remarcada de 06/11 para 28/12. Auditoria solicitada pela VIDE em 24/12; envio não comprovado.",
+      "obs": "Prefeitura Municipal; edital 67/2026 retificado, PA 1279/2026, pp. 1–2 e 161. Propostas até 08h00; sessão remarcada de 06/11 para 28/12. Auditoria solicitada pela VIDE em 24/12; envio não comprovado. 01/01/2027: CE 11/2026 Itirapina, edital 67/2026, PA 1279/2026, sessão prevista em 28/12 08h15 segundo edital retificado já registrado na observação original. Ausência de ato atualizado conclusivo na auditoria. Não classificar como vitória, derrota ou sessão futura.",
       "garantia": "",
       "modalidade": "Concorrência eletrônica",
       "desconto_pct": null,
       "lance": null,
-      "situacao": "Em preparação; envio de proposta não confirmado",
-      "etapa": "A disputar"
+      "situacao": "Sessão prevista em 28/12/2026 transcorrida; resultado e participação da VIDE não confirmados",
+      "etapa": "Em andamento"
     },
     {
       "n": "121",
@@ -2316,13 +2316,13 @@
       "plataforma": "BLL",
       "objeto": "Construção do CREAS",
       "valor_estimado": 1501949.74,
-      "obs": "Prefeitura Municipal; PA 148/2026, edital CE 10/2026, capa e item 1.1. Propostas até 08h00. Auditoria solicitada em 24/12; envio não comprovado.",
+      "obs": "Prefeitura Municipal; PA 148/2026, edital CE 10/2026, capa e item 1.1. Propostas até 08h00. Auditoria solicitada em 24/12; envio não comprovado. 01/01/2027: portal de licitações da Prefeitura de Coronel Domingos Soares https://pmcds.pr.gov.br/licitacao/?idModalidade=1 informa CE 10/2026, PA 148/2026, construção CREAS, status 'Aberta', sessão prevista 28/12 08h30. Sem prova de classificação e homologação. 'Aberta' na ficha sem atualização não autoriza manter sessão passada no grupo 'A disputar'.",
       "garantia": "",
       "modalidade": "Concorrência eletrônica",
       "desconto_pct": null,
       "lance": null,
-      "situacao": "Em preparação; envio de proposta não confirmado",
-      "etapa": "A disputar"
+      "situacao": "Sessão prevista em 28/12/2026 transcorrida; resultado e participação da VIDE não confirmados",
+      "etapa": "Em andamento"
     },
     {
       "n": "122",
