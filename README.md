@@ -1,29 +1,44 @@
-# Painel de Licitações — VIDE Construtora
+# Painel de Licitações e Contratos — VIDE Construtora
 
-Endereço: **https://painel.videconstrutora.com.br**
+Endereço oficial: https://painel.videconstrutora.com.br/
 
-Site estático no GitHub Pages. Abre em qualquer navegador ou TV, sem login.
+## Arquitetura visual
 
-## Arquivos
-- `index.html` — o painel
-- `dados.json` — a carteira de licitações (único arquivo que muda nas atualizações)
-- `logo.png`, `favicon.png`, `apple-touch-icon.png` — identidade VIDE
-- `atualizar_dados.py` — gera `dados.json` a partir de uma planilha CSV
-- `CNAME` — domínio personalizado
+- **Visão geral**: carteira comercial, resultados documentados, instrumentos em formalização, contadores, contratos que exigem acompanhamento e próximas sessões.
+- **Contratos**: cartões com município, objeto, edital, lance e situação documental, com busca e filtro.
+- **Licitações**: tabela completa com busca, filtro de etapa, ordenação e painel de detalhes.
+- **Modo apresentação (TV)**: 3 telas em sequência, trocando automaticamente a cada 12 segundos (Resumo executivo → Contratos → Próximas sessões). Controles de anterior, próxima, pausar e sair; modo tela cheia quando suportado.
+- **Responsividade**: desktop, tablet, dispositivos móveis e painéis de TV.
 
-## Código
-O painel é editado em `src/index.html`. O `index.html` publicado é gerado por `build-tv.js`
-(converte o código para navegadores de TV antigos e inclui os recursos que faltam neles):
+## Arquivos oficiais
 
-    npm install @babel/core @babel/preset-env postcss postcss-custom-properties core-js-bundle whatwg-fetch regenerator-runtime
-    node build-tv.js .
+- `dados.json` — única fonte de verdade dos processos; o site carrega diretamente esse arquivo a cada 2 minutos, sem cache.
+- `src/index.html` — HTML/CSS/JavaScript de referência do novo painel.
+- `index.html` — arquivo publicado pelo GitHub Pages; deve ter o mesmo conteúdo funcional de `src/index.html`. No modelo 2027, ambos são **HTML autônomos**, sem etapa de compilação necessária.
+- `logo.png`, `favicon.png`, `apple-touch-icon.png` — identidade visual da VIDE.
+- `CNAME` — domínio personalizado.
 
-## Como atualizar
-Troque o `dados.json` (pelo Claude, ou rodando `python3 atualizar_dados.py carteira.csv` e enviando o arquivo).
-O site muda em 1–2 minutos. A TV com o painel aberto confere a cada 3 minutos e recarrega sozinha.
+O script `build-tv.js` pertence ao modelo anterior. **Não execute a rotina antiga de build automaticamente sobre a nova interface** sem validá-la, para não reintroduzir quadros e indicadores desatualizados.
 
-## Na TV
-Abra o endereço, toque em **Tela cheia** e em **Rolagem automática**. A rolagem continua ligada depois de recarregar.
+## Integridade e contabilidade
 
-## DNS (Registro.br)
-`CNAME painel → rander-fiorentino.github.io`
+O painel exclui de todas as visões ativas os registros com `excluido_painel === true`, mantendo-os apenas no histórico do `dados.json`. Essa regra inclui os processos de Taciba arquivados por decisão da VIDE.
+
+A carteira comercial usa dois grupos disjuntos:
+1. `etapa === "Vencida"` — resultados e contratações documentados.
+2. `carteira_formalizacao === true && etapa !== "Vencida"` — instrumentos em formalização.
+
+Os valores são lances da VIDE registrados no banco, sem dupla contagem. A carteira comercial **não equivale automaticamente a valores adjudicados, homologados, empenhados ou recebidos**. A classificação depende de provas específicas por processo. Atas de Registro de Preços não representam faturamento garantido.
+
+## Atualizações seguras
+
+1. Leia `dados.json` e o SHA atual do repositório `main`.
+2. Verifique documentos e atos oficiais, preservando o histórico e evitando duplicações.
+3. Altere somente campos com comprovação; preserve `excluido_painel` e `carteira_formalizacao` conforme as regras.
+4. Grave utilizando o SHA vigente e confira o commit.
+5. Releia o arquivo integralmente, confira quantidade, unicidade, valores e integridade do JSON.
+6. Se alterar o layout, atualize **ambos** `src/index.html` e `index.html`, validando JavaScript, IDs e compatibilidade das três visões e da TV.
+7. Teste o domínio público e `/dados.json` separadamente. Commit GitHub não é prova automática de deploy.
+8. Não publique dados pessoais ou documentos privados no repositório público.
+
+O monitoramento do painel foi programado para 05h e 17h (America/Sao_Paulo). O RADAR VIDE roda separadamente às 03h e 15h. Os resultados do RADAR não devem ser considerados gravados sem conferência e commit.
