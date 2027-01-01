@@ -7,7 +7,7 @@ Endereço oficial: https://painel.videconstrutora.com.br/
 - **Visão geral**: carteira comercial, resultados documentados, instrumentos em formalização, contadores, contratos que exigem acompanhamento e próximas sessões.
 - **Contratos**: cartões com município, objeto, edital, lance e situação documental, com busca e filtro.
 - **Licitações**: tabela completa com busca, filtro de etapa, ordenação e painel de detalhes.
-- **Modo apresentação (TV)**: 3 telas em sequência, trocando automaticamente a cada 12 segundos (Resumo executivo → Contratos → Próximas sessões). Controles de anterior, próxima, pausar e sair; modo tela cheia quando suportado.
+- **Modo apresentação (TV) contínuo**: resumo financeiro, TODAS as páginas de contratos (4 por tela), TODAS as próximas sessões (5 por tela) e TODOS os processos ativos (5 por tela). O número de telas é dinâmico: a apresentação avança automaticamente a cada 12 segundos e reinicia o ciclo ao terminar. Nunca limitar às cinco primeiras ocorrências nem retornar ao design de apenas três telas estáticas. Controles: anterior, próxima, pausar, continuar e sair; tela cheia quando suportado. Cada 2 minutos consulta `dados.json` sem cache e atualiza telas e indicadores caso o conteúdo mude, mantendo a posição equivalente, sem interromper o ciclo. Em caso de falha temporária, exibe a última versão com aviso de falta de conexão.
 - **Responsividade**: desktop, tablet, dispositivos móveis e painéis de TV.
 
 ## Arquivos oficiais
