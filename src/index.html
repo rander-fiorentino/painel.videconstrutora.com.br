@@ -1,995 +1,178 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Painel de Licitações VIDE</title>
-<meta name="description" content="Painel de licitações da VIDE Construtora">
-<meta name="theme-color" content="#0f0d0b">
-<meta name="robots" content="noindex, nofollow">
-<link rel="icon" type="image/png" href="favicon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c1114">
+<meta name="description" content="VIDE Construtora — controle executivo de licitações e contratos">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>VIDE | Licitações e Contratos</title>
 <style>
-/* VOICE: sala de obras de alto padrão — calma, segura, sem ruído; números grandes legíveis a 4 metros.
-   IDEA: a prancha de controle de obra fixada na parede do escritório, com carimbo da construtora.
-   PICTURE: anel da carteira por etapa com o total ao centro, ao lado dos indicadores; linha do processo licitatório.
-   COLOUR and TYPE: grafite profundo, bronze VIDE #91784E e creme #E8D8D0; Cormorant para números e títulos, Jost (geométrica como o logotipo) no corpo.
-   LAYOUT: cabeçalho-carimbo, faixa-herói anel+indicadores, agenda e andamento lado a lado, gráficos, lista completa, glossário. */
-:root{color-scheme:dark;--cd1:#221d18;--cd2:#17130f;--ln:#332c24;--ln2:#4a3f31;--br:#91784E;--gd:#D2B27A;--cr:#E8D8D0;--mu:#a9998a;--rc:#d0705c;--ac:#D2B27A;
-  --bg:#0f0d0b;--bg2:#16130f;--card:#1b1713;--card2:#221d18;--line:#332c24;--line2:#4a3f31;
-  --ink:#f4ede6;--mut:#a9998a;--cream:#E8D8D0;--bronze:#91784E;--gold:#D2B27A;
-  --venc:#86c38a;--and:#D2B27A;--disp:#E8D8D0;--nao:#6f665d;--susp:#d0705c;
-  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',Aptos,system-ui,sans-serif}
-:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);overflow-x:clip;font-variant-numeric:tabular-nums;
-  background-image:radial-gradient(1200px 600px at 88% -8%,rgba(145,120,78,.22),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(145,120,78,.10),transparent 60%)}
-.wrap{max-width:1880px;margin:0 auto;padding:clamp(16px,2.2vw,44px) max(3vw,16px)}
-h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;line-height:1.05;text-wrap:balance}
-.hd{display:flex;align-items:center;gap:clamp(14px,2vw,32px);flex-wrap:wrap;padding-bottom:clamp(14px,1.4vw,24px);border-bottom:1px solid var(--bronze);position:relative}
-.hd::after{content:"";position:absolute;left:0;right:0;bottom:-5px;border-bottom:1px solid var(--line)}
-.logo{height:clamp(64px,6.4vw,120px);width:auto;display:block;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5))}
-.tt{flex:1 1 300px}
-.tt h1{font-size:clamp(32px,3.2vw,60px);color:var(--cream);font-weight:500}
-.tt p{margin:6px 0 0;color:var(--gold);font-size:clamp(14px,1vw,18px)}
-.clock{text-align:right}
-.clock b{display:block;font:500 clamp(34px,3.4vw,64px)/1 var(--serif);color:var(--cream)}
-.clock span{color:var(--mut);font-size:clamp(13px,.95vw,17px)}
-.ctl{display:flex;gap:10px;flex-wrap:wrap;width:100%;justify-content:flex-end;margin-top:-4px}
-.btn{font:500 14px var(--sans);color:var(--cream);background:var(--card);border:1px solid var(--line2);border-radius:999px;padding:0 18px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-.btn:hover{border-color:var(--gold)}.btn:focus-visible,.chip:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.btn[aria-pressed=true]{background:var(--bronze);border-color:var(--bronze);color:#140f0a}
-.lead{font-size:clamp(18px,1.55vw,30px);line-height:1.4;margin:clamp(16px,1.6vw,28px) 0;max-width:72ch;font-weight:300}
-.lead strong{color:var(--gold);font-weight:500}
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(14px,1.4vw,26px);align-items:stretch}
-.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:clamp(16px,1.4vw,28px);box-shadow:0 20px 50px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(232,216,208,.05)}
-.card h2{font-size:clamp(22px,1.7vw,34px);color:var(--cream);font-weight:500}
-.card .sub{color:var(--mut);font-size:clamp(13px,.9vw,16px);margin:4px 0 14px}
-.ring{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
-.fig{position:relative;aspect-ratio:1;max-height:440px;width:100%}
-.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.legend{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.legend li{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:baseline;font-size:clamp(14px,1vw,18px);cursor:pointer;border-radius:8px;padding:4px 6px}
-.legend li:hover,.legend li.on{background:rgba(232,216,208,.06)}
-.legend i{width:14px;height:14px;border-radius:4px;transform:translateY(2px)}
-.legend b{font:600 clamp(22px,1.6vw,30px)/1 var(--serif);color:var(--cream)}
-.legend small{grid-column:2/4;color:var(--mut);font-size:clamp(12px,.8vw,14px);margin-top:-4px}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1vw,18px)}
-.kpi{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,1.2vw,22px);overflow:hidden}
-.kpi::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c)}
-.kpi h3{font:500 clamp(13px,.9vw,16px)/1.2 var(--sans);color:var(--mut)}
-.kpi .n{font:600 clamp(48px,4.6vw,92px)/1 var(--serif);color:var(--c);margin:6px 0 4px}
-.kpi .v{font-size:clamp(16px,1.2vw,22px);color:var(--ink);white-space:nowrap}
-.kpi p{margin:8px 0 0;color:var(--mut);font-size:clamp(12px,.82vw,14px);line-height:1.4}
-.rate{margin-top:clamp(10px,1vw,18px);display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center}
-.rate .pct{font:600 clamp(40px,3.4vw,66px)/1 var(--serif);color:var(--gold)}
-.meter{height:14px;border-radius:99px;background:var(--card2);overflow:hidden;display:flex;border:1px solid var(--line)}
-.meter span{height:100%}
-.rate p{grid-column:1/3;margin:0;color:var(--mut);font-size:clamp(12px,.85vw,15px)}
-.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.4vw,26px);margin-top:clamp(14px,1.4vw,26px)}
-.agenda{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.ag{display:grid;grid-template-columns:92px 1fr auto;gap:16px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
-.ag.today{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
-.dt{text-align:center;border-right:1px solid var(--line);padding-right:12px}
-.dt b{display:block;font:600 clamp(28px,2.2vw,42px)/1 var(--serif);color:var(--cream)}
-.dt span{font-size:12px;color:var(--gold);white-space:nowrap}
-.who b{display:block;font-weight:500;font-size:clamp(15px,1.1vw,20px)}
-.who span{display:block;color:var(--mut);font-size:clamp(13px,.88vw,15px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.amt{text-align:right;white-space:nowrap;font-size:clamp(14px,1vw,18px)}
-.amt small{display:block;color:var(--mut);font-size:12px}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:8px}
-.steps i{height:6px;border-radius:9px;background:var(--line)}
-.steps i.on{background:var(--and)}.steps i.rec{background:var(--susp)}
-.stepl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;font-size:11px;color:var(--mut);margin-top:3px}
-.proc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:clamp(14px,1.4vw,26px);counter-reset:p}
-.proc div{position:relative;padding:18px 18px 18px 0}
-.proc div::before{content:"";display:block;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--bronze);margin-bottom:12px;position:relative;z-index:1}
-.proc div::after{content:"";position:absolute;top:26px;left:16px;right:0;height:2px;background:linear-gradient(90deg,var(--bronze),var(--line2))}
-.proc div:last-child::after{display:none}
-.proc b{display:block;font:600 clamp(18px,1.3vw,24px)/1.1 var(--serif);color:var(--cream)}
-.proc span{display:block;color:var(--mut);font-size:clamp(12px,.85vw,15px);margin-top:4px;padding-right:8px}
-.bars{display:grid;gap:10px}
-.bar{display:grid;grid-template-columns:minmax(80px,32%) 1fr auto;gap:12px;align-items:center;font-size:clamp(14px,1vw,18px)}
-.bar .tr{height:clamp(14px,1.1vw,20px);background:var(--bg2);border-radius:8px;overflow:hidden;border:1px solid var(--line)}
-.bar .tr span{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--bronze),var(--gold))}
-.bar em{font-style:normal;font-weight:600;color:var(--cream);white-space:nowrap}
-.bar em small{font-weight:400;color:var(--mut);margin-left:6px}
-.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.4vw,26px);margin-top:clamp(14px,1.4vw,26px)}
-.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-.chip{font:500 14px var(--sans);min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-.chip i{width:10px;height:10px;border-radius:50%}
-.chip[aria-pressed=true]{background:var(--cream);color:#16110c;border-color:var(--cream)}
-.sel{width:auto;margin-left:0;appearance:auto}
-.search{margin-left:auto;font:16px var(--sans);background:var(--bg2);color:var(--ink);border:1px solid var(--line2);border-radius:999px;min-height:44px;padding:0 18px;width:min(320px,100%)}
-.scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:clamp(13px,.92vw,16px)}
-th{text-align:left;font-weight:500;color:var(--gold);font-size:13px;padding:10px;border-bottom:1px solid var(--bronze);white-space:nowrap;position:sticky;top:0;background:var(--card)}
-td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
-td.num,th.num{text-align:right;white-space:nowrap}
-tbody tr:hover td{background:rgba(232,216,208,.035)}
-.st{display:inline-flex;gap:8px;align-items:center;white-space:nowrap}
-.st i{width:9px;height:9px;border-radius:50%}
-.obs{display:block;color:var(--mut);font-size:12px;margin-top:2px}
-.count{color:var(--mut);font-size:14px}
-details{margin-top:clamp(14px,1.4vw,26px)}
-summary{cursor:pointer;font:500 clamp(20px,1.4vw,28px) var(--serif);color:var(--gold);list-style-position:inside}
-dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 28px;margin:16px 0 0}
-dt{font-weight:500;color:var(--cream)}dd{margin:2px 0 0;color:var(--mut);font-size:15px}
-.ft{margin-top:clamp(20px,2vw,36px);padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--bronze);font-size:13px}
-.kpi[data-k]{cursor:pointer;transition:border-color .15s,transform .15s}.kpi[data-k]:hover{border-color:var(--gold);transform:translateY(-2px)}
-.ag[data-n]{cursor:pointer}.ag[data-n]:hover{border-color:var(--gold)}
-th[data-s]{cursor:pointer;user-select:none}th[data-s]:hover{color:var(--cream)}th[data-s]::after{content:" ↕";opacity:.35}th[aria-sort=ascending]::after{content:" ↑";opacity:1}th[aria-sort=descending]::after{content:" ↓";opacity:1}
-#tbody tr{cursor:pointer}
-.dwbg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:flex;justify-content:flex-end}
-.dwbg[hidden]{display:none}
-.dw{width:min(560px,100%);height:100%;overflow:auto;background:var(--card2);border-left:1px solid var(--bronze);padding:clamp(20px,2vw,36px);box-shadow:-30px 0 60px rgba(0,0,0,.5)}
-.dw h2{font-size:clamp(26px,2vw,38px);color:var(--cream);margin:6px 0 4px}
-.dw .tag{display:inline-flex;gap:8px;align-items:center;padding:4px 12px;border-radius:99px;background:var(--bg2);border:1px solid var(--line2);font-size:14px}
-.dw .tag i{width:10px;height:10px;border-radius:50%}
-.dw dl{grid-template-columns:1fr 1fr;gap:14px 20px;margin-top:20px}
-.dw dt{font-size:13px;color:var(--gold);font-weight:500}.dw dd{color:var(--ink);font-size:16px;margin:2px 0 0}
-.dw .obj{margin:18px 0 0;font-size:17px;line-height:1.5}
-.dw .x{float:right}
-
-/* ===== MODO TV — padrão VIDE, 4 quadrantes ===== */
-.tv{position:fixed;inset:0;z-index:40;background:var(--bg);background-image:radial-gradient(1500px 800px at 88% -12%,rgba(145,120,78,.22),transparent 60%),radial-gradient(900px 600px at -8% 112%,rgba(145,120,78,.10),transparent 60%);
-  display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(6px,1vh,14px);padding:clamp(10px,1.6vh,22px) clamp(12px,1.4vw,26px) clamp(6px,1vh,12px);overflow:hidden;color:#f4ede6;font-family:var(--sans)}
-.tv[hidden]{display:none}
-.tvh{display:flex;align-items:center;gap:clamp(10px,1vw,20px);border-bottom:1px solid var(--br);padding-bottom:clamp(6px,1vh,12px)}
-.tvh img{height:clamp(34px,5.2vh,62px)}
-.tvh .lab{flex:1;min-width:0}.tvh .lab b{display:block;font:500 clamp(20px,3vh,38px)/1.05 var(--serif);color:var(--cr)}.tvh .lab span{color:var(--gd);font-size:clamp(11px,1.4vh,16px)}
-.tvh .ck{text-align:right}.tvh .ck b{display:block;font:500 clamp(24px,3.8vh,48px)/1 var(--serif);color:var(--cr)}.tvh .ck span{color:var(--mu);font-size:clamp(11px,1.3vh,15px)}
-.tvh button{font:500 clamp(11px,1.3vh,14px) var(--sans);color:var(--cr);background:transparent;border:1px solid var(--ln2);border-radius:99px;min-height:34px;padding:0 12px;cursor:pointer}
-.tvh button:hover,.tvh button:focus-visible{border-color:var(--gd);outline:none}
-.quad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(8px,1vw,18px);min-height:0}
-.q{--ac:var(--gd);position:relative;display:flex;flex-direction:column;gap:clamp(5px,.9vh,10px);min-height:0;overflow:hidden;background:linear-gradient(180deg,var(--cd1),var(--cd2));border:1px solid var(--ln);border-top:2px solid var(--ac);border-radius:clamp(12px,1.1vw,18px);padding:clamp(10px,1.7vh,22px) clamp(14px,1.4vw,26px);box-shadow:0 24px 60px -36px rgba(0,0,0,.9),inset 0 1px 0 rgba(232,216,208,.05)}
-.q.a{--ac:var(--cr)}.q.d{--ac:#c8ad80}
-.qtop{display:flex;align-items:center;gap:10px}
-.qtop svg{width:clamp(18px,2.4vh,28px);height:clamp(18px,2.4vh,28px);stroke:var(--ac);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.qtop .lb{font:700 clamp(13px,1.9vh,22px)/1 var(--sans);letter-spacing:.12em;color:#140f0a;background:linear-gradient(180deg,#e2c48f,#c9a96b);padding:clamp(5px,.75vh,9px) clamp(10px,.9vw,16px);border-radius:6px;box-shadow:0 2px 0 #91784E,0 0 0 1px rgba(255,255,255,.08) inset;white-space:nowrap}
-.qtop h3{flex:1;margin:0 0 0 6px;font:600 clamp(18px,2.8vh,34px)/1.1 var(--serif);color:var(--cr);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.qtop h3 span{border-bottom:2px solid var(--gd);padding-bottom:2px}
-.qtop .tot{font:600 clamp(18px,2.9vh,36px)/1 var(--serif);color:var(--gd);white-space:nowrap}
-.qtop .tot small{font:400 clamp(10px,1.3vh,14px) var(--sans);color:var(--mu);margin-left:6px}
-/* destaque que roda */
-.spot{position:relative;flex:none;overflow:hidden;height:clamp(118px,18.5vh,210px);border-radius:12px;background:rgba(0,0,0,.28);border:1px solid var(--ln)}
-.sp{position:absolute;inset:0;padding:clamp(8px,1.3vh,16px) clamp(12px,1.1vw,20px);display:flex;flex-direction:column;gap:clamp(2px,.6vh,7px);opacity:0;transform:translateX(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.sp.in{opacity:1;transform:none}.sp.out{opacity:0;transform:translateX(-26px)}
-.sp>*{flex-shrink:0}
-.sp .ey{display:flex;justify-content:space-between;gap:10px;font-size:clamp(10px,1.3vh,15px);color:var(--ac);letter-spacing:.1em;text-transform:uppercase}
-.sp .ey span:last-child{color:var(--mu);letter-spacing:0;text-transform:none}
-.sp .ct{font:600 clamp(24px,4vh,52px)/1 var(--serif);color:var(--cr);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sp .ct small{font-size:.5em;color:var(--gd);font-weight:500;margin-left:6px}
-.sp .ob{font-size:clamp(12px,1.6vh,19px);color:#e9e1d8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sp .ms{display:flex;gap:clamp(12px,1.4vw,28px);margin-top:auto;flex-wrap:nowrap;overflow:hidden}
-.sp .ms div{min-width:0}
-.sp .ms span{display:block;font-size:clamp(10px,1.2vh,14px);color:var(--mu)}
-.sp .ms b{display:block;font:600 clamp(16px,2.5vh,32px)/1.05 var(--serif);color:var(--cr);white-space:nowrap}
-.sp .ms .hi b{color:var(--gd);font-size:clamp(20px,3.1vh,40px)}
-.sp .cdn{position:absolute;right:clamp(12px,1.1vw,20px);top:clamp(22px,3.4vh,40px);text-align:right}
-.sp .cdn b{display:block;font:600 clamp(26px,4.6vh,58px)/1 var(--serif);color:var(--gd)}
-.sp .cdn span{font-size:clamp(11px,1.4vh,16px);color:var(--mu)}
-.stp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
-.stp div{font-size:clamp(10px,1.2vh,14px);color:var(--mu)}
-.stp div::before{content:"";display:block;height:clamp(5px,.7vh,8px);border-radius:6px;background:var(--ln2);margin-bottom:3px}
-.stp div.on{color:var(--cr)}.stp div.on::before{background:var(--gd)}
-.stp div.rec{color:var(--rc)}.stp div.rec::before{background:var(--rc)}
-.stp div.now::before{animation:pulse 1.5s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.35}}
-.sp .fr{font-size:clamp(11px,1.45vh,17px);color:var(--cr)}.sp .fr.rec{color:var(--rc)}
-/* lista */
-.qb{flex:1;min-height:0;overflow:hidden;position:relative}
-.qb>ul{list-style:none;margin:0;padding:0;transition:opacity .5s ease}
-.qb>ul.fade{opacity:0}
-.it{display:grid;grid-template-columns:var(--c1,auto) minmax(0,1fr) auto;gap:clamp(8px,.8vw,14px);align-items:baseline;padding:clamp(4px,.8vh,9px) clamp(6px,.5vw,10px);border-bottom:1px solid var(--ln);border-radius:8px;transition:background .5s}
-.it .c1{font:500 clamp(12px,1.6vh,19px)/1 var(--sans);color:var(--gd);white-space:nowrap}
-.it .mu{font:500 clamp(14px,2.1vh,26px)/1.15 var(--sans);color:#f4ede6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.it .mu small{font-size:.7em;color:var(--mu);margin-left:6px}
-.it .vl{font:600 clamp(15px,2.3vh,28px)/1 var(--serif);color:var(--gd);white-space:nowrap;text-align:right}
-.it .vl.tx{font:500 clamp(11px,1.5vh,17px) var(--sans);color:var(--cr)}
-.it.cur{background:rgba(210,178,122,.14)}
-.it.cur .mu{color:#fff}
-.it.cur::before{content:"";position:absolute}
-.q.d .it{--c1:clamp(92px,8vw,150px)}
-.qfoot{display:flex;align-items:center;gap:10px}
-.qfoot .bdg{font:500 clamp(10px,1.3vh,15px)/1 var(--sans);color:var(--mu);letter-spacing:.06em}
-.qfoot .pg{display:flex;gap:5px}.qfoot .pg i{width:7px;height:7px;border-radius:50%;background:var(--ln2)}.qfoot .pg i.on{background:var(--ac)}
-.qbar{flex:1;height:3px;border-radius:3px;background:var(--ln);overflow:hidden}
-.qbar span{display:block;height:100%;width:0;background:var(--ac)}
-.qbar span.run{animation:bar var(--d) linear forwards}
-@keyframes bar{to{width:100%}}
-/* resumo */
-.ind{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,.6vw,12px);flex:none}
-.ind div{background:rgba(0,0,0,.28);border:1px solid var(--ln);border-radius:12px;padding:clamp(6px,1vh,12px) clamp(8px,.7vw,14px);min-width:0}
-.ind span{display:block;font-size:clamp(10px,1.25vh,14px);color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ind b{display:block;font:600 clamp(22px,3.8vh,48px)/1.05 var(--serif);color:var(--gd);white-space:nowrap}
-.ind small{display:block;font-size:clamp(10px,1.2vh,14px);color:var(--cr);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.q.r .spot{height:clamp(84px,12.5vh,150px)}
-.q.a .spot{height:clamp(128px,19.5vh,226px)}
-.q.a .stp div{font-size:0;line-height:0}.q.a .stp div::before{margin-bottom:0}
-.q.cmp .spot{height:clamp(96px,14.5vh,172px)}.q.cmp .sp .ob{display:none}.q.cmp .it{padding-top:clamp(2px,.45vh,6px);padding-bottom:clamp(2px,.45vh,6px)}
-.sp .ins{font:600 clamp(24px,4.2vh,54px)/1 var(--serif);color:var(--gd)}
-.rsc{flex:1;min-height:0;overflow-y:auto;padding-right:8px;scrollbar-width:thin;scrollbar-color:var(--br) transparent}
-.rsc::-webkit-scrollbar{width:7px}.rsc::-webkit-scrollbar-thumb{background:var(--br);border-radius:7px}
-.rsc h4{font:500 clamp(11px,1.4vh,16px)/1 var(--sans);color:var(--gd);margin:clamp(6px,1vh,12px) 0 4px;letter-spacing:.12em;text-transform:uppercase}
-.rsc .ln{display:flex;justify-content:space-between;gap:12px;padding:clamp(3px,.6vh,7px) 0;border-bottom:1px solid var(--ln);font-size:clamp(12px,1.65vh,20px)}
-.rsc .ln span{color:var(--mu)}.rsc .ln b{font-weight:500;color:var(--cr);white-space:nowrap}
-.upd-flash{animation:flash 1.6s ease}
-@keyframes flash{30%{box-shadow:0 0 0 3px rgba(210,178,122,.7)}}
-@media (max-width:900px){.tv{overflow:auto;grid-template-rows:auto auto}.quad{grid-template-columns:1fr;grid-template-rows:none}.q{height:76vh;min-height:460px}.tvh .ck span,.tvh .lab span{display:none}.ind{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (prefers-reduced-motion:reduce){.sp,.qb>ul{transition:opacity .3s}}
-
-/* ===== RÁDIO GOSPEL ===== */
-.radio{display:inline-flex;align-items:center;gap:clamp(8px,.8vw,14px);border:1px solid #4a3f31;background:rgba(15,13,11,.85);border-radius:999px;padding:4px 14px 4px 6px;color:#E8D8D0;font:500 clamp(12px,1.35vh,15px) var(--sans);white-space:nowrap;max-width:100%}
-.radio button{font:inherit;color:inherit;background:transparent;border:1px solid transparent;border-radius:99px;min-width:36px;min-height:36px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0 8px}
-.radio button:hover,.radio button:focus-visible{border-color:#D2B27A;outline:none}
-.radio .rp{width:38px;height:38px;border:1px solid #91784E;color:#D2B27A;font-size:15px}
-.radio .rnm{letter-spacing:.12em;color:#E8D8D0}
-.radio .rlive{display:inline-flex;align-items:center;gap:6px;color:#a9998a;font-size:.85em}
-.radio .rlive i{width:8px;height:8px;border-radius:50%;background:#6f665d}
-.radio.on .rlive i{background:#d0705c;animation:pulse 1.4s ease-in-out infinite}
-.radio.on .rlive{color:#E8D8D0}
-.radio.wait .rlive i{background:#D2B27A;animation:pulse .8s ease-in-out infinite}
-.radio.err .rlive i{background:#d0705c}
-.radio input[type=range]{width:clamp(70px,7vw,120px);accent-color:#D2B27A}
-.radio .rvol{min-width:3.2em;text-align:right;color:#D2B27A}
-.radio a{color:#a9998a;text-decoration:none;font-size:.85em}.radio a:hover{color:#D2B27A}
-.radio.bloq .rp{animation:chama 1.6s ease-in-out infinite;background:#91784E;color:#130f0a}
-@keyframes chama{50%{box-shadow:0 0 0 6px rgba(210,178,122,.35)}}
-.tvf2 .radio{letter-spacing:normal;text-transform:none;padding:2px 12px 2px 4px}.tvf2 .radio button{min-height:30px;min-width:30px}.tvf2 .radio .rp{width:32px;height:32px}
-.tvf2{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#91784E;font-size:clamp(10px,1.3vh,14px);letter-spacing:.14em;text-transform:uppercase}
-@media (max-width:600px){.radio input[type=range],.radio a{display:none}}
-/* TVs antigas sem CSS grid */
-@supports not (display:grid){
-  .quad{display:-webkit-box;display:flex;flex-wrap:wrap;height:100%}
-  .q{width:49%;height:48.5%;margin:0 1% 1% 0;float:left}
-  .it{display:flex;justify-content:space-between;align-items:baseline}
-  .it .mu{flex:1;margin:0 10px}
-  .ind{display:flex}.ind div{flex:1;margin-right:8px}
-  .stp{display:flex}.stp div{flex:1;margin-right:5px}
-  .tv{display:flex;flex-direction:column}.tv .quad{flex:1}
-}
-
-.tip{position:absolute;pointer-events:none;background:#0b0907;border:1px solid var(--line2);border-radius:10px;padding:8px 12px;font-size:14px;white-space:nowrap;opacity:0;transition:opacity .15s;z-index:5}
-@media (max-width:1200px){.hero{grid-template-columns:1fr}.row3{grid-template-columns:1fr 1fr}}
-@media (max-width:900px){.row2,.row3{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.proc{grid-template-columns:1fr}.proc div::after{display:none}}
-@media (max-width:600px){.ring{grid-template-columns:1fr}.fig{max-width:300px;margin:0 auto}.ag{grid-template-columns:70px 1fr}.amt{grid-column:2;text-align:left}.clock{text-align:left}.ctl{justify-content:flex-start}.search{margin-left:0}
-  table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--gold);font-size:12px}.stack td:empty{display:none}}
-@media (prefers-reduced-motion:no-preference){.arc{transition:opacity .2s}.kpi,.card{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(10px)}}}
-
-/* Legibilidade TV */
-.ind div{overflow:hidden}.ind b{font-size:clamp(17px,2.5vw,30px);line-height:1.08;white-space:normal}
-.q.a .it{grid-template-columns:auto minmax(0,1fr) minmax(0,48%)}.q.a .it .vl.tx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.q.a .sp .fr{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}
-.q.a .sp .ms{gap:clamp(6px,1vw,16px)}.q.cmp .sp .ob{display:block}.q.cmp .spot{height:clamp(118px,18.5vh,210px)}
-.qfoot .pg{max-width:90px;overflow:hidden;flex-shrink:1;font-size:11px;white-space:nowrap;color:var(--mu)}
-.qfoot .bdg{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qtop h3{min-width:0}
-.sp .ey span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sp .ey span:last-child{flex:none}
-#andamento .who>span.obs-curta{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;color:var(--mu);font-size:12px}
-@media(max-width:900px){.tvh{flex-wrap:wrap}.ind b{font-size:clamp(20px,4vw,30px)}.q.a .it{grid-template-columns:auto minmax(0,1fr) minmax(0,43%)}}
-/* Ajustes finais de encaixe no modo TV */
-.q.d .it{--c1:max-content;column-gap:12px}
-.q.d .it .c1{font-size:clamp(10px,1.35vh,16px)}
-.q.a .spot{height:clamp(165px,23vh,253px)}
-.q.a .sp{gap:clamp(2px,.4vh,4px);padding-block:clamp(7px,1vh,12px)}
-.q.a .sp .ct{font-size:clamp(22px,3.3vh,43px)}
-.q.a .sp .ms b{font-size:clamp(15px,2.2vh,28px)}
-.q.a .sp .ms .hi b{font-size:clamp(18px,2.7vh,34px)}
-.q .sp .ms b{overflow:hidden;text-overflow:ellipsis}
-.ind b{font-size:clamp(17px,1.9vw,27px);white-space:nowrap}
-@media(max-width:900px){.ind b{font-size:clamp(18px,3.8vw,27px)}}
-
-
-/* VIDE | painel executivo 2027 — legibilidade, hierarquia e contraste */
-:root{--bg:#0b1012;--bg2:#101719;--card:#141d20;--card2:#182124;--line:#304044;--line2:#415257;--bronze:#b69a6d;--gold:#e3c58f;--cream:#faf5ec;--ink:#f5f3ec;--mut:#c0c8c7;--venc:#a9d6b2;--and:#f2cb86;--disp:#cbd9e3;--nao:#b5bdc2;--susp:#efa49a;--cd1:#172023;--cd2:#11191b;--ln:#344347;--ln2:#415257;--gd:#e3c58f;--cr:#faf5ec;--mu:#c0c8c7}
-html{scroll-behavior:smooth}
-body{background:#0b1012;background-image:radial-gradient(900px 440px at 85% -10%,rgba(184,147,91,.12),transparent 65%);font-size:16px;line-height:1.5}
-.wrap{max-width:1632px;padding:clamp(18px,2.3vw,40px) clamp(18px,3vw,52px)}
-.hd{align-items:center;gap:20px;border-bottom:1px solid var(--line);padding-bottom:20px}
-.hd::after{display:none}
-.logo{height:clamp(65px,6vw,100px)}
-.tt h1{font:600 clamp(35px,3.5vw,58px)/1.06 var(--serif);letter-spacing:-.018em}
-.tt p{font:500 clamp(13px,1vw,17px)/1.4 var(--sans);color:var(--mut)}
-.vide-kicker{display:block;color:var(--gold);font:700 11px/1.3 var(--sans);letter-spacing:.2em;margin-bottom:8px}
-.clock b{font-size:clamp(24px,2.4vw,42px)}
-.ctl{width:auto;max-width:100%;justify-content:flex-end;margin-top:0}
-.btn{background:var(--card2);border-color:var(--line2);color:var(--cream);font-weight:600}
-.btn:hover{background:#293436}
-.lead{max-width:none;color:var(--mut);font-size:clamp(15px,1vw,18px);margin:18px 0 12px;font-weight:400}
-.vide-jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
-.vide-jump a{border:1px solid var(--line2);padding:9px 15px;border-radius:999px;color:var(--cream);text-decoration:none;font-size:13px;font-weight:600;background:#172023}
-.vide-jump a:hover,.vide-jump a:focus-visible{border-color:var(--gold);background:#253136;outline:none}
-.vide-section-heading{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;margin:32px 0 14px}
-.vide-section-heading h2{font:600 clamp(28px,2.5vw,41px)/1.1 var(--serif);color:var(--cream)}
-.vide-section-heading p{color:var(--mut);font-size:14px;max-width:64ch;margin:0}
-.vide-eyebrow{color:var(--gold);font:700 11px/1.4 var(--sans);letter-spacing:.18em;margin:0 0 8px}
-.vide-finance{background:linear-gradient(125deg,#27312f,#1b2526 52%,#141c1f);border:1px solid #66715f;border-top:3px solid var(--gold);border-radius:22px;padding:clamp(22px,2.6vw,40px);box-shadow:0 18px 46px rgba(0,0,0,.24);scroll-margin-top:18px}
-.vide-finance-header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.vide-finance h2{font:600 clamp(29px,3vw,47px)/1.1 var(--serif);color:var(--cream);margin:0 0 6px}
-.vide-finance .sub{margin:0;color:#cbd0cb;max-width:66ch;font-size:clamp(13px,1vw,16px)}
-.vide-finance .vide-supervalue{font:600 clamp(37px,5vw,74px)/1.08 var(--serif);color:#f8e5bd;white-space:nowrap;letter-spacing:-.025em}
-.vide-finance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:25px}
-.vide-metric{background:rgba(8,15,17,.52);border:1px solid #40504f;border-radius:16px;padding:clamp(16px,1.6vw,24px)}
-.vide-metric .metric-label{display:block;color:#d2d7d4;font:600 clamp(13px,1vw,16px) var(--sans);margin-bottom:6px}
-.vide-metric strong{display:block;font:600 clamp(28px,2.8vw,46px)/1.12 var(--serif);white-space:nowrap}
-.vide-metric.won strong{color:var(--venc)}
-.vide-metric.processing strong{color:var(--gold)}
-.vide-metric small{display:block;margin-top:8px;color:#c3ccca;font-size:12px;line-height:1.45}
-.vide-explain{display:flex;gap:10px;align-items:flex-start;border-top:1px solid #475854;padding-top:16px;margin-top:20px;color:#d3d8d3;font-size:13px}
-.vide-explain b{color:var(--gold);white-space:nowrap}
-.vide-quickstats{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
-.vide-quickstats span{padding:8px 12px;background:#111b1d;color:var(--mut);border:1px solid var(--line);border-radius:9px;font-size:13px}
-.vide-quickstats strong{color:var(--cream);font-weight:700}
-.vide-contracts{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.35fr);gap:18px;align-items:start;scroll-margin-top:18px}
-.vide-contracts .card{min-width:0}
-.vide-contract-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:520px;overflow:auto}
-.vide-contract-list li{padding:14px 16px;border:1px solid var(--line);background:#10191b;border-radius:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px}
-.vide-contract-list .ct-title{font-weight:700;color:var(--cream);font-size:15px}
-.vide-contract-list .ct-note{display:block;color:var(--mut);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
-.vide-contract-list .ct-status{display:inline-block;margin-top:5px;padding:3px 8px;border:1px solid #52655c;border-radius:5px;color:#bfe4c6;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.035em}
-.vide-contract-list .ct-status.pending{border-color:#76644c;color:#f0cc8d}
-.vide-contract-list .ct-value{font:600 clamp(18px,1.45vw,25px)/1.2 var(--serif);color:var(--cream);white-space:nowrap;text-align:right}
-.vide-side-help{border-radius:16px;border:1px solid #4b5250;background:#192224;padding:22px}
-.vide-side-help h3{font:600 27px/1.1 var(--serif);margin-bottom:12px;color:var(--cream)}
-.vide-side-help p{font-size:13px;color:var(--mut);margin:0 0 14px}
-.vide-side-help .vh-step{border-top:1px solid var(--line2);padding:11px 0;display:grid;grid-template-columns:25px 1fr;gap:10px;font-size:13px}
-.vide-side-help .vh-step strong{color:var(--gold)}
-.vide-side-help .vh-step span{color:var(--cream)}
-.row2{margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr))}
-.card{background:#151e21;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 24px rgba(0,0,0,.12)}
-.card h2{font-size:clamp(25px,2vw,34px)}
-.card .sub{font-size:clamp(13px,.95vw,15px);color:var(--mut)}
-.ag{background:#10191b;border-color:#304044;padding:15px 18px;gap:14px}
-.who b{font-weight:650}
-.hero{grid-template-columns:minmax(0,4.5fr) minmax(0,7.5fr);margin-top:0}
-.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
-.kpi{background:#10191b;min-height:160px}
-.kpi .n{font:600 clamp(41px,4vw,70px)/1.08 var(--serif)}
-.kpi .v{font-size:clamp(15px,1.1vw,20px)}
-.legend li{font-size:15px}
-table{font-size:14px}
-th{color:var(--gold);font-weight:700}
-td{padding:12px 10px}
-#lista{scroll-margin-top:24px}
-.tv{background:#0b1215;grid-template-rows:auto auto minmax(0,1fr) auto;gap:clamp(8px,1.1vh,14px)}
-.tvh{border-color:#53605a}
-.tvh .lab b{font-size:clamp(25px,3.3vh,40px)}
-.vide-tv-finance{display:flex;gap:clamp(16px,2vw,35px);align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(100deg,#26322e,#131e21);border:1px solid #63705f;border-left:5px solid var(--gold);border-radius:14px;padding:clamp(12px,1.6vh,21px) clamp(18px,1.8vw,30px);color:var(--cream)}
-.vide-tv-finance .tv-main{flex:1 1 290px;min-width:0}
-.vide-tv-finance small{display:block;color:#d6d9d2;font-size:clamp(12px,1.55vh,17px);font-weight:650;letter-spacing:.025em}
-.vide-tv-finance .tv-main strong{font:600 clamp(34px,4.5vh,66px)/1.05 var(--serif);color:#f7e5bf;white-space:nowrap}
-.vide-tv-finance .tv-secondary{flex:0 1 auto;min-width:180px}
-.vide-tv-finance .tv-secondary strong{font:600 clamp(22px,3vh,38px)/1.1 var(--serif);color:var(--gold)}
-.vide-tv-finance .tv-summary{flex:1 1 200px;max-width:340px;font-size:clamp(12px,1.4vh,16px);color:#d4dbd5;line-height:1.35}
-.q{background:#151f22;border-top-width:3px;padding:clamp(11px,1.4vh,18px) clamp(14px,1.5vw,24px)}
-.qtop .lb{font-size:clamp(12px,1.65vh,19px);box-shadow:none}
-.qtop h3{font-size:clamp(18px,2.35vh,31px)}
-.qtop .tot{font-size:clamp(17px,2.4vh,30px)}
-.tv .ct{font-size:clamp(21px,3.2vh,40px)}
-.tv .ob{font-size:clamp(12px,1.6vh,19px)}
-@media(max-width:1150px){.vide-contracts{grid-template-columns:1fr}.vide-side-help{display:none}.hero{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.hd .ctl{width:100%;justify-content:flex-start}}
-@media(max-width:790px){.wrap{padding:16px}.hd{gap:12px}.hd .clock{display:none}.tt h1{font-size:35px}.vide-finance-grid{grid-template-columns:1fr}.vide-finance .vide-supervalue{font-size:clamp(34px,9vw,60px)}.vide-jump{gap:6px}.vide-jump a{font-size:12px}.row2{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.vide-contract-list li{grid-template-columns:1fr}.vide-contract-list .ct-value{text-align:left}.vide-explain{flex-direction:column}.tv{overflow:auto;grid-template-rows:auto auto auto}.vide-tv-finance .tv-summary{display:none}.quad{grid-template-columns:1fr;grid-template-rows:none}}
-@media(max-width:470px){.kpis{grid-template-columns:1fr 1fr}.kpi{min-height:145px;padding:13px}.kpi .n{font-size:42px}.vide-finance{padding:20px}.vide-metric strong{font-size:31px}.vide-tv-finance .tv-main strong{font-size:35px}.logo{height:62px}}
-
+:root{--bg:#0c1114;--panel:#141c20;--panel2:#182226;--panel3:#10181b;--line:#344148;--line2:#46555b;--ink:#f6f4ef;--mut:#bcc5c7;--soft:#899ba2;--gold:#d7b985;--gold2:#bca173;--green:#b5d7bb;--amber:#e7c68d;--red:#ecb4aa;--blue:#b9cfe0;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button:disabled{cursor:default;opacity:.5}h1,h2,h3,p{margin-top:0}h1,h2,h3{line-height:1.12}h1,h2,.serif,.hero-number{font-family:Georgia,"Times New Roman",serif}h1{font-size:clamp(27px,2.8vw,43px);font-weight:500;letter-spacing:-.02em;margin:2px 0 0}h2{font-size:clamp(24px,2vw,34px);font-weight:500;margin-bottom:8px}h3{font-size:19px;font-weight:600;margin-bottom:8px}.muted{color:var(--mut)}.tiny{font-size:12px}.eyebrow{display:block;color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}.shell{max-width:1580px;margin:auto;padding:0 36px 70px}.top{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 0 22px;border-bottom:1px solid var(--line)}.identity{display:flex;align-items:center;gap:22px}.logo{width:68px;height:78px;object-fit:contain}.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}.button{border:1px solid var(--line2);border-radius:11px;min-height:42px;padding:10px 16px;background:var(--panel);color:var(--ink);font-size:13px;font-weight:700}.button:hover{background:var(--panel2);border-color:var(--gold2)}.button.gold{background:var(--gold);color:#171815;border-color:var(--gold);font-weight:800}.button.gold:hover{background:#ebce9d}.updated{text-align:right;font-size:12px;color:var(--mut);max-width:185px}.updated strong{display:block;color:var(--ink);font-size:13px}.statusdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#9bc9a8;margin-right:6px}.tabs{display:flex;gap:4px;padding:16px 0 24px;border-bottom:1px solid var(--line);margin-bottom:30px}.tab{background:transparent;border:0;border-bottom:2px solid transparent;color:var(--mut);padding:11px 20px;font-weight:700;font-size:14px}.tab[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}.tab:hover{color:var(--ink)}.view[hidden]{display:none!important}.sectionhead{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin:30px 0 17px}.sectionhead p{max-width:600px;color:var(--mut);font-size:14px;margin:0}.sectionhead .eyebrow{margin:0 0 5px}.summaryhero{border:1px solid #7a6b52;border-top:3px solid var(--gold);background:linear-gradient(105deg,#27302d,#192125 68%,#141d20);border-radius:22px;padding:clamp(22px,2.9vw,46px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(360px,1fr);gap:34px;align-items:center}.summaryhero h2{font-family:Georgia,serif;font-size:clamp(28px,2.2vw,40px);margin:8px 0 12px}.summaryhero p{max-width:550px;color:#d1d5d1;font-size:15px;margin-bottom:0}.hero-number{font-size:clamp(40px,4.1vw,72px);line-height:1.02;font-weight:600;color:#f0d7a5;white-space:nowrap;letter-spacing:-.035em}.hero-caption{margin-top:10px;color:#d4d6d0;font-size:13px}.hero-right{text-align:right}.summarygrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}.metric{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:20px 21px;min-width:0}.metric .label{font-size:13px;color:var(--mut);font-weight:650;min-height:40px}.metric .value{font-family:Georgia,serif;font-size:clamp(23px,2.15vw,40px);line-height:1.2;white-space:nowrap;margin:7px 0;color:var(--ink)}.metric .hint{font-size:12px;color:var(--mut)}.metric.strong .value{color:var(--green)}.metric.pending .value{color:var(--gold)}.row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;min-width:0}.cardhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:16px}.cardhead h3{margin:0}.cardhead a{color:var(--gold);font-size:13px;text-decoration:none;font-weight:700}.list{list-style:none;padding:0;margin:0}.listitem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}.listitem:last-child{border-bottom:0;padding-bottom:0}.itemtitle{font-weight:700;font-size:15px;color:var(--ink)}.itemsub{display:block;color:var(--mut);font-size:12px;margin-top:4px;line-height:1.5}.itemval{font-family:Georgia,serif;font-size:22px;white-space:nowrap;text-align:right}.empty{font-size:14px;color:var(--mut);padding:16px 0}.stagegrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.stagebox{border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:16px;text-align:left}.stagebox strong{display:block;font-size:34px;font-family:Georgia,serif;line-height:1.2}.stagebox span{display:block;font-size:12px;color:var(--mut);margin-top:4px}.stagebox:hover{border-color:var(--gold)}.stagebar{height:5px;margin-top:13px;background:#253138;border-radius:5px;overflow:hidden}.stagebar i{display:block;height:100%;background:var(--gold);border-radius:5px}.sectionintro{color:var(--mut);font-size:14px;max-width:900px}.filterbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:20px 0}.field{background:var(--panel2);border:1px solid var(--line2);border-radius:11px;min-height:44px;color:var(--ink);padding:10px 14px;min-width:175px}.field.search{flex:1;min-width:240px}.resultcount{margin-left:auto;font-size:13px;color:var(--mut)}.tablewrap{border:1px solid var(--line);border-radius:16px;overflow:auto;background:var(--panel)}table{width:100%;border-collapse:collapse;text-align:left}thead th{position:sticky;top:0;background:#1b272b;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.065em;padding:15px 18px;white-space:nowrap;z-index:1}tbody td{border-top:1px solid var(--line);padding:15px 18px;vertical-align:middle;font-size:14px}tbody tr{cursor:pointer}tbody tr:hover{background:#223034}td.num,th.num{text-align:right;white-space:nowrap}.table-title{font-weight:700;font-size:14px}.table-sub{color:var(--mut);font-size:12px;display:block;margin-top:3px;max-width:410px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.badge{display:inline-block;padding:5px 9px;border-radius:7px;border:1px solid var(--line2);color:var(--ink);font-size:11px;font-weight:750;white-space:nowrap}.badge.win{color:#c4e8cb;border-color:#57735c}.badge.formal{color:#f3d29e;border-color:#927347}.badge.future{color:#c6e2fa;border-color:#557086}.badge.other{color:#c8d0d4}.badge.suspend{color:#f0b6aa;border-color:#92665e}.contractcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:20px}.contract{background:var(--panel);border:1px solid var(--line);padding:23px;border-radius:16px;min-width:0}.contracttop{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.contract h3{font-size:19px;margin:12px 0 5px}.contract .amount{font-family:Georgia,serif;font-size:clamp(21px,2.1vw,31px);white-space:nowrap;color:var(--ink)}.contract .object{font-size:13px;color:var(--mut);min-height:40px}.contract .note{margin:14px 0 0;padding-top:13px;border-top:1px solid var(--line);font-size:13px;color:#d3d9dc;line-height:1.6}.contract .meta{font-size:12px;color:var(--mut)}.contract .open{margin-top:14px;color:var(--gold);border:0;background:transparent;padding:0;font-size:13px;font-weight:700}.contract:hover{border-color:#65716d}.explain{margin-top:18px;padding:15px 18px;background:#1a2527;border:1px solid var(--line);color:var(--mut);border-radius:12px;font-size:13px}.layoutfooter{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:42px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}.drawer{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:30;display:flex;justify-content:flex-end}.drawer[hidden]{display:none}.drawerpanel{background:#172126;border-left:1px solid #536067;height:100%;width:min(650px,100%);overflow:auto;padding:32px 34px}.drawerhead{display:flex;justify-content:space-between;align-items:center}.drawer h2{margin:26px 0 12px}.drawer p{color:#d4d9dc}.drawer dl{display:grid;grid-template-columns:140px 1fr;gap:12px 16px;font-size:14px}.drawer dt{color:var(--mut)}.drawer dd{margin:0}.drawer .obs{white-space:pre-wrap;overflow-wrap:anywhere;background:#10191c;border-radius:11px;padding:16px;font-size:13px;line-height:1.8}.close{background:transparent;border:1px solid var(--line2);color:var(--ink);border-radius:8px;font-size:20px;width:38px;height:38px}.tv{position:fixed;inset:0;z-index:50;background:#0b1114;display:flex;flex-direction:column;padding:clamp(20px,2.5vw,40px) clamp(26px,3.4vw,60px);overflow:hidden}.tv[hidden]{display:none}.tvhead{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:20px;gap:24px;flex-shrink:0}.tvbrand{display:flex;align-items:center;gap:18px}.tvbrand img{height:52px;width:48px;object-fit:contain}.tvbrand b{font-family:Georgia,serif;font-size:clamp(21px,2.2vw,32px);font-weight:500}.tvbrand small{display:block;color:var(--gold);letter-spacing:.09em;font-size:11px;margin-top:3px}.tvclock{text-align:right;color:var(--ink);font-size:27px;font-family:Georgia,serif}.tvclock small{display:block;font-family:Arial,sans-serif;color:var(--mut);font-size:12px}.tvbody{flex:1;min-height:0;display:flex;align-items:stretch;padding:clamp(22px,3vw,52px) 0}.slide{display:none;width:100%;height:100%;min-height:0}.slide.active{display:flex;flex-direction:column;justify-content:center}.tvlabel{font-size:clamp(12px,1.1vw,18px);letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:750;margin-bottom:17px}.tvtitle{font-family:Georgia,serif;font-size:clamp(34px,4.2vw,72px);font-weight:500;line-height:1.06;margin-bottom:22px}.tvmoney{font-family:Georgia,serif;font-size:clamp(64px,8vw,132px);letter-spacing:-.04em;color:#f2d6a4;line-height:1;margin:12px 0 36px;white-space:nowrap}.tvgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.tvstat{border:1px solid #53605e;background:#192327;border-radius:16px;padding:26px 30px}.tvstat .small{font-size:clamp(14px,1.35vw,22px);color:var(--mut)}.tvstat strong{display:block;font-family:Georgia,serif;font-size:clamp(31px,3.7vw,65px);font-weight:500;margin-top:11px;line-height:1.1}.tvdisclaimer{margin-top:28px;font-size:clamp(13px,1.2vw,18px);color:var(--mut)}.tvrow{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.3fr) minmax(150px,.5fr);gap:20px;align-items:center;padding:clamp(12px,1.45vw,22px) 0;border-bottom:1px solid var(--line);font-size:clamp(15px,1.35vw,23px)}.tvrow b{font-weight:700}.tvrow .small{font-size:clamp(12px,1vw,17px);color:var(--mut);line-height:1.35}.tvrow strong{text-align:right;white-space:nowrap;font-family:Georgia,serif;font-size:clamp(23px,2.2vw,36px);font-weight:500}.tvfoot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:17px;gap:12px;flex-shrink:0}.tvcontrols{display:flex;gap:8px;align-items:center}.tvcontrols button{min-height:40px;background:var(--panel);color:var(--ink);border:1px solid var(--line2);border-radius:8px;padding:7px 13px;font-size:13px;font-weight:700}.tvcontrols button:hover{border-color:var(--gold)}.progress{display:flex;gap:6px;align-items:center}.progress span{width:44px;height:4px;border-radius:4px;background:#405057}.progress span.current{background:var(--gold)}.tvmeta{color:var(--mut);font-size:13px}.error{background:#34231f;border:1px solid #915b54;padding:16px;border-radius:10px;color:#ffe0d8;margin:16px 0}#state[hidden]{display:none}
+@media(max-width:1150px){.summaryhero{grid-template-columns:1fr}.hero-right{text-align:left}.summarygrid{grid-template-columns:repeat(2,minmax(0,1fr))}.stagegrid{grid-template-columns:repeat(3,minmax(0,1fr))}.top{align-items:flex-start}.updated{display:none}}@media(max-width:760px){.shell{padding:0 16px 60px}.top{padding:18px 0;flex-wrap:wrap}.identity{gap:12px}.logo{width:50px;height:58px}h1{font-size:29px}.actions{width:100%;justify-content:flex-start}.button{font-size:12px}.tabs{overflow:auto;white-space:nowrap;margin-bottom:20px}.tab{padding:11px 13px}.summaryhero{padding:23px}.hero-number{font-size:clamp(37px,9vw,62px)}.summarygrid{gap:10px}.metric{padding:16px}.metric .value{font-size:clamp(23px,6vw,36px)}.row2{grid-template-columns:1fr}.stagegrid{grid-template-columns:repeat(2,minmax(0,1fr))}.contractcards{grid-template-columns:1fr}.filterbar{align-items:stretch}.field{flex:1}.resultcount{margin-left:0;width:100%}.layoutfooter{flex-direction:column;align-items:flex-start}.tv{padding:18px}.tvbody{padding:24px 0}.tvtitle{font-size:35px}.tvmoney{font-size:clamp(41px,9vw,78px)}.tvgrid{grid-template-columns:1fr;gap:12px}.tvstat{padding:14px 18px}.tvstat strong{font-size:36px}.tvrow{grid-template-columns:1fr auto;gap:3px 12px}.tvrow .small{grid-column:1 / 2}.tvrow strong{grid-column:2;grid-row:1 / 3}.tvrow{font-size:15px}.tvrow strong{font-size:22px}.tvclock{display:none}.tvbrand b{font-size:23px}.tvfoot{flex-wrap:wrap}.tvmeta{font-size:11px}}@media(max-height:700px){.tvbody{padding:10px 0}.tvtitle{font-size:clamp(30px,3.5vw,52px);margin-bottom:12px}.tvmoney{font-size:clamp(48px,6.5vw,90px);margin:5px 0 18px}.tvstat{padding:15px}.tvstat strong{font-size:clamp(28px,3.2vw,48px)}.tvrow{padding:8px 0}.tvlabel{margin-bottom:8px}.tvdisclaimer{margin-top:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
-<script>
-/* substitutos para navegadores de TV antigos (Samsung/LG) */
-(function(){
-  var EP=window.Element&&Element.prototype;
-  if(EP&&!EP.matches){EP.matches=EP.msMatchesSelector||EP.webkitMatchesSelector||function(s){var m=(this.document||this.ownerDocument).querySelectorAll(s),i=m.length;while(--i>=0&&m.item(i)!==this){}return i>-1;};}
-  if(EP&&!EP.closest){EP.closest=function(s){var el=this;while(el&&el.nodeType===1){if(el.matches(s))return el;el=el.parentElement||el.parentNode;}return null;};}
-  if(EP&&!EP.toggleAttribute){EP.toggleAttribute=function(n,f){if(f===undefined)f=!this.hasAttribute(n);if(f)this.setAttribute(n,'');else this.removeAttribute(n);return f;};}
-  if(!window.ResizeObserver){window.ResizeObserver=function(cb){var els=[],self=this,t=0;function fire(){cb(els.map(function(e){return {target:e};}),self);}
-    window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fire,150);});
-    this.observe=function(e){els.push(e);setTimeout(fire,0);};this.unobserve=function(e){els=els.filter(function(x){return x!==e;});};this.disconnect=function(){els=[];};};}
-  function fixScroll(o,name){var orig=o[name];if(!orig)return;o[name]=function(a,b){if(a&&typeof a==='object'){try{return orig.call(this,a);}catch(e){return orig.call(this,a.left||0,a.top||0);}}return orig.apply(this,arguments);};}
-  try{var tst=document.createElement('div');tst.scrollTo({top:0});}catch(e){fixScroll(window,'scrollTo');fixScroll(window,'scrollBy');if(EP){fixScroll(EP,'scrollTo');}}
-  if(EP&&!EP.scrollTo){EP.scrollTo=function(a,b){if(a&&typeof a==='object'){if(a.top!=null)this.scrollTop=a.top;if(a.left!=null)this.scrollLeft=a.left;}else{this.scrollLeft=a;this.scrollTop=b;}};}
-})();
-</script>
-<script>
-window.vdFs=function(){return !!(document.fullscreenElement||document.webkitFullscreenElement||document.webkitCurrentFullScreenElement||document.webkitIsFullScreen||document.mozFullScreenElement||document.msFullscreenElement);};
-window.vdEntrarFs=function(){var d=document.documentElement;var f=d.requestFullscreen||d.webkitRequestFullscreen||d.webkitRequestFullScreen||d.mozRequestFullScreen||d.msRequestFullscreen;if(!f)return false;try{var r=f.call(d);if(r&&r.catch)r.catch(function(){});}catch(e){return false;}return true;};
-window.vdSairFs=function(){var f=document.exitFullscreen||document.webkitExitFullscreen||document.webkitCancelFullScreen||document.mozCancelFullScreen||document.msExitFullscreen;if(f){try{var r=f.call(document);if(r&&r.catch)r.catch(function(){});}catch(e){}}};
-window.vdAlternarFs=function(){if(window.vdFs())window.vdSairFs();else window.vdEntrarFs();};
-</script>
-<script>
-window.onerror=function(msg,src,lin){try{var d=document.getElementById('tvErro');if(!d){d=document.createElement('div');d.id='tvErro';d.style.cssText='position:fixed;left:10px;bottom:10px;z-index:99;background:#3a1510;color:#ffd9cf;font:14px sans-serif;padding:8px 12px;border-radius:8px;max-width:90%';document.body.appendChild(d);}d.textContent='Erro no painel: '+msg+' (linha '+lin+')';}catch(e){}};
-</script>
-<script>
-window.VDView=(function(){
-function clock(now){return new Date((now||new Date()).getTime()-3*3600000).toISOString().slice(0,16);}
-function future(r,now){var t=clock(now);if(!r.data)return false;return r.data>t.slice(0,10)||(r.data===t.slice(0,10)&&(!r.hora||r.data+'T'+r.hora.slice(0,5)>=t));}
-function agenda(r,now){return (r.etapa==='A disputar'||(r.etapa==='Em andamento'&&/retomada|reabertura|reabert[ao]/i.test(r.situacao||'')))&&future(r,now);}
-function phase(s){s=(s||'').toLowerCase();if(/^homologad[oa]/.test(s))return 4;if(/^adjudicad[oa]/.test(s))return 3;if(/recurso|contrarraz|habilita[dç]|dilig[êe]ncia|arrematad/.test(s)&&!/não confirmad[ao]|não iniciad[ao]|proposta preparada|proposta cadastrada/.test(s))return 2;return 0;}
-return {clock:clock,future:future,agenda:agenda,phase:phase};
-})();
-</script></head>
+</head>
 <body>
-<div class="wrap" id="topo">
-  <header class="hd">
-    <img class="logo" src="logo.png" alt="VIDE Construtora">
-    <div class="tt">
-      <span class="vide-kicker">VIDE CONSTRUTORA · CENTRO DE CONTROLE</span><h1>Licitações e Contratos</h1>
-      <p id="upd">Carteira da VIDE Construtora</p>
-    </div>
-    <div class="clock"><b id="hora">—</b><span id="dia">—</span></div>
-    <div class="ctl">
-      <div id="radioHome"><div class="radio" id="radio" role="group" aria-label="Rádio Gospel">
-        <button type="button" class="rp" id="rPlay" aria-label="Tocar Rádio Gospel">▶</button>
-        <span class="rnm">RÁDIO GOSPEL</span>
-        <span class="rlive"><i></i><span id="rSt">desligada</span></span>
-        <button type="button" id="rMenos" aria-label="Diminuir volume">−</button>
-        <input type="range" id="rVol" min="0" max="100" step="5" value="30" aria-label="Volume da rádio">
-        <button type="button" id="rMais" aria-label="Aumentar volume">+</button>
-        <span class="rvol" id="rVolTx">30%</span>
-        <a href="https://www.radiogospel.org/" target="_blank" rel="noopener">radiogospel.org ↗</a>
-      </div></div>
-    
-      <button class="btn" id="bTV" type="button">▶ Modo TV (apresentação)</button>
-      <button class="btn" id="bFull" type="button">⛶ Tela cheia</button>
-      <button class="btn" id="bAuto" type="button" aria-pressed="false">▶ Rolagem automática (TV)</button>
-    </div>
-  </header>
-
-  <p class="lead" id="lead"></p>
-<nav class="vide-jump" aria-label="Ir para seção do painel"><a href="#carteiraComercial">Visão financeira</a><a href="#contratosTopo">Contratos</a><a href="#agendaTopo">Próximas disputas</a><a href="#etapasTopo">Panorama geral</a><a href="#lista">Todas as licitações</a></nav>
-
-  <section class="vide-finance" id="carteiraComercial" aria-labelledby="financeTitle">
-  <div class="vide-finance-header">
-    <div>
-      <p class="vide-eyebrow">01 / POSIÇÃO COMERCIAL</p>
-      <h2 id="financeTitle">O que já conquistamos e o que falta formalizar</h2>
-      <p class="sub">Valor de propostas com resultado ou encaminhamento contratual documentado. Não confundir com faturamento, empenho ou homologação de todos os processos.</p>
-    </div>
-    <div><span class="vide-eyebrow" style="display:block;text-align:right">CARTEIRA COMERCIAL MONITORADA</span><strong class="vide-supervalue" id="valorCarteiraComercial">—</strong></div>
-  </div>
-  <div class="vide-finance-grid">
-    <div class="vide-metric won"><span class="metric-label">Resultados vencidos / contratações documentadas</span><strong id="valorVencidasContratos">—</strong><small>Grupo “Vencida” do painel. Verificar a homologação individualmente.</small></div>
-    <div class="vide-metric processing"><span class="metric-label">Contratos e instrumentos em formalização</span><strong id="valorFormalizacao">—</strong><small>Documentos encaminhados pela Administração. Assinatura ou empenho podem estar pendentes.</small></div>
-  </div>
-  <div class="vide-quickstats"><span><strong id="visaoAtivos">—</strong> processos ativos</span><span><strong id="visaoArquivados">—</strong> arquivados fora dos cálculos</span><span>Conferência documental por processo</span></div>
-  <div class="vide-explain"><b>COMO LER</b><span>O valor total soma dois grupos distintos, sem duplicar licitações. Taciba permanece arquivada. Valores de atas de registro de preços não representam recebimento garantido.</span></div>
+<div class="shell">
+<header class="top">
+ <div class="identity"><img src="logo.png" class="logo" alt="VIDE Construtora"><div><span class="eyebrow">VIDE CONSTRUTORA · GESTÃO EXECUTIVA</span><h1>Licitações e Contratos</h1></div></div>
+ <div class="actions"><div class="updated"><span id="syncBadge"><span class="statusdot"></span> Dados carregados</span><strong id="updated">—</strong></div><button class="button" id="refresh" type="button">Atualizar dados</button><button class="button gold" id="present" type="button">Modo apresentação</button></div>
+</header>
+<nav class="tabs" role="tablist" aria-label="Navegação principal">
+ <button type="button" role="tab" class="tab" id="tab-overview" data-view="overview" aria-selected="true" aria-controls="view-overview">Visão geral</button>
+ <button type="button" role="tab" class="tab" id="tab-contracts" data-view="contracts" aria-selected="false" aria-controls="view-contracts">Contratos</button>
+ <button type="button" role="tab" class="tab" id="tab-processes" data-view="processes" aria-selected="false" aria-controls="view-processes">Licitações</button>
+</nav>
+<div id="state" class="error" role="status" hidden></div>
+<main>
+<section class="view" id="view-overview" role="tabpanel" aria-labelledby="tab-overview">
+ <div class="summaryhero">
+  <div><span class="eyebrow">RESUMO EXECUTIVO</span><h2>Uma visão clara dos resultados da VIDE</h2><p>A carteira comercial inclui resultados documentados e contratos em formalização, exibidos separadamente. Não equivale ao total homologado nem ao valor recebido.</p></div>
+  <div class="hero-right"><span class="eyebrow">CARTEIRA COMERCIAL MONITORADA</span><div class="hero-number" id="totalCommercial">—</div><div class="hero-caption">Soma sem duplicidade e sem processos arquivados</div></div>
+ </div>
+ <div class="summarygrid">
+  <div class="metric strong"><div class="label">Resultados e contratações documentadas</div><div class="value" id="sumWon">—</div><div class="hint" id="nWon">—</div></div>
+  <div class="metric pending"><div class="label">Instrumentos em formalização</div><div class="value" id="sumFormal">—</div><div class="hint" id="nFormal">—</div></div>
+  <div class="metric"><div class="label">Próximas disputas</div><div class="value" id="nFuture">—</div><div class="hint">Datas previstas nos editais</div></div>
+  <div class="metric"><div class="label">Processos ativos</div><div class="value" id="nActive">—</div><div class="hint" id="nArchive">—</div></div>
+ </div>
+ <div class="sectionhead"><div><span class="eyebrow">PRIORIDADES</span><h2>O que precisa de atenção</h2></div><p>Os contratos em formalização aparecem antes dos processos futuros.</p></div>
+ <div class="row2">
+  <div class="card"><div class="cardhead"><h3>Contratos em formalização</h3><a href="#view-contracts" data-goto="contracts">Ver todos</a></div><ul class="list" id="homeContracts"></ul></div>
+  <div class="card"><div class="cardhead"><h3>Próximas sessões</h3><a href="#view-processes" data-goto="processes">Ver licitações</a></div><ul class="list" id="homeAgenda"></ul></div>
+ </div>
+ <div class="sectionhead"><div><span class="eyebrow">PANORAMA</span><h2>Distribuição dos processos</h2></div><p>As classificações jurídicas e financeiras são verificadas separadamente.</p></div>
+ <div class="stagegrid" id="stages"></div>
 </section>
-<section class="vide-section-heading" id="contratosTopo"><div><p class="vide-eyebrow">02 / ACOMPANHAMENTO CONTRATUAL</p><h2>Contratos em acompanhamento</h2></div><p>Veja o estágio e o que ainda falta comprovar. Toque na linha na lista completa para consultar o histórico.</p></section>
-<section class="vide-contracts" aria-labelledby="contractsTitle">
-  <div class="card">
-    <h2 id="contractsTitle">Situação por município <span id="contratosCount" style="font:600 14px var(--sans);color:var(--mut)"></span></h2>
-    <p class="sub">Vencidas e instrumentos em formalização, sem processos arquivados.</p>
-    <ul class="vide-contract-list" id="contratosLista"><li>Consultando os contratos...</li></ul>
-  </div>
-  <aside class="vide-side-help">
-    <p class="vide-eyebrow">LEGENDA DE EVOLUÇÃO</p>
-    <h3>Cada etapa tem um significado</h3>
-    <p>Uma proposta aceita não é automaticamente homologada, e um contrato encaminhado ainda pode depender de assinatura.</p>
-    <div class="vh-step"><strong>01</strong><span><b>Resultado</b> — classificação e habilitação.</span></div>
-    <div class="vh-step"><strong>02</strong><span><b>Adjudicação</b> — ato formal de atribuição.</span></div>
-    <div class="vh-step"><strong>03</strong><span><b>Homologação</b> — aprovação da autoridade.</span></div>
-    <div class="vh-step"><strong>04</strong><span><b>Contrato / ata</b> — verificar assinatura das partes.</span></div>
-    <div class="vh-step"><strong>05</strong><span><b>Empenho e O.S.</b> — documentos próprios.</span></div>
-  </aside>
+<section class="view" id="view-contracts" role="tabpanel" aria-labelledby="tab-contracts" hidden>
+ <div class="sectionhead"><div><span class="eyebrow">CONTROLE CONTRATUAL</span><h2>Resultados e contratos</h2></div><p>Consulte cada processo, o valor da proposta e o que consta como comprovado. Documentos encaminhados não implicam assinatura bilateral.</p></div>
+ <div class="explain">Os processos em formalização permanecem separados dos classificados como vencidos. Adjudicação, homologação, contrato, empenho e ordem de serviço são etapas diferentes.</div>
+ <div class="filterbar"><input id="contractSearch" class="field search" type="search" placeholder="Buscar município, edital ou objeto" aria-label="Buscar contratos"><select id="contractType" class="field" aria-label="Filtrar contratos"><option value="all">Todos os contratos</option><option value="formal">Em formalização</option><option value="won">Resultados documentados</option></select><span class="resultcount" id="contractCount"></span></div>
+ <div class="contractcards" id="contractCards"></div>
 </section>
-<section class="vide-section-heading" id="agendaTopo"><div><p class="vide-eyebrow">03 / AGENDA E PRAZOS</p><h2>Próximas disputas e processos pendentes</h2></div><p>Datas são mostradas quando confirmadas; o prazo de propostas não é automaticamente a hora da disputa.</p></section>
-<section class="row2">
-    <div class="card">
-      <h2>Próximas disputas</h2>
-      <p class="sub">Sessões marcadas, da mais próxima para a mais distante. Valor = estimado pela prefeitura.</p>
-      <ul class="agenda" id="agenda"></ul>
-    </div>
-    <div class="card">
-      <h2>Em andamento — acompanhamento</h2>
-      <p class="sub">Fase informada quando comprovada. Resultado e lance podem estar pendentes.</p>
-      <ul class="agenda" id="andamento"></ul>
-    </div>
-  </section>
-
-<section class="vide-section-heading" id="etapasTopo"><div><p class="vide-eyebrow">04 / PANORAMA DA CARTEIRA</p><h2>Distribuição das licitações</h2></div><p>Visualize onde estão os processos e utilize os indicadores para filtrar a relação completa.</p></section>
-<section class="hero">
-    <div class="card">
-      <h2>Onde está cada licitação</h2>
-      <p class="sub">O anel mostra a carteira inteira. Toque numa etapa para filtrar a lista.</p>
-      <div class="ring">
-        <div class="fig" id="ringBox"><svg id="ring" role="img" aria-label="Licitações por etapa"></svg><div class="tip" id="tip"></div></div>
-        <ul class="legend" id="legend"></ul>
-      </div>
-    </div>
-    <div>
-      <div class="kpis" id="kpis"></div>
-      <div class="card rate">
-        <div class="pct" id="ratePct">—</div>
-        <div class="meter" id="rateBar" aria-hidden="true"></div>
-        <p id="rateTxt"></p>
-      </div>
-    </div>
-  </section>
-  <section class="card" style="margin-top:clamp(14px,1.4vw,26px)">
-    <h2>Como uma licitação anda</h2>
-    <div class="proc">
-      <div><b>1 · Edital</b><span>A prefeitura publica a obra, o valor estimado e as regras.</span></div>
-      <div><b>2 · Sessão</b><span>As empresas dão lances; vence o menor preço válido.</span></div>
-      <div><b>3 · Habilitação</b><span>O órgão confere os documentos de quem ficou em 1º.</span></div>
-      <div><b>4 · Adjudicação</b><span>O objeto é entregue oficialmente à vencedora.</span></div>
-      <div><b>5 · Homologação</b><span>Aprovação final. Depois vem o contrato e a obra.</span></div>
-    </div>
-  </section>
-
-  <section class="row3">
-    <div class="card"><h2>Por estado</h2><p class="sub">Quantidade e valor estimado somado.</p><div class="bars" id="bUF"></div></div>
-    <div class="card"><h2>Por plataforma</h2><p class="sub">Portal onde a disputa acontece.</p><div class="bars" id="bPlat"></div></div>
-    <div class="card"><h2>Nosso desconto</h2><p class="sub">Desconto médio do lance sobre o estimado, por etapa.</p><div class="bars" id="bDesc"></div></div>
-  </section>
-
-  <section class="card" id="lista" style="margin-top:clamp(14px,1.4vw,26px)">
-    <h2>Lista completa</h2>
-    <p class="sub count" id="count"></p>
-    <div class="tools" id="chips"></div>
-    <div class="scroll">
-      <table class="stack">
-        <thead><tr><th data-s="n">Nº</th><th data-s="data" aria-sort="ascending">Data</th><th data-s="cidade">Cidade</th><th data-s="objeto">Objeto</th><th data-s="plataforma">Plataforma</th><th class="num" data-s="valor_estimado">Valor estimado</th><th class="num" data-s="desconto_pct">Desconto</th><th class="num" data-s="lance">Nosso lance</th><th data-s="etapa">Situação</th></tr></thead>
-        <tbody id="tbody"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <details>
-    <summary>Glossário — o que significa cada termo</summary>
-    <dl>
-      <div><dt>Valor estimado</dt><dd>Quanto a prefeitura calculou que a obra custa. É o teto da disputa.</dd></div>
-      <div><dt>Lance</dt><dd>O preço final que a VIDE ofereceu na sessão.</dd></div>
-      <div><dt>Desconto</dt><dd>Quanto o nosso lance ficou abaixo do valor estimado.</dd></div>
-      <div><dt>Habilitação</dt><dd>Conferência dos documentos da empresa mais bem colocada.</dd></div>
-      <div><dt>Adjudicação</dt><dd>O órgão declara oficialmente quem venceu.</dd></div>
-      <div><dt>Homologação</dt><dd>Aprovação final do processo; depois vem o contrato.</dd></div>
-      <div><dt>Recurso</dt><dd>Outra empresa contesta o resultado; a VIDE responde com contrarrazões.</dd></div>
-      <div><dt>Suspensa / revogada</dt><dd>Suspensão é temporária; revogação encerra o certame. Consulte a situação específica da licitação.</dd></div>
-      <div><dt>Inabilitado</dt><dd>Preço bom, mas algum documento não foi aceito.</dd></div>
-    </dl>
-  </details>
-
-  <section class="tv" id="tv" hidden>
-  <header class="tvh"><img src="logo.png" alt="VIDE Construtora"><div class="lab"><b>Painel de Licitações</b><span id="tvUpd">VIDE Construtora</span></div><button type="button" id="tvFull">⛶ Tela cheia</button><button type="button" id="tvExit">Painel completo</button><div class="ck"><b id="tvHora">—</b><span id="tvDia">—</span></div></header>
-  <div class="vide-tv-finance" id="tvCarteira" aria-label="Carteira comercial monitorada">
-  <div class="tv-main"><small>CARTEIRA COMERCIAL · RESULTADOS + FORMALIZAÇÃO</small><strong id="tvCarteiraTotal">—</strong></div>
-  <div class="tv-secondary"><small>EM FORMALIZAÇÃO</small><strong id="tvCarteiraFormalizacao">—</strong><small id="tvCarteiraQuantidade"></small></div>
-  <div class="tv-summary">Os valores de contratos pendentes não são apresentados como homologação confirmada. Processos arquivados ficam fora da soma.</div>
+<section class="view" id="view-processes" role="tabpanel" aria-labelledby="tab-processes" hidden>
+ <div class="sectionhead"><div><span class="eyebrow">OPERAÇÃO</span><h2>Relação de licitações</h2></div><p>Pesquisa por município, objeto, edital e número. Abra um processo para consultar o histórico e as ressalvas.</p></div>
+ <div class="filterbar"><input id="processSearch" type="search" class="field search" placeholder="Buscar município, edital, objeto..." aria-label="Pesquisar licitações"><select id="processStage" class="field" aria-label="Filtrar situação"><option value="all">Todas as situações</option><option value="Vencida">Vencidas</option><option value="Em andamento">Em andamento</option><option value="A disputar">A disputar</option><option value="Não vencida">Não vencidas</option><option value="Suspensa">Suspensas ou revogadas</option></select><select id="processSort" class="field" aria-label="Ordenar processos"><option value="dateAsc">Sessão mais próxima</option><option value="dateDesc">Sessão mais recente</option><option value="valueDesc">Maior valor estimado</option><option value="city">Município (A–Z)</option></select><span class="resultcount" id="processCount"></span></div>
+ <div class="tablewrap"><table><thead><tr><th>Município / edital</th><th>Objeto</th><th>Sessão</th><th>Situação</th><th class="num">Valor estimado</th><th class="num">Lance VIDE</th></tr></thead><tbody id="processRows"></tbody></table></div>
+ <div class="explain">Por segurança, registros arquivados por decisão da VIDE, incluindo Taciba, não entram nas contagens, na carteira ou nesta lista ativa. Permanecem preservados no arquivo original.</div>
+</section>
+</main>
+<footer class="layoutfooter"><span>VIDE Construtora · Inteligência em licitações e contratos</span><span>Dados: GitHub / dados.json · Atualização automática a cada 2 minutos</span></footer>
 </div>
-  <div class="quad">
-    <article class="q v" id="qv"><div class="qtop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span class="lb">GANHAMOS</span><h3><span>Obras vencidas</span></h3><span class="tot"></span></div><div class="spot"></div><div class="qb"><ul></ul></div><div class="qfoot"><span class="bdg">MUNICÍPIO · VALOR CONQUISTADO</span><span class="pg"></span><span class="qbar"><span></span></span></div></article>
-    <article class="q a" id="qa"><div class="qtop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg><span class="lb">EM DISPUTA</span><h3><span>Em acompanhamento</span></h3><span class="tot"></span></div><div class="spot"></div><div class="qb"><ul></ul></div><div class="qfoot"><span class="bdg">MUNICÍPIO · SITUAÇÃO</span><span class="pg"></span><span class="qbar"><span></span></span></div></article>
-    <article class="q d" id="qd"><div class="qtop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span class="lb">PRÓXIMAS</span><h3><span>Agenda de sessões</span></h3><span class="tot"></span></div><div class="spot"></div><div class="qb"><ul></ul></div><div class="qfoot"><span class="bdg">DATA · HORÁRIO · MUNICÍPIO</span><span class="pg"></span><span class="qbar"><span></span></span></div></article>
-    <article class="q r" id="qr"><div class="qtop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg><span class="lb">RESUMO GERAL</span><h3><span>Resultados</span></h3></div><div class="ind" id="tvInd"></div><div class="spot" id="rSpot"></div><div class="rsc" id="tvRsc"></div></article>
-  </div>
-  <footer class="tvf2"><span>VIDE Construtora · Painel de Licitações</span><span id="tvRadioSlot"></span></footer>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Detalhes da licitação" hidden><div class="drawerpanel"><div class="drawerhead"><span class="eyebrow">DETALHE DO PROCESSO</span><button type="button" id="drawerClose" class="close" aria-label="Fechar detalhes">×</button></div><div id="drawerContent"></div></div></div>
+<section class="tv" id="tv" aria-label="Apresentação executiva automática" hidden>
+ <header class="tvhead"><div class="tvbrand"><img src="logo.png" alt="VIDE Construtora"><div><b>Licitações e Contratos</b><small>VIDE CONSTRUTORA · APRESENTAÇÃO EXECUTIVA</small></div></div><div class="tvclock"><span id="tvClock">—</span><small id="tvDate">—</small></div></header>
+ <div class="tvbody">
+  <article class="slide active" id="slide0"><div class="tvlabel">01 / RESUMO EXECUTIVO</div><h2 class="tvtitle">Carteira comercial monitorada</h2><div class="tvmoney" id="tvTotal">—</div><div class="tvgrid"><div class="tvstat"><div class="small">Resultados e contratações documentadas</div><strong id="tvWon">—</strong></div><div class="tvstat"><div class="small">Instrumentos em formalização</div><strong id="tvFormal">—</strong></div></div><div class="tvdisclaimer">Indicador comercial, não homologação integral nem valor recebido. Processos arquivados excluídos.</div></article>
+  <article class="slide" id="slide1"><div class="tvlabel">02 / SITUAÇÃO CONTRATUAL</div><h2 class="tvtitle">Contratos que estamos acompanhando</h2><div id="tvContractRows"></div><div class="tvdisclaimer">Cada linha informa um estágio documentado; contratos em formalização ainda podem depender de assinaturas.</div></article>
+  <article class="slide" id="slide2"><div class="tvlabel">03 / AGENDA DE LICITAÇÕES</div><h2 class="tvtitle">Próximas sessões programadas</h2><div id="tvAgendaRows"></div><div class="tvdisclaimer">Datas sujeitas a retificações oficiais. Horário mostrado somente quando registrado para a sessão.</div></article>
+ </div>
+ <footer class="tvfoot"><div class="progress" id="tvProgress" aria-label="Progresso da apresentação"><span class="current"></span><span></span><span></span></div><span class="tvmeta" id="tvFooter">Apresentação automática · 12 segundos por tela</span><div class="tvcontrols"><button type="button" id="tvPrev" aria-label="Tela anterior">Anterior</button><button type="button" id="tvPause" aria-label="Pausar apresentação">Pausar</button><button type="button" id="tvNext" aria-label="Próxima tela">Próxima</button><button type="button" id="tvExit">Sair</button></div></footer>
 </section>
-<audio id="radioAudio" preload="none"></audio>
-<div class="dwbg" id="dwbg" hidden><aside class="dw" id="dw" role="dialog" aria-modal="true" aria-labelledby="dwT"><button class="btn x" type="button" id="dwX">✕ Fechar</button><span class="tag" id="dwTag"></span><h2 id="dwT"></h2><div class="sub" id="dwSub"></div><p class="obj" id="dwObj"></p><dl id="dwDl"></dl><div id="dwSteps"></div></aside></div>
-  <footer class="ft"><span>VIDE CONSTRUTORA • CONCRETIZAMOS SONHOS COM PROPÓSITO</span><span>(11) 92072-4475 · @videconstrutora · construtoravide@gmail.com</span></footer>
-</div>
-
 <script>
-/* Rádio Gospel — transmissão oficial publicada em radiogospel.org (uma única instância de áudio) */
-window.Radio = (() => {
-  const URL_STREAM = 'https://srv4.midiazdx.com.br:6868/stream';
-  const $ = id => document.getElementById(id);
-  const st = {get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }};
-  let tRetryAtivo = false, audio, box, desejado = st.get('vide-radio') !== 'off', tent = 0, tRetry = 0, tStall = 0, iniciado = false;
-  let vol = 30;
-  function estado(cls, txt) { box.classList.remove('on', 'wait', 'err', 'bloq'); if (cls) box.classList.add(cls); $('rSt').textContent = txt; }
-  function botao() { const toc = audio && !audio.paused; $('rPlay').textContent = toc ? '❚❚' : '▶'; $('rPlay').setAttribute('aria-label', toc ? 'Pausar Rádio Gospel' : 'Tocar Rádio Gospel'); }
-  function aplicaVol() { vol = Math.max(0, Math.min(100, vol)); audio.volume = vol / 100; $('rVol').value = vol; $('rVolTx').textContent = vol + '%'; }
-  function conectar() {
-    clearTimeout(tRetry);
-    if (!desejado) return;
-    estado('wait', tent ? 'reconectando…' : 'conectando…');
-    audio.src = URL_STREAM + (tent ? (URL_STREAM.indexOf('?') < 0 ? '?' : '&') + 'r=' + Date.now() : '');
-    let p; try { p = audio.play(); } catch (e) { p = null; }
-    if (p && p.catch) p.catch(err => {
-      if (err && err.name === 'NotAllowedError') { estado('bloq', 'toque ▶ para ouvir'); botao(); }
-      else if (err && err.name !== 'AbortError') falhou();
-    });
-  }
-  function falhou() {
-    if (!desejado || tRetryAtivo) return; tRetryAtivo = true;
-    tent++; const espera = Math.min(60, Math.pow(2, Math.min(tent, 6))) * 1000;
-    estado('err', 'sem sinal · nova tentativa em ' + Math.round(espera / 1000) + 's');
-    clearTimeout(tRetry); tRetry = setTimeout(() => { tRetryAtivo = false; conectar(); }, espera);
-  }
-  function tocar() { desejado = true; st.set('vide-radio', 'on'); tent = 0; tRetryAtivo = false; conectar(); }
-  function pausar() { desejado = false; st.set('vide-radio', 'off'); clearTimeout(tRetry); clearTimeout(tStall); audio.pause(); audio.removeAttribute('src'); try { audio.load(); } catch (e) {} estado('', 'pausada'); botao(); }
-  function init() {
-    audio = $('radioAudio'); box = $('radio'); if (!audio || !box) return;
-    if (iniciado) return; iniciado = true;
-    aplicaVol();
-    audio.addEventListener('playing', () => { tent = 0; clearTimeout(tStall); estado('on', 'ao vivo'); botao(); });
-    audio.addEventListener('pause', botao);
-    audio.addEventListener('waiting', () => { if (desejado) { estado('wait', 'carregando…'); clearTimeout(tStall); tStall = setTimeout(falhou, 20000); } });
-    audio.addEventListener('stalled', () => { if (desejado) { clearTimeout(tStall); tStall = setTimeout(falhou, 20000); } });
-    audio.addEventListener('error', () => { if (desejado && audio.getAttribute('src')) falhou(); });
-    audio.addEventListener('ended', () => { if (desejado) falhou(); });
-    $('rPlay').addEventListener('click', e => { e.stopPropagation(); if (audio.paused || !desejado) tocar(); else pausar(); });
-    $('rVol').addEventListener('input', e => { vol = +e.target.value; aplicaVol(); });
-    $('rMenos').addEventListener('click', e => { e.stopPropagation(); vol -= 10; aplicaVol(); });
-    $('rMais').addEventListener('click', e => { e.stopPropagation(); vol += 10; aplicaVol(); });
-    window.addEventListener('online', () => { if (desejado && audio.paused) { tent = 0; conectar(); } });
-    /* se o navegador bloquear o som automático, o primeiro toque/tecla (controle remoto) liga a rádio */
-    const primeiroToque = e => { if (e && e.target && e.target.closest && e.target.closest('#radio')) return; if (desejado && audio.paused) { tent = 0; conectar(); } };
-    document.addEventListener('click', primeiroToque, true); document.addEventListener('keydown', primeiroToque, true);
-    if (desejado) conectar(); else { estado('', 'pausada'); botao(); }
-  }
-  function mover(dest) { const b = box || $('radio'); if (b && dest && b.parentNode !== dest) dest.appendChild(b); }
-  return {init, mover, tocando: () => !!(audio && !audio.paused && desejado), tocar, pausar};
+(function(){
+"use strict";
+var RAW=[],ACTIVE=[],VIEW="overview",TV=false,paused=false,slide=0,lastFocus=null,interval=null,version="",today="";
+var $=function(id){return document.getElementById(id)};
+function e(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function money(n){return n==null||!isFinite(Number(n))?"—":Number(n).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
+function compact(n){if(n==null||!isFinite(Number(n)))return "—";var v=Number(n);return v>=1000000?"R$ "+(v/1000000).toLocaleString("pt-BR",{maximumFractionDigits:2})+" mi":v>=1000?"R$ "+Math.round(v/1000).toLocaleString("pt-BR")+" mil":money(v)}
+function sum(list,key){return list.reduce(function(n,r){return n+(Number(r[key])||0)},0)}
+function clean(s){return String(s||"").normalize?String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase():String(s||"").toLowerCase()}
+function day(s){return /^\d{4}-\d{2}-\d{2}$/.test(String(s||""))?s.slice(8,10)+"/"+s.slice(5,7)+"/"+s.slice(0,4):"—"}
+function shortday(s){return /^\d{4}-\d{2}-\d{2}$/.test(String(s||""))?s.slice(8,10)+"/"+s.slice(5,7):"—"}
+function dateNow(){return new Date().toLocaleDateString("sv-SE",{timeZone:"America/Sao_Paulo"})}
+function safeStage(r){return String(r.etapa||"")}
+function badge(r){if(r.carteira_formalizacao===true&&r.etapa!=="Vencida")return '<span class="badge formal">Em formalização</span>';if(r.etapa==="Vencida")return '<span class="badge win">Resultado documentado</span>';if(r.etapa==="A disputar")return '<span class="badge future">A disputar</span>';if(r.etapa==="Suspensa")return '<span class="badge suspend">Suspensa / revogada</span>';return '<span class="badge other">'+e(r.etapa||"Sem etapa")+"</span>"}
+function won(){return ACTIVE.filter(function(r){return r.etapa==="Vencida"})}
+function formal(){return ACTIVE.filter(function(r){return r.carteira_formalizacao===true&&r.etapa!=="Vencida"})}
+function commercial(){var x=won().concat(formal()),seen={},out=[];x.forEach(function(r){if(!seen[r.n]){seen[r.n]=true;out.push(r)}});return out}
+function upcoming(){var d=dateNow();return ACTIVE.filter(function(r){return r.etapa==="A disputar"&&r.data>=d}).sort(function(a,b){return (a.data+(a.hora||"99:99")).localeCompare(b.data+(b.hora||"99:99"))})}
+function statusLine(s){var v=String(s||"Situação não informada");return v.length>175?v.slice(0,172)+"…":v}
+function setView(name){VIEW=name;["overview","contracts","processes"].forEach(function(v){$("view-"+v).hidden=v!==name;var tab=$("tab-"+v);tab.setAttribute("aria-selected",String(v===name))});if(name==="contracts")renderContracts();if(name==="processes")renderProcesses();window.scrollTo(0,0)}
+function homeLine(r,dt){return '<li class="listitem"><div><span class="itemtitle">'+e(r.cidade)+' / '+e(r.uf)+'</span><span class="itemsub">'+e(r.objeto)+'</span></div><div class="itemval">'+(dt?e(shortday(r.data)+(r.hora?" · "+r.hora:"")):compact(r.lance))+"</div></li>"}
+function renderOverview(){
+ var w=won(),f=formal(),u=upcoming();
+ $("totalCommercial").textContent=money(sum(w,"lance")+sum(f,"lance"));
+ $("sumWon").textContent=money(sum(w,"lance"));$("sumFormal").textContent=money(sum(f,"lance"));
+ $("nWon").textContent=w.length+" processos com resultado/contratação documentada";
+ $("nFormal").textContent=f.length+" instrumentos em acompanhamento";
+ $("nFuture").textContent=u.length;$("nActive").textContent=ACTIVE.length;
+ $("nArchive").textContent=(RAW.length-ACTIVE.length)+" registros arquivados fora das somas";
+ $("homeContracts").innerHTML=f.slice().sort(function(a,b){return (Number(b.lance)||0)-(Number(a.lance)||0)}).slice(0,4).map(function(r){return homeLine(r,false)}).join("")||'<li class="empty">Nenhum instrumento em formalização.</li>';
+ $("homeAgenda").innerHTML=u.slice(0,5).map(function(r){return homeLine(r,true)}).join("")||'<li class="empty">Sem novas sessões confirmadas.</li>';
+ var stages=[["Vencida","Vencidas"],["Em andamento","Em andamento"],["A disputar","A disputar"],["Não vencida","Não vencidas"],["Suspensa","Suspensas/revogadas"]];
+ $("stages").innerHTML=stages.map(function(x){var n=ACTIVE.filter(function(r){return r.etapa===x[0]}).length;return '<button class="stagebox" type="button" data-stage="'+e(x[0])+'"><strong>'+n+'</strong><span>'+e(x[1])+'</span><div class="stagebar"><i style="width:'+Math.max(3,Math.round(n/(ACTIVE.length||1)*100))+'%"></i></div></button>'}).join("");
+}
+function renderContracts(){
+ var q=clean($("contractSearch").value),type=$("contractType").value,all=commercial().filter(function(r){if(type==="won"&&r.etapa!=="Vencida")return false;if(type==="formal"&&!(r.carteira_formalizacao===true&&r.etapa!=="Vencida"))return false;return clean([r.cidade,r.uf,r.edital,r.objeto,r.situacao].join(" ")).indexOf(q)>=0});
+ all.sort(function(a,b){var af=a.carteira_formalizacao===true&&a.etapa!=="Vencida"?0:1,bf=b.carteira_formalizacao===true&&b.etapa!=="Vencida"?0:1;return af-bf||(Number(b.lance)||0)-(Number(a.lance)||0)});
+ $("contractCount").textContent=all.length+" processos";
+ $("contractCards").innerHTML=all.map(function(r){return '<article class="contract"><div class="contracttop"><div>'+badge(r)+'</div><strong class="amount">'+money(r.lance)+'</strong></div><h3>'+e(r.cidade)+' / '+e(r.uf)+'</h3><div class="meta">Edital '+e(r.edital)+' · '+e(r.modalidade)+'</div><p class="object">'+e(r.objeto)+'</p><p class="note">'+e(statusLine(r.situacao))+'</p><button type="button" class="open" data-detail="'+e(r.n)+'">Abrir histórico do processo</button></article>'}).join("")||'<div class="empty">Nenhum processo encontrado.</div>';
+}
+function renderProcesses(){
+ var q=clean($("processSearch").value),stage=$("processStage").value,sort=$("processSort").value;
+ var list=ACTIVE.filter(function(r){return (stage==="all"||r.etapa===stage)&&clean([r.n,r.cidade,r.uf,r.edital,r.objeto,r.plataforma,r.situacao].join(" ")).indexOf(q)>=0});
+ list.sort(function(a,b){if(sort==="city")return a.cidade.localeCompare(b.cidade);if(sort==="valueDesc")return (Number(b.valor_estimado)||0)-(Number(a.valor_estimado)||0);if(sort==="dateDesc")return String(b.data).localeCompare(String(a.data));return String(a.data).localeCompare(String(b.data))});
+ $("processCount").textContent=list.length+" de "+ACTIVE.length+" processos";
+ $("processRows").innerHTML=list.map(function(r){return '<tr tabindex="0" data-detail="'+e(r.n)+'"><td><span class="table-title">'+e(r.cidade)+' / '+e(r.uf)+'</span><span class="table-sub">Edital '+e(r.edital)+'</span></td><td><div class="table-sub" title="'+e(r.objeto)+'">'+e(r.objeto)+'</div></td><td>'+day(r.data)+(r.hora?"<span class='table-sub'>"+e(r.hora)+"</span>":"")+'</td><td>'+badge(r)+'</td><td class="num">'+money(r.valor_estimado)+'</td><td class="num">'+money(r.lance)+'</td></tr>'}).join("")||'<tr><td colspan="6">Nenhum processo encontrado.</td></tr>';
+}
+function detail(id){
+ var r=RAW.filter(function(x){return String(x.n)===String(id)})[0];if(!r)return;
+ lastFocus=document.activeElement;
+ var vals=[["Município",r.cidade+" / "+r.uf],["Edital",r.edital],["Modalidade",r.modalidade],["Plataforma",r.plataforma],["Sessão",day(r.data)+(r.hora?" às "+r.hora:" · horário não confirmado")],["Valor estimado",money(r.valor_estimado)],["Lance da VIDE",money(r.lance)],["Etapa",r.etapa],["Situação",r.situacao]];
+ $("drawerContent").innerHTML='<h2>'+e(r.cidade)+' / '+e(r.uf)+'</h2><p>'+e(r.objeto)+'</p>'+badge(r)+'<dl>'+vals.map(function(a){return "<dt>"+e(a[0])+"</dt><dd>"+e(a[1])+"</dd>"}).join("")+'</dl><h3>Histórico e evidências registradas</h3><div class="obs">'+e(r.obs||"Sem observações adicionais.")+'</div>';
+ $("drawer").hidden=false;document.body.style.overflow="hidden";$("drawerClose").focus();
+}
+function closeDetail(){$("drawer").hidden=true;document.body.style.overflow="";if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+function tvRow(r,isAgenda){return '<div class="tvrow"><div><b>'+e(r.cidade)+' / '+e(r.uf)+'</b><div class="small">Edital '+e(r.edital)+'</div></div><div class="small">'+e(isAgenda?r.objeto:statusLine(r.situacao))+'</div><strong>'+(isAgenda?e(shortday(r.data)+(r.hora?" · "+r.hora:"")):compact(r.lance))+'</strong></div>'}
+function renderTV(){
+ var w=won(),f=formal(),all=commercial(),u=upcoming();
+ $("tvTotal").textContent=money(sum(w,"lance")+sum(f,"lance"));$("tvWon").textContent=money(sum(w,"lance"));$("tvFormal").textContent=money(sum(f,"lance"));
+ all.sort(function(a,b){return (Number(b.lance)||0)-(Number(a.lance)||0)});
+ $("tvContractRows").innerHTML=all.slice(0,5).map(function(r){return tvRow(r,false)}).join("")||'<p class="empty">Nenhum resultado documentado.</p>';
+ $("tvAgendaRows").innerHTML=u.slice(0,5).map(function(r){return tvRow(r,true)}).join("")||'<p class="empty">Nenhuma sessão futura confirmada.</p>';
+ $("tvDate").textContent=new Date().toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"long",year:"numeric"});
+}
+function setSlide(n){slide=(n+3)%3;for(var i=0;i<3;i++)$("slide"+i).className="slide"+(i===slide?" active":"");var p=$("tvProgress").children;for(var k=0;k<p.length;k++)p[k].className=k===slide?"current":"";$("tvFooter").textContent="Tela "+(slide+1)+" de 3 · "+(paused?"apresentação pausada":"troca automática a cada 12 segundos")}
+function tvTime(){$("tvClock").textContent=new Date().toLocaleTimeString("pt-BR",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit"})}
+function startTimer(){if(interval)clearInterval(interval);interval=setInterval(function(){if(TV&&!paused)setSlide(slide+1)},12000)}
+function showTV(){TV=true;paused=false;$("tvPause").textContent="Pausar";renderTV();setSlide(0);tvTime();$("tv").hidden=false;document.body.style.overflow="hidden";startTimer();if($("tv").requestFullscreen){try{var p=$("tv").requestFullscreen();if(p&&p.catch)p.catch(function(){})}catch(ex){}}}
+function exitTV(){TV=false;$("tv").hidden=true;document.body.style.overflow="";if(interval){clearInterval(interval);interval=null}if(document.fullscreenElement&&document.exitFullscreen){var p=document.exitFullscreen();if(p&&p.catch)p.catch(function(){})}}
+function render(){renderOverview();if(VIEW==="contracts")renderContracts();if(VIEW==="processes")renderProcesses();if(TV)renderTV()}
+function load(initial){
+ $("syncBadge").textContent="Verificando dados...";
+ fetch("dados.json?t="+Date.now(),{cache:"no-store"}).then(function(res){if(!res.ok)throw new Error("HTTP "+res.status);return res.json()}).then(function(data){
+  if(!data||!Array.isArray(data.licitacoes))throw new Error("Formato do banco inválido");
+  var seen={};data.licitacoes.forEach(function(r){if(!r.n||seen[r.n])throw new Error("Identificador duplicado ou ausente");seen[r.n]=true});
+  RAW=data.licitacoes;ACTIVE=RAW.filter(function(r){return r.excluido_painel!==true});version=data.atualizado_em||"";
+  $("updated").textContent=version?new Date(version).toLocaleString("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}):"Data não informada";
+  $("syncBadge").innerHTML='<span class="statusdot"></span> Dados carregados';$("state").hidden=true;
+  render();
+ }).catch(function(err){$("syncBadge").textContent="Falha de atualização";$("state").textContent="Não foi possível carregar o banco de dados: "+String(err.message||err)+". Os números anteriores, quando existentes, permanecem apenas para consulta."; $("state").hidden=false;});
+}
+Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(b){b.addEventListener("click",function(){setView(b.getAttribute("data-view"))})});
+document.addEventListener("click",function(ev){
+ var b=ev.target.closest("[data-goto]");if(b){ev.preventDefault();setView(b.getAttribute("data-goto"));return}
+ b=ev.target.closest("[data-stage]");if(b){$("processStage").value=b.getAttribute("data-stage");setView("processes");return}
+ b=ev.target.closest("[data-detail]");if(b){detail(b.getAttribute("data-detail"));return}
+});
+$("processRows").addEventListener("keydown",function(ev){var row=ev.target.closest("[data-detail]");if(row&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();detail(row.getAttribute("data-detail"))}});
+$("drawerClose").addEventListener("click",closeDetail);$("drawer").addEventListener("click",function(ev){if(ev.target===$("drawer"))closeDetail()});
+document.addEventListener("keydown",function(ev){if(ev.key==="Escape"){if(!$("drawer").hidden)closeDetail();else if(TV)exitTV()}if(TV&&ev.key==="ArrowRight")setSlide(slide+1);if(TV&&ev.key==="ArrowLeft")setSlide(slide-1)});
+$("contractSearch").addEventListener("input",renderContracts);$("contractType").addEventListener("change",renderContracts);
+$("processSearch").addEventListener("input",renderProcesses);$("processStage").addEventListener("change",renderProcesses);$("processSort").addEventListener("change",renderProcesses);
+$("present").addEventListener("click",showTV);$("refresh").addEventListener("click",function(){load(false)});$("tvExit").addEventListener("click",exitTV);
+$("tvNext").addEventListener("click",function(){setSlide(slide+1);startTimer()});$("tvPrev").addEventListener("click",function(){setSlide(slide-1);startTimer()});
+$("tvPause").addEventListener("click",function(){paused=!paused;$("tvPause").textContent=paused?"Continuar":"Pausar";setSlide(slide)});
+document.addEventListener("fullscreenchange",function(){if(TV&&!document.fullscreenElement){}});
+setInterval(tvTime,30000);setInterval(function(){load(false)},120000);
+load(true);
 })();
-document.addEventListener('DOMContentLoaded', () => window.Radio.init());
-</script>
-<script>
-window.TV = (() => {
-  const $ = id => document.getElementById(id);
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-  const brl = v => v == null ? '—' : Number(v).toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'});
-  const curto = v => { if (v == null || !v) return '—'; if (v >= 1e6) return 'R$ ' + (v / 1e6).toLocaleString('pt-BR', {maximumFractionDigits: 2}) + ' mi'; if (v >= 1e3) return 'R$ ' + Math.round(v / 1e3).toLocaleString('pt-BR') + ' mil'; return brl(v); };
-  const pct = v => v == null ? '—' : Number(v).toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + '%';
-  const sum = (rs, k) => rs.reduce((a, r) => a + (Number(r[k]) || 0), 0);
-  const hoje = () => window.VDView.clock().slice(0,10);
-  const dias = s => Math.round((Date.parse(s) - Date.parse(hoje())) / 864e5);
-  const dm = s => s.slice(8, 10) + '/' + s.slice(5, 7);
-  const quando = s => { const d = dias(s); return d === 0 ? 'Hoje' : d === 1 ? 'Amanhã' : d < 0 ? 'há ' + (-d) + ' dias' : 'em ' + d + ' dias'; };
-  const curtoDia = s => { const d = dias(s); if (d === 0) return 'Hoje'; if (d === 1) return 'Amanhã'; return new Date(s + 'T12:00:00').toLocaleDateString('pt-BR', {weekday: 'short'}).replace('.', '') + ' ' + dm(s); };
-  const fase = s => [window.VDView.phase(s), /recurso|contrarraz/i.test(s||'') ? 1 : 0, s || 'Situação a confirmar'];
-  const tv = $('tv'); const Q = {}; let aberto = false, dados = [], meta0 = null;
-
-  function paginar(q) {
-    const ul = q.ul, box = q.body, pages = []; let i = 0;
-    while (i < q.rows.length) { ul.innerHTML = ''; const s = i;
-      while (i < q.rows.length) { ul.insertAdjacentHTML('beforeend', q.li(q.rows[i], i)); if (ul.scrollHeight > box.clientHeight && i > s) { ul.lastElementChild.remove(); break; } i++; }
-      if (i === s) i++; pages.push([s, i]); }
-    return pages;
-  }
-  function desenharPagina(q, p) { const [a, b] = q.pages[p]; let h = ''; for (let i = a; i < b; i++) h += q.li(q.rows[i], i); q.ul.innerHTML = h; q.p = p;
-    q.pg.innerHTML = q.pages.length > 8 ? (p+1)+'/'+q.pages.length : q.pages.length > 1 ? q.pages.map((_, j) => `<i class="${j === p ? 'on' : ''}"></i>`).join('') : ''; }
-  function mostrar(q, i) {
-    if (!q.rows.length) return;
-    q.i = (i + q.rows.length) % q.rows.length; const r = q.rows[q.i];
-    const p = q.pages.findIndex(([a, b]) => q.i >= a && q.i < b);
-    const marcar = () => q.ul.querySelectorAll('.it').forEach(li => li.classList.toggle('cur', +li.dataset.i === q.i));
-    if (p !== q.p) { q.ul.classList.add('fade'); setTimeout(() => { desenharPagina(q, p); marcar(); q.ul.classList.remove('fade'); }, 450); } else marcar();
-    const sp = document.createElement('div'); sp.className = 'sp in'; sp.innerHTML = q.spot(r, q.i, q.rows.length);
-    if (q.cur) { const o = q.cur; o.classList.remove('in'); o.classList.add('out'); setTimeout(() => o.remove(), 750); }
-    q.spotEl.appendChild(sp); requestAnimationFrame(() => requestAnimationFrame(() => sp.classList.add('in'))); q.cur = sp;
-    q.bar.classList.remove('run'); void q.bar.offsetWidth; q.bar.style.setProperty('--d', q.d + 'ms');
-    clearTimeout(q.t); if (aberto) { q.bar.classList.add('run'); q.t = setTimeout(() => mostrar(q, q.i + 1), q.d); }
-  }
-  function montar() {
-    Object.values(Q).forEach((q, n) => { clearTimeout(q.t); q.el.classList.remove('cmp'); q.p = -1;
-      if (!q.rows.length) { q.ul.innerHTML = `<li class="it"><span class="c1"></span><span class="mu">${esc(q.vazio)}</span></li>`; q.spotEl.innerHTML = ''; q.pg.innerHTML = ''; return; }
-      q.pages = paginar(q); if (q === Q.v && q.pages.length > 1) { q.el.classList.add('cmp'); q.pages = paginar(q); } q.p = -1; desenharPagina(q, 0);
-      setTimeout(() => mostrar(q, q.i >= 0 && q.i < q.rows.length ? q.i : 0), 0); });
-    girarResumo(true);
-  }
-  /* resumo: destaques que mudam + rolagem automática */
-  let rI = -1, rT = 0, rsT = 0, rDados = [];
-  function girarResumo(inicio) {
-    clearTimeout(rT); if (!aberto || !rDados.length) return;
-    rI = (rI + 1) % rDados.length; const [ey, val, txt] = rDados[rI];
-    const box = $('rSpot'); const sp = document.createElement('div'); sp.className = 'sp in';
-    sp.innerHTML = `<div class="ey"><span>${esc(ey)}</span><span>${rI + 1} de ${rDados.length}</span></div><div class="ins">${esc(val)}</div><div class="ob">${esc(txt)}</div>`;
-    const old = box.querySelector('.sp.in'); if (old) { old.classList.remove('in'); old.classList.add('out'); setTimeout(() => old.remove(), 750); }
-    box.appendChild(sp); requestAnimationFrame(() => requestAnimationFrame(() => sp.classList.add('in')));
-    rT = setTimeout(() => girarResumo(), 7000);
-  }
-  function rolarResumo() {
-    clearInterval(rsT); const el = $('tvRsc'); let pausa = 0;
-    rsT = setInterval(() => { if (!aberto) return; if (pausa > 0) { pausa--; return; }
-      if (el.scrollTop + el.clientHeight >= el.scrollHeight - 2) { pausa = 60; setTimeout(() => el.scrollTo({top: 0, behavior: 'smooth'}), 2500); }
-      else el.scrollTop += 1; }, 50);
-  }
-  function render(rows, meta) {
-    /* Valores separados no modo TV: contratado/vencido vs formalização sem dupla contagem. */
-    rows = rows.filter(function (r) { return r.excluido_painel !== true; });
-    var tvVencidas = rows.filter(function (r) { return r.etapa === 'Vencida'; });
-    var tvEmFormalizacao = rows.filter(function (r) { return r.carteira_formalizacao === true && r.etapa !== 'Vencida'; });
-    var tvValor = function (lista) { return lista.reduce(function (total, r) { return total + (Number(r.lance) || 0); }, 0); };
-    var tvMoeda = function (valor) { return Number(valor).toLocaleString('pt-BR', {style:'currency',currency:'BRL'}); };
-    document.getElementById('tvCarteiraTotal').textContent = tvMoeda(tvValor(tvVencidas) + tvValor(tvEmFormalizacao));
-    document.getElementById('tvCarteiraFormalizacao').textContent = tvMoeda(tvValor(tvEmFormalizacao));
-    document.getElementById('tvCarteiraQuantidade').textContent = tvEmFormalizacao.length + ' instrumentos em formalização';
-
-    dados = rows; if (meta) meta0 = meta;
-    const V = rows.filter(r => r.etapa === 'Vencida').sort((a, b) => (b.lance || 0) - (a.lance || 0));
-    const A = rows.filter(r => r.etapa === 'Em andamento').sort((a, b) => b.data.localeCompare(a.data));
-    const D = rows.filter(r => window.VDView.agenda(r)).sort((a, b) => (a.data + (a.hora || '99')).localeCompare(b.data + (b.hora || '99')));
-    const N = rows.filter(r => r.etapa === 'Não vencida'), S = rows.filter(r => r.etapa === 'Suspensa');
-    const muH = r => `<span class="mu">${esc(r.cidade)}<small>${esc(r.uf)}</small></span>`;
-    const ms = arr => `<div class="ms">${arr.map(([l, v, hi]) => `<div class="${hi ? 'hi' : ''}"><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join('')}</div>`;
-    const defs = {
-      v: {rows: V, d: 7000, tot: curto(sum(V, 'lance')), sub: V.length + ' obras', vazio: 'Nenhuma obra homologada ainda.',
-          li: (r, i) => `<li class="it" data-i="${i}"><span class="c1">✓</span>${muH(r)}<span class="vl">${esc(curto(r.lance))}</span></li>`,
-          spot: (r, i, n) => `<div class="ey"><span>${esc(r.situacao || 'Homologada')}</span><span>${i + 1} de ${n}</span></div><div class="ct">${esc(r.cidade)}<small>${esc(r.uf)}</small></div><div class="ob">${esc(r.objeto)}</div>` + ms([['Valor conquistado', brl(r.lance), 1], ['Desconto', pct(r.desconto_pct)], ['Plataforma', r.plataforma], ['Sessão', dm(r.data)]])},
-      a: {rows: A, d: 7000, tot: curto(sum(A, 'lance')), sub: A.length + ' disputas', vazio: 'Nenhuma disputa em andamento.',
-          li: (r, i) => `<li class="it" data-i="${i}"><span class="c1">${esc(dm(r.data))}</span>${muH(r)}<span class="vl tx">${esc(r.situacao)}</span></li>`,
-          spot: (r, i, n) => { const [p, rec, frase] = fase(r.situacao);
-            return `<div class="ey"><span>Processo em acompanhamento</span><span>${i + 1} de ${n}</span></div><div class="ct">${esc(r.cidade)}<small>${esc(r.uf)}</small></div><div class="ob">${esc(r.objeto)}</div>`
-              + `<div class="stp">${['Sessão', rec ? 'Recurso' : 'Documentos', 'Adjudicação', 'Homologação'].map((x, k) => `<div class="${k + 1 < p ? 'on' : k + 1 === p ? (rec ? 'rec now' : 'on now') : ''}">${x}</div>`).join('')}</div>`
-              + `<div class="fr ${rec ? 'rec' : ''}">${esc(frase)}</div>` + ms([['Nosso lance', brl(r.lance), 1], ['Desconto', pct(r.desconto_pct)], ['Plataforma', r.plataforma]]); }},
-      d: {rows: D, d: 6000, tot: D.length, sub: 'sessões', vazio: 'Nenhuma sessão marcada.',
-          li: (r, i) => `<li class="it" data-i="${i}"><span class="c1">${esc(curtoDia(r.data))}${r.hora ? ' · ' + esc(r.hora) : ''}</span>${muH(r)}<span class="vl">${esc(curto(r.valor_estimado))}</span></li>`,
-          spot: (r, i, n) => `<div class="cdn"><b>${esc(quando(r.data))}</b><span>${esc(dm(r.data))}${r.hora ? ' às ' + esc(r.hora) : ''}</span></div><div class="ey"><span>Próxima sessão</span><span></span></div><div class="ct" style="padding-right:clamp(120px,12vw,240px)">${esc(r.cidade)}<small>${esc(r.uf)}</small></div><div class="ob" style="padding-right:clamp(120px,12vw,240px)">${esc(r.objeto || 'Objeto ainda não informado')}</div>` + ms([['Valor estimado', r.valor_estimado == null ? 'a informar' : brl(r.valor_estimado), 1], ['Plataforma', r.plataforma], ['Modalidade', r.modalidade || '—']])}
-    };
-    ['v', 'a', 'd'].forEach(k => { const el = $('q' + k), q = Q[k] || (Q[k] = {i: -1});
-      Object.assign(q, defs[k], {el, ul: el.querySelector('.qb ul'), body: el.querySelector('.qb'), spotEl: el.querySelector('.spot'), pg: el.querySelector('.pg'), bar: el.querySelector('.qbar span')});
-      el.querySelector('.tot').innerHTML = `${esc(defs[k].tot)}<small>${esc(defs[k].sub)}</small>`;
-      if (meta) { el.classList.remove('upd-flash'); void el.offsetWidth; el.classList.add('upd-flash'); } });
-    const decid = V.length + N.length, frente = V.length;
-    $('tvInd').innerHTML = [['Total ganho', curto(sum(V, 'lance')), V.length + ' obras'], ['Em disputa', A.length, curto(sum(A, 'lance'))], ['Próximas', D.length, 'sessões marcadas'], ['Homologadas', (decid ? Math.round(frente / decid * 100) : 0) + '%', frente + ' de ' + decid]]
-      .map(([l, b, s]) => `<div><span>${esc(l)}</span><b>${esc(b)}</b><small>${esc(s)}</small></div>`).join('');
-    const top = (arr, k) => arr.filter(r => r[k] != null).sort((a, b) => b[k] - a[k])[0];
-    const mV = top(V, 'lance'), mA = top(A, 'lance'), mD = top(D, 'valor_estimado');
-    const uf = Object.entries(rows.reduce((m, r) => { (m[r.uf] = m[r.uf] || []).push(r); return m; }, {})).sort((a, b) => b[1].length - a[1].length);
-    const plat = Object.entries(rows.reduce((m, r) => { (m[r.plataforma] = m[r.plataforma] || []).push(r); return m; }, {})).sort((a, b) => b[1].length - a[1].length);
-    rDados = [
-      mV && ['Maior obra ganha', curto(mV.lance), mV.cidade + '/' + mV.uf + ' — ' + mV.objeto],
-      mA && ['Maior disputa em andamento', curto(mA.lance), mA.cidade + '/' + mA.uf + ' — ' + mA.situacao],
-      D[0] && ['Próxima sessão', quando(D[0].data) + (D[0].hora ? ' · ' + D[0].hora : ''), D[0].cidade + '/' + D[0].uf + ' — ' + (D[0].objeto || D[0].plataforma)],
-      mD && ['Maior oportunidade à frente', curto(mD.valor_estimado), mD.cidade + '/' + mD.uf + ' — ' + quando(mD.data)],
-      ['Valor estimado da carteira', curto(sum(rows, 'valor_estimado')), rows.length + ' licitações na carteira'],
-      uf[0] && ['Estado com mais disputas', uf[0][0], uf[0][1].length + ' licitações · ' + curto(sum(uf[0][1], 'valor_estimado'))],
-      plat[0] && ['Plataforma mais usada', plat[0][0], plat[0][1].length + ' licitações'],
-      ['Suspensas / revogadas', S.length, curto(sum(S, 'valor_estimado')) + ' suspensos ou revogados pelos órgãos']
-    ].filter(Boolean);
-    const ln = (a, b) => `<div class="ln"><span>${esc(a)}</span><b>${esc(b)}</b></div>`;
-    $('tvRsc').innerHTML = '<h4>Carteira</h4>' + ln('Licitações acompanhadas', rows.length) + ln('Valor estimado da carteira', curto(sum(rows, 'valor_estimado'))) + ln('Obras ganhas', V.length + ' · ' + curto(sum(V, 'lance'))) + ln('Em acompanhamento', A.length + ' · ' + curto(sum(A, 'lance'))) + ln('Próximas sessões', D.length) + ln('Não vencidas', N.length) + ln('Suspensas / revogadas', S.length + ' · ' + curto(sum(S, 'valor_estimado')))
-      + '<h4>Por estado</h4>' + uf.map(([k, rs]) => ln(k, rs.length + ' · ' + curto(sum(rs, 'valor_estimado')))).join('')
-      + '<h4>Por plataforma</h4>' + plat.map(([k, rs]) => ln(k, rs.length)).join('')
-      + '<h4>Obras ganhas</h4>' + V.map(r => ln(r.cidade + '/' + r.uf, brl(r.lance))).join('');
-    const at = meta0 && meta0.atualizado_em ? new Date(meta0.atualizado_em) : null;
-    if (at) $('tvUpd').textContent = 'VIDE Construtora · dados atualizados em ' + at.toLocaleString('pt-BR', {day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'});
-    if (aberto) montar();
-  }
-  const tick = () => { const n = new Date(); $('tvHora').textContent = n.toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'}); $('tvDia').textContent = n.toLocaleDateString('pt-BR', {weekday: 'long', day: 'numeric', month: 'long'}); };
-  const st = {get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }};
-  function abrir() { tv.hidden = false; aberto = true; if (window.Radio) window.Radio.mover($('tvRadioSlot')); st.set('vide-tv', '1'); requestAnimationFrame(() => { montar(); rolarResumo(); }); }
-  function fechar() { tv.hidden = true; aberto = false; if (window.Radio) window.Radio.mover($('radioHome')); Object.values(Q).forEach(q => clearTimeout(q.t)); clearTimeout(rT); st.set('vide-tv', '0'); if (window.__recarregar && !(window.Radio && window.Radio.tocando())) location.reload(); armar(); }
-  let volta = 0; function armar() { clearTimeout(volta); volta = setTimeout(() => { const dw = $('dwbg'); if (!aberto && (!dw || dw.hidden)) abrir(); }, 120000); }
-  let rz = 0;
-  function init(rows, meta) {
-    render(rows, meta); tick(); setInterval(tick, 10000);
-    setInterval(() => { if (aberto) render(dados, null); }, 30 * 60 * 1000);
-    $('tvExit').addEventListener('click', fechar);
-    $('tvFull').addEventListener('click', () => window.vdAlternarFs());
-    /* entra em tela cheia no primeiro toque do controle remoto ou clique */
-    const autoFs = e => { if (e && e.target && e.target.closest && e.target.closest('#tvFull, #tvExit')) return; if (aberto && !window.vdFs()) window.vdEntrarFs(); };
-    document.addEventListener('keydown', autoFs, true); document.addEventListener('click', autoFs, true);
-    const b = $('bTV'); if (b) b.addEventListener('click', abrir);
-    document.addEventListener('keydown', e => { if (aberto && e.key === 'Escape') fechar(); });
-    ['click', 'keydown', 'touchstart', 'wheel', 'mousemove'].forEach(ev => document.addEventListener(ev, () => { if (!aberto) armar(); }, {passive: true}));
-    window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (aberto) montar(); }, 300); });
-    if (location.hash !== '#painel' && st.get('vide-tv') !== '0') abrir(); else armar();
-  }
-  return {init, render, aberto: () => aberto};
-})();
-</script>
-<script>
-{
-const load = () => fetch('dados.json?t=' + Date.now(), {cache: 'no-store'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
-let versao = null;
-const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
-load().then(j => { versao = j.atualizado_em; iniciar(j.licitacoes, j); })
-  .catch(e => { document.getElementById('lead').textContent = 'Não foi possível montar o painel: ' + (e && e.message ? e.message : e) + '. Recarregue a página em instantes.'; if (window.onerror) window.onerror(e && e.message ? e.message : String(e), '', 0); });
-setInterval(() => { load().then(j => { if (!versao || j.atualizado_em === versao) return; versao = j.atualizado_em; if ((window.TV && window.TV.aberto()) || (window.Radio && window.Radio.tocando())) { window.TV.render(j.licitacoes.filter(function(r){ return r.excluido_painel !== true; }), j); window.__recarregar = true; } else location.reload(); }).catch(() => {}); }, 2 * 60 * 1000);
-function iniciar(DATA, META) {
-/* Exclusão lógica, reversível e auditável: não conta processos arquivados. */
-DATA = DATA.filter(function(r){ return r.excluido_painel !== true; });
-const ET = [
-  {k:'Vencida',c:'var(--venc)',hex:'#86c38a',t:'Vencidas',d:'Resultados da VIDE; conferir o ato de cada processo'},
-  {k:'Em andamento',c:'var(--and)',hex:'#D2B27A',t:'Em andamento',d:'Em acompanhamento; resultado ou fase pendente'},
-  {k:'A disputar',c:'var(--disp)',hex:'#E8D8D0',t:'A disputar',d:'Sessões previstas; horário sujeito a atualização'},
-  {k:'Não vencida',c:'var(--nao)',hex:'#6f665d',t:'Não vencidas',d:'Outra empresa à frente, inabilitação ou desistência'},
-  {k:'Suspensa',c:'var(--susp)',hex:'#d0705c',t:'Suspensas / revogadas',d:'Processos suspensos ou revogados pelo órgão'}
-];
-const EC = Object.fromEntries(ET.map(e=>[e.k,e]));
-const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const brl = v => v==null ? '—' : v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const curto = v => { if(v==null||!v) return '—'; if(v>=1e6) return 'R$ '+(v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:2})+' mi'; if(v>=1e3) return 'R$ '+Math.round(v/1e3).toLocaleString('pt-BR')+' mil'; return brl(v); };
-const pct = v => v==null ? '—' : v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
-const sum = (rs,k) => rs.reduce((a,r)=>a+(Number(r[k])||0),0);
-const dia = s => s.slice(8,10)+'/'+s.slice(5,7);
-const hojeISO = () => window.VDView.clock().slice(0,10);
-const diasAte = s => Math.round((Date.parse(s)-Date.parse(hojeISO()))/864e5);
-const quando = s => { const d=diasAte(s); return d===0?'Hoje':d===1?'Amanhã':d<0?'há '+(-d)+' dias':'em '+d+' dias'; };
-const by = k => ET.map(e=>({...e,rows:DATA.filter(r=>r.etapa===e.k)}));
-const G = by();
-let filtro = '', busca = '', ordem = {k:'data', d:1};
-
-document.getElementById('upd').textContent = 'Carteira da VIDE Construtora — dados atualizados em ' + new Date(META.atualizado_em).toLocaleString('pt-BR', {day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'});
-/* relógio */
-const hEl=document.getElementById('hora'), dEl=document.getElementById('dia');
-const tick=()=>{const n=new Date();hEl.textContent=n.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});dEl.textContent=n.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});};
-tick(); setInterval(tick,15000);
-
-/* frase principal */
-const prox = DATA.filter(r=>window.VDView.agenda(r)).sort((a,b)=>(a.data+(a.hora||'99')).localeCompare(b.data+(b.hora||'99')));
-const gV=G[0].rows, gA=G[1].rows, gD=G[2].rows;
-const p0=prox[0];
-document.getElementById('lead').innerHTML =
-  `A VIDE já venceu <strong>${gV.length} licitações</strong> (${esc(curto(sum(gV,'lance')))} homologados), acompanha <strong>${gA.length}</strong> (${esc(curto(sum(gA,'lance')))}) e tem <strong>${prox.length} disputas</strong> pela frente.` +
-  (p0 ? ` A próxima é <strong>${esc(quando(p0.data).toLowerCase())}</strong>, em ${esc(p0.cidade)}/${esc(p0.uf)}${p0.hora?' às '+esc(p0.hora):''}.` : '');
-
-/* anel */
-const ring=document.getElementById('ring'), tip=document.getElementById('tip'), box=document.getElementById('ringBox');
-function drawRing(){
-  const W=box.clientWidth, H=box.clientHeight, R=Math.min(W,H)/2-6, r=R*0.72, cx=W/2, cy=H/2, total=DATA.length;
-  let a0=-Math.PI/2, out='';
-  const gap=0.018;
-  G.forEach((g,i)=>{ if(!g.rows.length) return;
-    const a1=a0+g.rows.length/total*Math.PI*2;
-    const s=a0+gap/2, e=a1-gap/2, big=(e-s)>Math.PI?1:0;
-    const P=(rad,a)=>[cx+rad*Math.cos(a),cy+rad*Math.sin(a)];
-    const [x1,y1]=P(R,s),[x2,y2]=P(R,e),[x3,y3]=P(r,e),[x4,y4]=P(r,s);
-    const op = filtro && filtro!==g.k ? .25 : 1;
-    out+=`<path class="arc" data-k="${esc(g.k)}" d="M${x1},${y1}A${R},${R} 0 ${big} 1 ${x2},${y2}L${x3},${y3}A${r},${r} 0 ${big} 0 ${x4},${y4}Z" fill="${g.hex}" opacity="${op}" style="cursor:pointer"></path>`;
-    a0=a1; });
-  out+=`<circle cx="${cx}" cy="${cy}" r="${r-10}" fill="none" stroke="#332c24"/>`;
-  out+=`<text x="${cx}" y="${cy+R*0.08}" text-anchor="middle" fill="#E8D8D0" font-family="Cormorant Garamond,Georgia,serif" font-weight="600" font-size="${Math.round(R*0.52)}">${total}</text>`;
-  out+=`<text x="${cx}" y="${cy+R*0.3}" text-anchor="middle" fill="#a9998a" font-family="Jost,sans-serif" font-size="${Math.max(12,Math.round(R*0.1))}">licitações na carteira</text>`;
-  ring.innerHTML=out;
-}
-const ringObs=new ResizeObserver(drawRing); ringObs.observe(box);
-ring.addEventListener('mousemove',e=>{const p=e.target.closest('.arc'); if(!p){tip.style.opacity=0;return;}
-  const g=G.find(x=>x.k===p.dataset.k); const b=box.getBoundingClientRect();
-  tip.textContent=`${g.t}: ${g.rows.length} (${Math.round(g.rows.length/DATA.length*100)}%)`;
-  tip.style.left=Math.min(e.clientX-b.left+12,b.width-160)+'px'; tip.style.top=(e.clientY-b.top+12)+'px'; tip.style.opacity=1;});
-ring.addEventListener('mouseleave',()=>tip.style.opacity=0);
-ring.addEventListener('click',e=>{const p=e.target.closest('.arc'); if(p) setFiltro(p.dataset.k, true);});
-
-const legend=document.getElementById('legend');
-function drawLegend(){ legend.innerHTML=G.map(g=>`<li data-k="${esc(g.k)}" class="${filtro===g.k?'on':''}"><i style="background:${g.c}"></i><span>${esc(g.t)}</span><b>${g.rows.length}</b><small>${esc(g.d)}</small></li>`).join(''); }
-legend.addEventListener('click',e=>{const li=e.target.closest('li'); if(li) setFiltro(li.dataset.k, true);});
-
-/* KPIs */
-const kp=[
-  {k:'',t:'Total na carteira',n:DATA.length,v:curto(sum(DATA,'valor_estimado')),p:'Valor estimado somado de todas as licitações.',c:'var(--cream)'},
-  {k:'Vencida',t:'Vencidas',n:gV.length,v:curto(sum(gV,'lance')),p:'Resultados e contratações documentados; conferir homologação por processo.',c:'var(--venc)'},
-  {k:'Em andamento',t:'Em andamento',n:gA.length,v:curto(sum(gA,'lance')),p:'Processos em acompanhamento; não implica liderança.',c:'var(--and)'},
-  {k:'A disputar',t:'A disputar',n:gD.length,v:curto(sum(gD,'valor_estimado')),p:'Sessões marcadas (valor onde já informado).',c:'var(--disp)'},
-  {k:'Não vencida',t:'Não vencidas',n:G[3].rows.length,v:curto(sum(G[3].rows,'valor_estimado')),p:'2º lugar ou abaixo, inabilitação ou desistência.',c:'var(--nao)'},
-  {k:'Suspensa',t:'Suspensas / revogadas',n:G[4].rows.length,v:curto(sum(G[4].rows,'valor_estimado')),p:'Suspensões podem ser retomadas; revogações encerram o certame.',c:'var(--susp)'}
-];
-document.getElementById('kpis').innerHTML=kp.map(k=>`<div class="kpi" data-k="${esc(k.k)}" tabindex="0" role="button" aria-label="Filtrar lista: ${esc(k.t)}" style="--c:${k.c}"><h3>${esc(k.t)}</h3><div class="n">${k.n}</div><div class="v">${esc(k.v)}</div><p>${esc(k.p)}</p></div>`).join('');
-
-/* Conciliação financeira: IDs com instrumento encaminhado, ainda não classificados como Vencida. Sem dupla contagem. */
-var carteiraFormalizacao = DATA.filter(function(r){ return r.carteira_formalizacao === true && r.etapa === 'Em andamento'; });
-var totalVencidasContratos = sum(DATA.filter(function(r){return r.etapa === 'Vencida';}), 'lance');
-var totalFormalizacao = sum(carteiraFormalizacao, 'lance');
-document.getElementById('valorVencidasContratos').textContent = brl(totalVencidasContratos);
-document.getElementById('valorFormalizacao').textContent = brl(totalFormalizacao);
-document.getElementById('valorCarteiraComercial').textContent = brl(totalVencidasContratos + totalFormalizacao);
-
-/* Evolução contratual: leitura dos campos por processo, nunca por lista fixa de IDs. */
-var situacoesComerciais = DATA.filter(function(r) {return r.etapa === 'Vencida' || (r.carteira_formalizacao === true && r.etapa === 'Em andamento');});
-situacoesComerciais.sort(function(a,b) {var pa=a.carteira_formalizacao===true&&a.etapa!=='Vencida'?0:1;var pb=b.carteira_formalizacao===true&&b.etapa!=='Vencida'?0:1;return pa-pb || (Number(b.lance)||0)-(Number(a.lance)||0);});
-var ctList=document.getElementById('contratosLista');
-var ctE = function(v) {return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]});};
-ctList.innerHTML=situacoesComerciais.map(function(r){
- var pendente=r.carteira_formalizacao===true&&r.etapa!=='Vencida';
- var etapa=pendente?'Contrato em formalização':'Vencida / contratação documentada';
- var resumo=String(r.situacao||'Situação a confirmar');
- return '<li><div><div class="ct-title">'+ctE(r.cidade)+' / '+ctE(r.uf)+' · Edital '+ctE(r.edital)+'</div><span class="ct-status'+(pendente?' pending':'')+'">'+ctE(etapa)+'</span><span class="ct-note" title="'+ctE(resumo)+'">'+ctE(resumo)+'</span></div><strong class="ct-value">'+brl(Number(r.lance)||0)+'</strong></li>';
-}).join('') || '<li>Não há contratos documentados nesta categoria.</li>';
-document.getElementById('contratosCount').textContent='· '+situacoesComerciais.length+' processos';
-document.getElementById('visaoAtivos').textContent=DATA.length;
-document.getElementById('visaoArquivados').textContent=(META&&META.licitacoes?META.licitacoes.length-DATA.length:0);
-
-/* taxa */
-const decid=gV.length+G[3].rows.length;
-const frente=gV.length;
-document.getElementById('ratePct').textContent=decid?Math.round(frente/decid*100)+'%':'—';
-document.getElementById('rateBar').innerHTML = '<span style="width:'+ (gV.length/(decid||1)*100) +'%;background:var(--venc)"></span><span style="width:'+ (G[3].rows.length/(decid||1)*100) +'%;background:var(--nao)"></span>';
-document.getElementById('rateTxt').textContent = frente + ' homologadas entre ' + decid + ' registros vencidos ou não vencidos. Processos em acompanhamento não entram no indicador.';
-
-/* agenda e andamento */
-const passo = s => window.VDView.phase(s);
-function item(r, tipo){
-  const hoje = r.data===hojeISO();
-  const val = tipo==='a' ? r.valor_estimado : r.lance;
-  let extra='';
-  if(tipo==='b'){ const p=passo(r.situacao), rec=/recurso/i.test(r.situacao);
-    extra=`<div class="steps">${[1,2,3,4].map(i=>`<i class="${i<=p?(rec&&i===p?'rec':'on'):''}"></i>`).join('')}</div><div class="stepl"><span>Sessão</span><span>${rec?'Recurso':'Habilitação'}</span><span>Adjudicação</span><span>Homologação</span></div>`;
-    if(r.obs) extra+=`<span class="obs-curta">${esc(r.obs)}</span>`; }
-  return `<li class="ag ${hoje&&tipo==='a'?'today':''}" data-n="${esc(r.n)}" tabindex="0"><div class="dt"><b>${esc(dia(r.data))}</b><span>${esc(tipo==='a'?quando(r.data)+(r.hora?' · '+r.hora:''):r.situacao)}</span></div>
-    <div class="who"><b>${esc(r.cidade)} / ${esc(r.uf)}</b><span title="${esc(r.objeto)}">${esc(r.objeto||'Objeto ainda não cadastrado')}</span>${extra}</div>
-    <div class="amt">${esc(curto(val))}<small>${esc(r.plataforma)}</small></div></li>`;
-}
-document.getElementById('agenda').innerHTML = prox.slice(0,7).map(r=>item(r,'a')).join('') || '<li class="sub">Nenhuma sessão marcada.</li>';
-document.getElementById('andamento').innerHTML = gA.slice().sort((a,b)=>b.data.localeCompare(a.data)).map(r=>item(r,'b')).join('') || '<li class="sub">Nenhuma em andamento.</li>';
-
-/* barras */
-function bars(id, rows){ const mx=Math.max(...rows.map(r=>r.w),1);
-  document.getElementById(id).innerHTML=rows.map(r=>`<div class="bar"><span>${esc(r.l)}</span><div class="tr"><span style="width:${r.w/mx*100}%;${r.c?'background:'+r.c:''}"></span></div><em>${esc(r.n)}${r.s?`<small>${esc(r.s)}</small>`:''}</em></div>`).join(''); }
-const grp=(k)=>Object.entries(DATA.reduce((m,r)=>{(m[r[k]]=m[r[k]]||[]).push(r);return m;},{})).sort((a,b)=>b[1].length-a[1].length);
-bars('bUF', grp('uf').map(([k,rs])=>({l:k,w:rs.length,n:rs.length,s:curto(sum(rs,'valor_estimado'))})));
-bars('bPlat', grp('plataforma').map(([k,rs])=>({l:k,w:rs.length,n:rs.length})));
-bars('bDesc', ET.filter(e=>e.k!=='A disputar'&&e.k!=='Suspensa').map(e=>{const rs=DATA.filter(r=>r.etapa===e.k&&r.lance!=null&&r.desconto_pct!=null); const m=rs.length?sum(rs,'desconto_pct')/rs.length:0; return {l:e.t,w:m,n:pct(m),s:rs.length+' lances',c:e.c};}));
-
-/* tabela */
-const chips=document.getElementById('chips');
-chips.innerHTML=`<button class="chip" type="button" data-k="" aria-pressed="true">Todas</button>`+ET.map(e=>`<button class="chip" type="button" data-k="${esc(e.k)}" aria-pressed="false"><i style="background:${e.c}"></i>${esc(e.t)}</button>`).join('')+`<select class="search sel" id="ordSel" aria-label="Ordenar por"><option value="data">Ordenar: data</option><option value="valor_estimado:-1">Maior valor estimado</option><option value="lance:-1">Maior lance</option><option value="desconto_pct:-1">Maior desconto</option><option value="cidade">Cidade (A–Z)</option><option value="etapa">Situação</option></select>`+`<input class="search" id="busca" type="search" placeholder="Buscar cidade, objeto, plataforma…" aria-label="Buscar">`;
-chips.addEventListener('click',e=>{const b=e.target.closest('.chip'); if(b) setFiltro(b.dataset.k);});
-document.getElementById('ordSel').addEventListener('change',e=>{const [k,d]=e.target.value.split(':'); ordem={k,d:d?-1:1};
-  document.querySelectorAll('th[data-s]').forEach(h=>h.toggleAttribute('aria-sort',false)); const th=document.querySelector(`th[data-s="${k}"]`); if(th) th.setAttribute('aria-sort',ordem.d===1?'ascending':'descending'); drawTable();});
-document.getElementById('busca').addEventListener('input',e=>{busca=e.target.value.toLowerCase();drawTable();});
-function drawTable(){
-  const rs=DATA.filter(r=>(!filtro||r.etapa===filtro)&&(!busca||[r.cidade,r.objeto,r.plataforma,r.uf,r.situacao,r.edital].join(' ').toLowerCase().includes(busca)))
-    .sort((a,b)=>{const k=ordem.k; let x=a[k], y=b[k];
-      if(k==='data'){x=a.data+(a.hora||''); y=b.data+(b.hora||'');}
-      if(k==='n'){x=parseFloat(a.n)+(a.n.includes('A')?.5:0); y=parseFloat(b.n)+(b.n.includes('A')?.5:0);}
-      if(x==null||x==='') return 1; if(y==null||y==='') return -1;
-      return (typeof x==='number'? x-y : String(x).localeCompare(String(y),'pt-BR'))*ordem.d;});
-  document.getElementById('count').textContent=`Mostrando ${rs.length} de ${DATA.length} licitações${filtro?' · etapa: '+EC[filtro].t:''}.`;
-  document.getElementById('tbody').innerHTML=rs.map(r=>`<tr data-n="${esc(r.n)}" tabindex="0"><td>${esc(r.n)}</td><td style="white-space:nowrap">${esc(dia(r.data))}${r.hora?' '+esc(r.hora):''}</td><td>${esc(r.cidade)}/${esc(r.uf)}${r.edital?`<span class="obs">Edital ${esc(r.edital)}</span>`:''}</td><td>${esc(r.objeto||'—')}${r.modalidade?`<span class="obs">${esc(r.modalidade)}</span>`:''}</td><td>${esc(r.plataforma)}</td><td class="num">${esc(brl(r.valor_estimado))}</td><td class="num">${r.lance==null?'—':esc(pct(r.desconto_pct))}</td><td class="num">${esc(brl(r.lance))}</td><td><span class="st"><i style="background:${EC[r.etapa].c}"></i>${esc(r.situacao||r.etapa)}</span>${r.obs?`<span class="obs">${esc(r.obs)}</span>`:''}</td></tr>`).join('') || '<tr><td colspan="9" class="sub">Nada encontrado.</td></tr>';
-}
-function setFiltro(k, rolar){
-  filtro = filtro===k && rolar ? '' : k;
-  chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed', String(c.dataset.k===filtro)));
-  drawTable(); drawLegend(); drawRing();
-  if(rolar) document.getElementById('lista').scrollIntoView({behavior:'smooth'});
-}
-drawLegend(); drawTable();
-
-/* interações: indicadores, ordenação, detalhes */
-const kpisEl=document.getElementById('kpis');
-const kpiGo=e=>{const c=e.target.closest('.kpi[data-k]'); if(!c) return; if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ') return; e.preventDefault(); setFiltro(c.dataset.k, true);};
-kpisEl.addEventListener('click',kpiGo); kpisEl.addEventListener('keydown',kpiGo);
-document.querySelector('thead').addEventListener('click',e=>{const th=e.target.closest('th[data-s]'); if(!th) return;
-  ordem = ordem.k===th.dataset.s ? {k:ordem.k,d:-ordem.d} : {k:th.dataset.s,d:1};
-  document.querySelectorAll('th[data-s]').forEach(h=>h.removeAttribute('aria-sort'));
-  th.setAttribute('aria-sort', ordem.d===1?'ascending':'descending'); drawTable();});
-const dwbg=document.getElementById('dwbg');
-let ultimoFoco=null;
-function abrir(n){const r=DATA.find(x=>x.n===n); if(!r) return; ultimoFoco=document.activeElement;
-  const e=EC[r.etapa];
-  document.getElementById('dwTag').innerHTML=`<i style="background:${e.c}"></i>${esc(e.t)}`;
-  document.getElementById('dwT').textContent=r.cidade+' / '+r.uf;
-  document.getElementById('dwSub').textContent=`Nº ${r.n} · ${dia(r.data)}${r.hora?' às '+r.hora:''}${r.etapa==='A disputar'?' · '+quando(r.data):''}`;
-  document.getElementById('dwObj').textContent=r.objeto||'Objeto ainda não cadastrado na planilha.';
-  const it=[['Situação',r.situacao||'Aguardando sessão'],['Plataforma',r.plataforma],['Edital',r.edital||'—'],['Modalidade',r.modalidade||'—'],['Valor estimado',brl(r.valor_estimado)],['Nosso lance',brl(r.lance)],['Desconto',r.lance==null?'—':pct(r.desconto_pct)],['Garantia de proposta',r.garantia||'—']];
-  if(r.lance!=null&&r.valor_estimado!=null) it.push(['Diferença para o estimado',brl(r.valor_estimado-r.lance)]);
-  if(r.obs) it.push(['Observação',r.obs]);
-  document.getElementById('dwDl').innerHTML=it.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
-  let st='';
-  if(r.etapa==='Em andamento'||r.etapa==='Vencida'){const p=r.etapa==='Vencida'?4:passo(r.situacao), rec=/recurso/i.test(r.situacao||'');
-    st=`<h3 style="margin-top:24px;color:var(--cream);font-size:22px">Fase do processo</h3><div class="steps">${[1,2,3,4].map(i=>`<i class="${i<=p?(rec&&i===p?'rec':'on'):''}"></i>`).join('')}</div><div class="stepl"><span>Sessão</span><span>${rec?'Recurso':'Habilitação'}</span><span>Adjudicação</span><span>Homologação</span></div>`;}
-  document.getElementById('dwSteps').innerHTML=st;
-  dwbg.hidden=false; document.getElementById('dwX').focus();}
-function fechar(){dwbg.hidden=true; if(ultimoFoco&&ultimoFoco.focus) ultimoFoco.focus();}
-const abreDe=e=>{const el=e.target.closest('[data-n]'); if(!el) return; if(e.type==='keydown'&&e.key!=='Enter') return; abrir(el.dataset.n);};
-['tbody','agenda','andamento'].forEach(id=>{const el=document.getElementById(id); el.addEventListener('click',abreDe); el.addEventListener('keydown',abreDe);});
-document.getElementById('dwX').addEventListener('click',fechar);
-dwbg.addEventListener('click',e=>{if(e.target===dwbg) fechar();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dwbg.hidden) fechar();});
-
-
-/* Modo TV */
-window.TV.init(DATA, META);
-
-/* tela cheia e rolagem automática */
-document.getElementById('bFull').addEventListener('click',()=>{ if(!window.vdFs() && !window.vdEntrarFs()) document.getElementById('bFull').textContent='Tela cheia: use o menu do navegador'; else if(window.vdFs()) window.vdSairFs(); });
-let auto=false, raf=0, pausa=0, acc=0;
-const bAuto=document.getElementById('bAuto');
-function passoAuto(t){
-  if(!auto) return;
-  const fim = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-  if(pausa>t){ raf=requestAnimationFrame(passoAuto); return; }
-  if(fim){ pausa=t+6000; setTimeout(()=>window.scrollTo({top:0,behavior:'smooth'}),5000); }
-  else { acc+=0.6; if(acc>=1){ window.scrollBy(0,Math.floor(acc)); acc-=Math.floor(acc);} if(window.scrollY<4 && !pausa) pausa=t+6000; }
-  raf=requestAnimationFrame(passoAuto);
-}
-function setAuto(on){auto=on; store.set('vide-auto', on ? '1' : '0'); bAuto.setAttribute('aria-pressed',String(auto)); bAuto.textContent=auto?'❚❚ Pausar rolagem':'▶ Rolagem automática (TV)'; pausa=performance.now()+4000; cancelAnimationFrame(raf); if(auto) raf=requestAnimationFrame(passoAuto);}
-bAuto.addEventListener('click',()=>setAuto(!auto));
-if (store.get('vide-auto') === '1') setAuto(true);
-}
-}
 </script>
 </body>
 </html>
